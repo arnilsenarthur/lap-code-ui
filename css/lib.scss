@@ -1,0 +1,4070 @@
+@use "sass:math";
+
+$colors: (
+  initial: (
+    base: #9b9dc0,
+    light: #cccccc,
+    background: #ffffff
+  ),
+  primary: (
+    base: #8fbf8a,
+    light: #b9d6b6,
+    background: #daf7e3
+  ),
+  secondary: (
+    base: #6c757d,
+    light: #adb5bd,
+    background: #e9ecef
+  ),
+  red: (
+    base: #dc3545,
+    light: #f5c6cb,
+    background: #f8d7da
+  ),
+  green: (
+    base: #28a745,
+    light: #c3e6cb,
+    background: #d4edda
+  ),
+  blue: (
+    base: #007bff,
+    light: #b3d7ff,
+    background: #cce5ff
+  ),
+  yellow: (
+    base: #ffc107,
+    light: #ffe69c,
+    background: #fff3cd
+  ),
+  orange: (
+    base: #fd7e14,
+    light: #ffd4a3,
+    background: #ffe5cc
+  ),
+  purple: (
+    base: #6f42c1,
+    light: #c5a3e8,
+    background: #e2d5f3
+  ),
+  pink: (
+    base: #e83e8c,
+    light: #f5b3d1,
+    background: #f8d0e3
+  ),
+  teal: (
+    base: #20c997,
+    light: #a3f0d9,
+    background: #ccf5e8
+  ),
+  cyan: (
+    base: #17a2b8,
+    light: #a3e0eb,
+    background: #cceff5
+  ),
+  indigo: (
+    base: #6610f2,
+    light: #b88ae8,
+    background: #d9c5f3
+  ),
+  gray: (
+    base: #6c757d,
+    light: #adb5bd,
+    background: #e9ecef
+  ),
+  dark: (
+    base: #343a40,
+    light: #6c757d,
+    background: #dee2e6
+  ),
+  light: (
+    base: #f8f9fa,
+    light: #ffffff,
+    background: #ffffff
+  ),
+  input: (
+    background: #f5f5f5
+  ),
+  action-clear: (
+    base: #d9534f,
+    light: #e99a98
+  ),
+  action-add: (
+    base: #384e41,
+    light: #b9d6b6
+  ),
+  toggle: (
+    background: #68776e,
+    background-light: #797ba0
+  ),
+  text: (
+    base: #434a4c,
+    secondary: #7f8890,
+    inverted: #ffffff,
+    inverted-secondary: #eeeeee
+  )
+);
+
+@function color($category, $variant: base, $alpha: 1) {
+  $category-map: map-get($colors, $category);
+  
+  @if not $category-map {
+    @warn "Color category '#{$category}' not found.";
+    @return null;
+  }
+  
+  $color-value: map-get($category-map, $variant);
+  
+  @if not $color-value {
+    @warn "Color variant '#{$variant}' not found in category '#{$category}'.";
+    @return null;
+  }
+  
+  @if $alpha != 1 {
+    @return rgba($color-value, $alpha);
+  }
+  
+  @return $color-value;
+}
+
+$color-classes: primary, secondary, red, green, blue, yellow, orange, purple, pink, teal, cyan, indigo, gray, dark, light;
+$font-family-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+$font-sizes: (
+  small: 0.75rem,
+  medium: 0.875rem,
+  base: 1rem,
+  h5: 1.125rem,
+  h4: 1.25rem,
+  h3: 1.5rem,
+  h2: 2rem,
+  h1: 2.5rem
+);
+
+$font-weights: (
+  regular: 400,
+  medium: 500,
+  semibold: 600,
+  bold: 700,
+  extrabold: 800
+);
+
+$line-heights: (
+  tight: 1,
+  normal: 1.5
+);
+
+// Spacing Variables
+$spacing: (
+  xs: 0.5rem,
+  sm: 0.75rem,
+  md: 1rem
+);
+
+$spacing-component: (
+  tag: 0.25rem,
+  message: 3rem,
+  message-top: 0.6rem,
+  button-vertical: 0.8rem,
+  button-horizontal: 1.75rem,
+  spinner-controls-right: 0.5rem,
+  field-icon: 2.5rem,
+  grid: 1.25rem,
+  notification-container-top: 75px
+);
+
+// Size Variables
+$sizes: (
+  icon: 24px,
+  action-button: 32px,
+  content-max-width: 1120px,
+  notification-max-width: 380px
+);
+
+$border-width: 1px;
+$border-radius: (
+  sm: 8px,
+  md: 15px
+);
+
+$shadows: (
+  sm: 0 4px 12px rgba(19, 26, 28, 0.08),
+  md: 0 10px 24px rgba(19, 26, 28, 0.12)
+);
+
+@function font-size($size) {
+  @return map-get($font-sizes, $size);
+}
+
+@function font-weight($weight) {
+  @return map-get($font-weights, $weight);
+}
+
+@function spacing($size) {
+  @return map-get($spacing, $size);
+}
+
+@function spacing-component($name) {
+  @return map-get($spacing-component, $name);
+}
+
+@function size($name) {
+  @return map-get($sizes, $name);
+}
+
+@function border-radius($size) {
+  @return map-get($border-radius, $size);
+}
+
+@function shadow($size) {
+  @return map-get($shadows, $size);
+}
+
+@function line-height($size) {
+  @return map-get($line-heights, $size);
+}
+
+// Grid Variables
+$grid-columns: 12;
+$grid-gap-none: 0rem;
+$grid-gap-tiny: 0.3125rem;
+$grid-gap-small: 0.625rem;
+$grid-gap-default: 1.25rem; 
+$grid-gap-big: 2.5rem;
+$grid-gap-large: 5rem;
+
+// Breakpoint Variables
+$breakpoint-mobile: 639px;
+$breakpoint-desktop: 1024px;
+
+// Calculated breakpoints for media queries
+$breakpoint-mobile-max: $breakpoint-mobile;
+$breakpoint-mobile-max: $breakpoint-mobile + 1px;
+$breakpoint-desktop-max: $breakpoint-desktop - 1px;
+
+// Helper function to convert number to name (1 = one, 2 = two, etc.)
+@function size-name($num) {
+  $names: one, two, three, four, five, six, seven, eight, nine, ten, eleven, twelve;
+  @return nth($names, $num);
+}
+
+// Mixins for input/field selector patterns
+@mixin input-selector($suffix: '') {
+  .ui.input#{$suffix},
+  .ui.field input#{$suffix},
+  .ui.form input#{$suffix} {
+    @content;
+  }
+}
+
+@mixin textarea-selector($suffix: '') {
+  .ui.input textarea#{$suffix},
+  .ui.field textarea#{$suffix},
+  .ui.form textarea#{$suffix} {
+    @content;
+  }
+}
+
+@mixin input-textarea-selector($suffix: '') {
+  .ui.input input#{$suffix},
+  .ui.field input#{$suffix},
+  .ui.form input#{$suffix},
+  .ui.input textarea#{$suffix},
+  .ui.field textarea#{$suffix},
+  .ui.form textarea#{$suffix} {
+    @content;
+  }
+}
+
+@mixin input-wrapper($suffix: '') {
+  .ui.input#{$suffix},
+  .ui.field .input#{$suffix},
+  .ui.form .input#{$suffix} {
+    @content;
+  }
+}
+
+@mixin input-component($name, $suffix: '') {
+  .ui.input.#{$name}#{$suffix},
+  .ui.field .input.#{$name}#{$suffix},
+  .ui.form .input.#{$name}#{$suffix} {
+    @content;
+  }
+}
+
+@mixin field-component($name, $suffix: '') {
+  .ui.#{$name}#{$suffix},
+  .ui.field .#{$name}#{$suffix},
+  .ui.form .#{$name}#{$suffix},
+  .ui.input.#{$name}#{$suffix},
+  .ui.field .input.#{$name}#{$suffix},
+  .ui.form .input.#{$name}#{$suffix} {
+    @content;
+  }
+}
+
+@mixin input-wrapper-child($selector) {
+  .ui.input #{$selector},
+  .ui.field .input #{$selector},
+  .ui.form .input #{$selector} {
+    @content;
+  }
+}
+
+:root {
+  --space-md: #{spacing(md)};
+  --action-button-size: #{size(action-button)};
+  --spinner-controls-right: #{spacing-component(spinner-controls-right)};
+}
+  
+*,
+*::before,
+*::after {
+  box-sizing: border-box
+}
+
+html {
+  font-size: 100%;
+  scrollbar-gutter: stable;
+}
+  
+body {
+  scrollbar-gutter: stable;
+  font-family: $font-family-base;
+  font-size: font-size(base);
+  line-height: line-height(normal);
+  color: color(text, secondary);
+  background: color(initial, background);
+  -webkit-font-smoothing: antialiased;
+}
+
+body > .content {
+  width: min(size(content-max-width), 92%);
+  margin: 0 auto;
+}
+  
+/*
+ _____                                        _           
+|_   _|   _ _ __   ___   __ _ _ __ __ _ _ __ | |__  _   _ 
+  | || | | | '_ \ / _ \ / _` | '__/ _` | '_ \| '_ \| | | |
+  | || |_| | |_) | (_) | (_| | | | (_| | |_) | | | | |_| |
+  |_| \__, | .__/ \___/ \__, |_|  \__,_| .__/|_| |_|\__, |
+      |___/|_|          |___/          |_|          |___/ 
+*/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.title {
+  margin: 0;
+  font-weight: font-weight(bold);
+  font-size: font-size(base);
+  line-height: line-height(normal);
+  color: color(text);
+}
+
+.inverted h1,
+.ui.tabs:not(.simple):has(> .header > .tab.active.inverted) > .content h1,
+.inverted h2,
+.ui.tabs:not(.simple):has(> .header > .tab.active.inverted) > .content h2,
+.inverted h3,
+.ui.tabs:not(.simple):has(> .header > .tab.active.inverted) > .content h3,
+.inverted h4,
+.ui.tabs:not(.simple):has(> .header > .tab.active.inverted) > .content h4,
+.inverted h5,
+.ui.tabs:not(.simple):has(> .header > .tab.active.inverted) > .content h5,
+.inverted h6,
+.ui.tabs:not(.simple):has(> .header > .tab.active.inverted) > .content h6,
+.inverted .title,
+.ui.tabs:not(.simple):has(> .header > .tab.active.inverted) > .content .title {
+  color: color(text, inverted);
+}
+
+h1 {
+  font-size: font-size(h1);
+}
+
+h2 {
+  font-size: font-size(h2);
+}
+
+h3 {
+  font-size: font-size(h3);
+}
+
+h4 {
+  font-size: font-size(h4);
+}
+
+h5 {
+  font-size: font-size(h5);
+}
+
+p {
+  margin: 0;
+  font-size: font-size(base);
+  line-height: line-height(normal);
+}
+
+.inverted p,
+.ui.message.inverted > .text,
+.ui.tabs:not(.simple):has(> .header > .tab.active.inverted) > .content p {
+  color: color(text, inverted-secondary);
+}
+
+h1:has(+ *),
+h2:has(+ *),
+h3:has(+ *),
+h4:has(+ *),
+h5:has(+ *),
+h6:has(+ *),
+p:has(+ *)	 {
+  margin-bottom: spacing(md);
+}
+  
+h1+p,
+h2+p,
+h3+p,
+h4+p,
+h5+p,
+h6+p {
+  margin-top: 0;
+}
+
+/*
+ _                            _   
+| |    __ _ _   _  ___  _   _| |_ 
+| |   / _` | | | |/ _ \| | | | __|
+| |__| (_| | |_| | (_) | |_| | |_ 
+|_____\__,_|\__, |\___/ \__,_|\__|
+            |___/                 
+*/
+.ui.row {
+  display: flex;
+  flex-wrap: wrap; 
+  --layout-gap: #{$grid-gap-none};
+  gap: var(--layout-gap);
+  --size: 1;
+
+  &.gap {
+    --layout-gap: #{$grid-gap-default};
+
+    &.tiny {
+      --layout-gap: #{$grid-gap-tiny};
+    }
+
+    &.small {
+      --layout-gap: #{$grid-gap-small};
+    }
+
+    &.big {
+      --layout-gap: #{$grid-gap-big};
+    }
+
+    &.large {
+      --layout-gap: #{$grid-gap-large};
+    }
+  }
+
+  &.right {
+    justify-content: flex-end;
+  }
+
+  &.center {
+    justify-content: center;
+  }
+
+  &.justify {
+    justify-content: space-between;
+  }
+
+  &.align-top {
+    align-items: flex-start;
+  }
+
+  &.align-center {
+    align-items: center;
+  }
+
+  &.align-bottom {
+    align-items: flex-end;
+  }
+
+  > .right {
+    margin-left: auto;
+  }
+
+  > .left {
+    margin-right: auto;
+  }
+
+  > .center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  > .align-top {
+    margin-bottom: auto;
+  }
+
+  > .align-center {
+    margin-bottom: auto;
+    margin-top: auto;
+  }
+
+  > .align-bottom {
+    margin-top: auto;
+  }
+
+  > * {
+    box-sizing: border-box;
+    min-width: 0;
+  }
+
+  &.auto > * {
+    flex-grow: 1;
+  }
+
+  @for $i from 2 through $grid-columns {
+    $name: size-name($i);
+    &.auto-#{$name} > * {
+      --size: #{$grid-columns} / #{$i};
+    }
+  }
+
+  @for $i from 1 through $grid-columns {
+    $name: size-name($i);
+    > .size-#{$name} {
+      --size: #{$i};
+    }
+  }
+
+  > [class*="size-"],
+  &[class*="auto-"].no-grow > * {
+    flex: 0 0 calc(
+      (
+        (100% - (11 * var(--layout-gap))) / 12
+      ) * var(--size)
+      + ((var(--size) - 1) * var(--layout-gap))
+    );
+    width: calc(
+      (
+        (100% - (11 * var(--layout-gap))) / 12
+      ) * var(--size)
+      + ((var(--size) - 1) * var(--layout-gap))
+    );
+  }
+
+  &[class*="auto-"]:not(.no-grow) > * {
+    flex: 1 0 calc(
+      (
+        (100% - (11 * var(--layout-gap))) / 12
+      ) * var(--size)
+      + ((var(--size) - 1) * var(--layout-gap))
+    );
+    width: calc(
+      (
+        (100% - (11 * var(--layout-gap))) / 12
+      ) * var(--size)
+      + ((var(--size) - 1) * var(--layout-gap))
+    );
+  }
+}
+
+.ui.column {
+  display: flex;
+  flex-direction: column;
+  --layout-gap: #{$grid-gap-none};
+  gap: var(--layout-gap);
+
+  &.gap {
+    --layout-gap: #{$grid-gap-default};
+
+    &.tiny {
+      --layout-gap: #{$grid-gap-tiny};
+    }
+
+    &.small {
+      --layout-gap: #{$grid-gap-small};
+    }
+
+    &.big {
+      --layout-gap: #{$grid-gap-big};
+    }
+
+    &.large {
+      --layout-gap: #{$grid-gap-large};
+    }
+  }
+
+  &.bottom {
+    justify-content: flex-end;
+  }
+
+  &.center {
+    justify-content: center;
+  }
+
+  &.justify {
+    justify-content: space-between;
+  }
+
+  &.align-left {
+    align-items: flex-start;
+  }
+
+  &.align-center {
+    align-items: center;
+  }
+
+  &.align-right {
+    align-items: flex-end;
+  }
+
+  > .bottom {
+    margin-top: auto;
+  }
+
+  > .center {
+    margin-top: auto;
+    margin-bottom: auto;
+  }
+
+  > .align-left {
+    margin-right: auto;
+  }
+
+  > .align-right {
+    margin-left: auto;
+  }
+
+  > .align-center {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  > * {
+    box-sizing: border-box;
+    min-height: 0;
+  }
+}
+
+.ui.grid {
+  display: grid;
+  grid-template-columns: repeat($grid-columns, 1fr);
+  --layout-gap: #{$grid-gap-none};
+  gap: var(--layout-gap);
+
+  &.gap {
+    --layout-gap: #{$grid-gap-default};
+
+    &.tiny {
+      --layout-gap: #{$grid-gap-tiny};
+    }
+
+    &.small {
+      --layout-gap: #{$grid-gap-small};
+    }
+
+    &.big {
+      --layout-gap: #{$grid-gap-big};
+    }
+
+    &.large {
+      --layout-gap: #{$grid-gap-large};
+    }
+  }
+
+  // Generate grid column/row spans using loops
+  @for $i from 1 through $grid-columns {
+    $name: size-name($i);
+    > .column-#{$name} {
+      grid-column: span $i;
+    }
+    > .row-#{$name} {
+      grid-row: span $i;
+    }
+  }
+}
+  
+@media (max-width: $breakpoint-desktop-max) {
+  // Generate tablet size classes using loop
+  @for $i from 1 through $grid-columns {
+    $name: size-name($i);
+    .ui.row > .tablet-size-#{$name} {
+      --size: #{$i};
+    }
+  }
+  
+  // Generate tablet auto classes using loop
+  @for $i from 2 through $grid-columns {
+    $name: size-name($i);
+    .ui.row.tablet-auto-#{$name} > * {
+      --size: #{$grid-columns} / #{$i};
+    }
+  }
+
+  // Generate tablet grid column/row spans using loops
+  @for $i from 1 through $grid-columns {
+    $name: size-name($i);
+    .ui.grid > .tablet-column-#{$name} {
+      grid-column: span $i;
+    }
+    .ui.grid > .tablet-row-#{$name} {
+      grid-row: span $i;
+    }
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  // Generate mobile size classes using loop
+  @for $i from 1 through $grid-columns {
+    $name: size-name($i);
+    .ui.row > .mobile-size-#{$name} {
+      --size: #{$i};
+    }
+  }
+
+  // Generate mobile auto classes using loop
+  @for $i from 2 through $grid-columns {
+    $name: size-name($i);
+    .ui.row.mobile-auto-#{$name} > * {
+      --size: #{$grid-columns} / #{$i};
+    }
+  }
+
+  // Generate mobile grid column/row spans using loops
+  @for $i from 1 through $grid-columns {
+    $name: size-name($i);
+    .ui.grid > .mobile-column-#{$name} {
+      grid-column: span $i;
+    }
+    .ui.grid > .mobile-row-#{$name} {
+      grid-row: span $i;
+    }
+  }
+}
+  
+/*
+ ____  _           _               ____        _           
+|  _ \(_)___ _ __ | | __ _ _   _  |  _ \ _   _| | ___  ___ 
+| | | | / __| '_ \| |/ _` | | | | | |_) | | | | |/ _ \/ __|
+| |_| | \__ \ |_) | | (_| | |_| | |  _ <| |_| | |  __/\__ \
+|____/|_|___/ .__/|_|\__,_|\__, | |_| \_\\__,_|_|\___||___/
+            |_|            |___/                           
+*/
+@media (max-width: $breakpoint-mobile) {
+  .desktop-only:not(.mobile-only) {
+    display: none !important;
+  }
+
+  .tablet-only:not(.mobile-only) {
+    display: none !important;
+  }
+}
+
+@media (min-width: $breakpoint-mobile-max) and (max-width: $breakpoint-desktop-max) {
+  .desktop-only:not(.tablet-only) {
+    display: none !important;
+  }
+
+  .mobile-only:not(.tablet-only) {
+    display: none !important;
+  }
+}
+
+/*
+  ____            _        _                     
+ / ___|___  _ __ | |_ __ _(_)_ __   ___ _ __ ___ 
+| |   / _ \| '_ \| __/ _` | | '_ \ / _ \ '__/ __|
+| |__| (_) | | | | || (_| | | | | |  __/ |  \__ \
+ \____\___/|_| |_|\__\__,_|_|_| |_|\___|_|  |___/
+*/
+.ui.card {
+  position: relative;
+  display: grid;
+  padding: spacing(md);
+  border-radius: border-radius(md);
+  background: color(initial, background);
+  border: $border-width solid color(initial, light);
+  transition: box-shadow 0.18s ease;
+  box-shadow: shadow(sm);
+
+  &.inverted {
+    background: color(initial);
+  }
+
+  &:hover {
+    box-shadow: shadow(md);
+  }
+}
+
+.ui.message {
+  padding: spacing(sm);
+  border-radius: border-radius(md);
+  border: $border-width solid color(initial, light);
+  background: color(initial, background);
+  position: relative;
+
+  &.inverted {
+    background-color: color(initial);
+  }
+
+  > i {
+    font-size: font-size(base);
+    flex-shrink: 0;
+    width: size(icon);
+    height: size(icon);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: spacing-component(message-top);
+    margin-top: 2px;
+    line-height: line-height(tight);
+
+    &:not(.right) {
+      left: spacing(sm);
+      color: color(initial);
+    }
+
+    &.right {
+      right: spacing(sm);
+      left: auto;
+    }
+  }
+
+  &.inverted > i {
+    color: color(text, inverted);
+  }
+
+  &:has(> i:not(.right)) {
+    padding-left: spacing-component(message);
+  }
+
+  &:has(> i.right) {
+    padding-right: spacing-component(message);
+  }
+
+  > .title {
+    font-size: font-size(medium);
+    font-weight: font-weight(semibold);
+    margin: 0 0 spacing-component(tag) 0;
+  }
+
+  > .text {
+    font-size: font-size(medium);
+    margin: 0;
+    color: color(text, secondary);
+  }
+}
+
+.ui.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: color(initial, background);
+  border: $border-width solid color(initial, light);
+  border-radius: border-radius(md);
+
+  > thead {
+    background: color-mix(in srgb, color(initial, background) 50%, color(initial, light) 50%);
+
+    > tr > th {
+      padding: spacing(md);
+      text-align: left;
+      border-bottom: $border-width solid color(initial);
+      border-right: $border-width solid color(initial);
+      font-size: font-size(base);
+      font-weight: font-weight(semibold);
+      color: color(text);
+      vertical-align: middle;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      user-select: none;
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+  }
+
+  > tbody > tr {
+    > td {
+      padding: spacing(xs) spacing(md);
+      text-align: left;
+      border-bottom: $border-width solid color(initial, light);
+      border-right: $border-width solid color(initial, light);
+      font-size: font-size(base);
+      color: color(text);
+      vertical-align: middle;
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+
+    &:last-child > td {
+      border-bottom: none;
+    }
+  }
+
+  > tfoot {
+    background: color-mix(in srgb, color(initial, background) 50%, color(initial, light) 50%);
+
+    > tr > td {
+      padding: spacing(md);
+      text-align: left;
+      border-top: $border-width solid color(initial);
+      border-right: $border-width solid color(initial, light);
+      border-bottom: none;
+      font-size: font-size(base);
+      color: color(text);
+      vertical-align: middle;
+
+      &:last-child {
+        border-right: none;
+      }
+    }
+  }
+
+  .table-pagination {
+    display: flex;
+    align-items: center;
+    float: right;
+
+    > button {
+      min-width: size(action-button);
+      height: size(action-button);
+      padding: 0 spacing(sm);
+      background: color(initial, background);
+      font-size: font-size(base);
+      color: color(text);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: spacing(xs);
+      border: $border-width solid color(initial, light);
+      border-right: none;
+
+      &:first-child {
+        border-radius: border-radius(sm) 0 0 border-radius(sm);
+      }
+
+      &:last-child {
+        border-radius: 0 border-radius(sm) border-radius(sm) 0;
+        border-right: $border-width solid color(initial, light);
+      }
+
+      &:hover {
+        background: color(initial, light);
+        border-color: color(initial);
+        color: color(text);
+      }
+
+      &:active,
+      &.active {
+        background: color(initial);
+        border-color: color(initial);
+        color: color(text, inverted);
+        transform: scale(0.98);
+      }
+    }
+
+    > .pagination-ellipsis {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+  }
+
+  &.inverted {
+    background: color(initial);
+    border-color: color(initial, light);
+
+    > thead {
+      background: color-mix(in srgb, color(initial) 50%, color(initial, light) 50%);
+
+      > tr > th {
+        border-bottom-color: color(initial, light);
+        border-right-color: color(initial, light);
+      }
+    }
+
+    > tbody > tr > td {
+      border-bottom-color: color(initial, light);
+      border-right-color: color(initial, light);
+    }
+
+    > tfoot {
+      background: color-mix(in srgb, color(initial) 50%, color(initial, light) 50%);
+
+      > tr > td {
+        border-top-color: color(initial, light);
+        border-right-color: color(initial, light);
+      }
+    }
+
+    .table-pagination > button {
+      background: color(initial, light);
+      color: color(text, inverted);
+      border-color: color(initial, light);
+
+      &:hover {
+        background: color(initial);
+        border-color: color(initial);
+        color: color(text, inverted);
+      }
+
+      &:active,
+      &.active {
+        background: color(initial);
+        border-color: color(initial);
+        color: color(text, inverted);
+      }
+    }
+  }
+}
+
+.ui.tabs {
+  display: flex;
+  flex-direction: column;
+
+  > .header {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    padding-left: border-radius(md);
+    padding-right: border-radius(md);
+
+    > .tab {
+      padding: spacing(xs);
+      border: $border-width solid transparent;
+      background: transparent;
+      cursor: pointer;
+      white-space: nowrap;
+      position: relative;
+      border-radius: border-radius(sm) border-radius(sm) 0 0;
+      border-bottom: none;
+      font-size: font-size(small);
+      font-weight: font-weight(semibold);
+      user-select: none;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: color(text, secondary);
+
+      &:hover {
+        background-color: color(initial, light);
+        color: color(text);
+      }
+
+      &:active {
+        background: color(initial);
+        color: color(text, inverted);
+        transform: scale(0.98);
+      }
+
+      &.active:not(:active) {
+        border: $border-width solid color(initial);
+        border-bottom: none;
+        background: color(initial, background);
+        color: color(text);
+        transform: scale(0.98);
+        position: relative;
+        z-index: 1;
+      }
+
+      &.active:not(:active):after {
+        content: "";
+        position: absolute;
+        bottom: -$border-width;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background-color: inherit;
+      }
+      
+      &.inverted.active:not(:active) {
+        background-color: color(initial);
+        color: color(text, inverted);
+      }
+    }
+  }
+
+  &.inverted > .header > .tab.active:not(:active) {
+    background-color: color(initial);
+    color: color(text, inverted);
+  }
+
+  > .content {
+    position: relative;
+    min-height: 0;
+    background: color(initial, background);
+    
+    > .panel {
+      display: none;
+
+      &.active {
+        display: block;
+      }
+
+      &:not(.active) {
+        visibility: hidden;
+      }
+    }
+  }
+ 
+  &:not(.simple) > .content {
+    border-radius: border-radius(md);
+    border: $border-width solid color(initial, light);
+    padding: spacing(md);
+  }
+
+  &:not(.simple).inverted > .content,
+  &:not(.simple):has(> .header > .tab.active.inverted) > .content {
+    background: color(initial);
+    color: color(text, inverted);
+  }
+
+  &:not(.no-animation) > .content {
+    /*overflow: hidden;*/
+    transition: background 0.2s ease, color 0.2s ease;
+
+    > .panel {
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+
+      &.active {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+
+  &:not(.no-animation) > .header > .tab {
+    transition: background 0.2s ease, color 0.2s ease;
+  }
+
+  // Right alignment - align header to the right
+  &.right {
+    > .header {
+      justify-content: flex-end;
+    }
+  }
+
+  // Bottom alignment - position header at the bottom
+  &.bottom {
+    flex-direction: column-reverse;
+
+    > .header {
+      > .tab {
+        border-radius: 0 0 border-radius(sm) border-radius(sm);
+        border-top: none;
+        border-bottom: $border-width solid transparent;
+
+        &.active:not(:active) {
+          border-top: none;
+          border-bottom: $border-width solid color(initial);
+
+          &:after {
+            top: -$border-width;
+            bottom: auto;
+          }
+        }
+      }
+    }
+  }
+}
+  
+.ui.sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: 300px;
+  background: color(initial, background);
+  z-index: 10;
+  box-shadow: none;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  transform: translateX(0);
+
+  &.left {
+    left: 0;
+  }
+
+  &.right {
+    right: 0;
+
+    &:not(.active) {
+      transform: translateX(100%);
+    }
+  }
+
+  &:not(.active) {
+    transform: translateX(-100%);
+  }
+
+  &.active {
+    box-shadow: shadow(md);
+    transform: translateX(0);
+  }
+
+  > .header {
+    padding: spacing(md);
+    border-bottom: $border-width solid color(initial, light);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+
+    > h1,
+    > h2,
+    > h3,
+    > h4,
+    > h5,
+    > h6,
+    > .title {
+      margin: 0;
+      flex: 1;
+    }
+  }
+
+  > .body {
+    padding: spacing(md);
+    flex: 1;
+    overflow-y: auto;
+    overflow-x: hidden;
+  }
+
+  > .footer {
+    padding: spacing(md);
+    border-top: $border-width solid color(initial, light);
+    display: flex;
+    align-items: center;
+    gap: spacing(sm);
+    flex-shrink: 0;
+  }
+
+}
+
+.ui.modal.card {
+  position: relative;
+  pointer-events: auto;
+  max-width: 480px;
+  width: 100%;
+  margin: spacing(md);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translateY(50px);
+  transition: transform 0.5s ease;
+  z-index: 1;
+
+  &.active {
+    display: flex;
+    transform: translateY(0);
+  }
+
+  &.small {
+    max-width: 360px;
+  }
+
+  &.large {
+    max-width: 720px;
+  }
+
+  &.full {
+    max-width: 960px;
+    max-height: min(90vh, 680px);
+  }
+
+  > .header {
+    display: flex;
+    align-items: center;
+    gap: spacing(sm);
+
+    i {
+      margin-right: spacing(xs);
+    }
+  }
+
+  > .body {
+    max-height: 60vh;
+    overflow-y: auto;
+  }
+
+  > .footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: spacing(sm);
+  }
+}
+
+.ui.accordion.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+  overflow: hidden;
+
+  > .header {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    font-size: font-size(base);
+    font-weight: font-weight(semibold);
+    transition: background 0.2s ease, color 0.2s ease;
+    gap: spacing(sm);
+    padding-right: spacing-component(field-icon);
+
+    &::after {  
+      content: "\f078";
+      font-family: 'Font Awesome 5 Free';
+      font-weight: 900;
+      color: color(initial);
+      transition: color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+      position: absolute;
+      right: 0.65rem;
+      top: spacing(sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: size(action-button);
+      height: size(action-button);
+      border-radius: border-radius(sm);
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    &:hover::after {
+      background-color: color(initial, light);
+    }
+
+    &:active::after {
+      background-color: color(initial);
+      color: color(text, inverted);
+    } 
+  }
+
+  &.inverted > .header {
+    color: color(text, inverted-secondary);
+
+    &::after {
+      color: color(text, inverted);
+    }
+  }
+
+  &.active > .header::after {
+    transform: rotate(180deg);
+    background-color: color(initial);
+    color: color(text, inverted);
+  }
+
+  &.inverted.active > .header::after {
+    background-color: color(text, inverted);
+    color: color(initial);
+  }
+
+  > .content {
+    height: 0;
+
+    > .ui.accordion.card {
+      margin-top: spacing(sm);
+      border: $border-width solid color(initial, light);
+    }
+  }
+
+  &:not(.active) > .content {
+    visibility: hidden;
+  }
+  
+  &.open > .content,
+  &.active > .content {
+    height: auto;
+    padding-top: spacing(md);
+  }
+
+  &:not(.no-animation) > .content {
+    transition: height 0.2s ease, padding-top 0.2s ease;
+  }
+}
+  
+.ui.accordion-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: $border-width solid color(initial, light);
+  border-radius: border-radius(md);
+
+  > .ui.accordion.card {
+    margin: 0;
+    border-radius: 0;
+    border-top-width: calc($border-width / 2);
+    border-bottom-width: calc($border-width / 2);
+    border-left: none;
+    border-right: none;
+
+    &:first-child {
+      border-radius: border-radius(md) border-radius(md) 0 0;
+      border-top: none;
+    }
+
+    &:last-child {
+      border-radius: 0 0 border-radius(md) border-radius(md);
+      border-bottom: none;
+    }
+  }
+}
+
+.ui.backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  pointer-events: auto;
+  z-index: 1;
+  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  align-items: center;
+  justify-content: center;
+
+  &.fullscreen {
+    position: fixed;
+    inset: 0;
+    z-index: 1300;
+    border-radius: 0;
+  }
+
+  &.active {
+    display: flex;
+    opacity: 1;
+  }
+
+  &.dimmer {
+    background: rgba(0, 0, 0, 0.45);
+  }
+
+  &.blur {
+    backdrop-filter: blur(6px);
+  }
+}
+  
+.ui.notification-container {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  gap: spacing(sm);
+  z-index: 1200;
+  max-width: min(100% - 2 * spacing(md), 380px);
+  pointer-events: none;
+
+  &.top-right {
+    top: calc(spacing(md) + spacing-component(notification-container-top));
+    right: spacing(md);
+  }
+
+  &.top-left {
+    top: calc(spacing(md) + spacing-component(notification-container-top));
+    left: spacing(md);
+  }
+
+  &.bottom-right {
+    bottom: spacing(md);
+    right: spacing(md);
+  }
+
+  &.bottom-left {
+    bottom: spacing(md);
+    left: spacing(md);
+  }
+}
+
+@media (max-width: $breakpoint-mobile) {
+  .ui.notification-container {
+    left: spacing(md) !important;
+    right: spacing(md) !important;
+    top: calc(spacing(md) + spacing-component(notification-container-top)) !important;
+    bottom: auto !important;
+    max-width: none;
+  }
+}
+
+/*
+  ____                                             _       
+ / ___|___  _ __ ___  _ __   ___  _ __   ___ _ __ | |_ ___ 
+| |   / _ \| '_ ` _ \| '_ \ / _ \| '_ \ / _ \ '_ \| __/ __|
+| |__| (_) | | | | | | |_) | (_) | | | |  __/ | | | |_\__ \
+ \____\___/|_| |_| |_| .__/ \___/|_| |_|\___|_| |_|\__|___/
+                     |_|                                   
+*/
+.ui.notification {
+  pointer-events: auto;
+  box-shadow: shadow(md);
+  margin: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: spacing(sm);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  .content {
+    flex: 1;
+  }
+
+  .close {
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font-size: font-size(h3);
+    line-height: line-height(tight);
+    cursor: pointer;
+    margin-left: spacing(xs);
+    padding: 0;
+    align-self: flex-start;
+  }
+
+  &.leave {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  &.enter {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+  
+body:has(.ui.backdrop.fullscreen) {
+  overflow: hidden;
+}
+
+.ui.eyebrow,
+.ui.input.searchable .content .tag,
+.ui.input.dropdown .content .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing-component(tag);
+  font-size: font-size(small);
+  font-weight: font-weight(semibold);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: color(text, secondary);
+  margin-bottom: spacing(xs);
+}
+  
+.ui.progress {
+  width: 100%;
+  height: 20px;
+  background: color(initial, light);
+  border-radius: border-radius(sm);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: row;
+
+  &.left {
+    flex-direction: row-reverse;
+  }
+  
+  > .fill {
+    height: 100%;
+    background: color(initial);
+    transition: width 0.3s ease;
+    width: 0%;
+    flex-shrink: 0;
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    flex-direction: row-reverse;
+
+    &:first-child {
+      border-top-left-radius: border-radius(sm);
+      border-bottom-left-radius: border-radius(sm);
+    }
+
+    &:last-child {
+      border-top-right-radius: border-radius(sm);
+      border-bottom-right-radius: border-radius(sm);
+    }
+
+    > .percent {
+      margin-right: spacing(xs);
+      font-size: font-size(small);
+      font-weight: font-weight(semibold);
+      color: color(text, inverted);
+      text-align: left;
+      white-space: nowrap;
+      z-index: 1;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+  }
+
+  &.left > .fill {
+    flex-direction: row;
+
+    > .percent {
+      margin-right: 0;
+      margin-left: spacing(xs);
+    }
+  }
+
+  /* Progress Bar Sizes */
+  &.tiny {
+    height: 12px;
+  }
+
+  &.small {
+    height: 16px;
+  }
+
+  /* Default size (20px) - no class needed */
+
+  &.large {
+    height: 24px;
+  }
+
+  &.huge {
+    height: 28px;
+  }
+
+  /* Indeterminate State */
+  &.indeterminate {
+    > .fill {
+      width: 30% !important;
+      position: relative;
+      overflow: hidden;
+      animation: progress-indeterminate-move 1.5s ease-in-out infinite;
+
+      // Hide percentage text in indeterminate state
+      > .percent {
+        display: none;
+      }
+      
+      // Shimmer effect overlay
+      &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 50%;
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          transparent 0%,
+          rgba(255, 255, 255, 0.5) 30%,
+          rgba(255, 255, 255, 0.8) 50%,
+          rgba(255, 255, 255, 0.5) 70%,
+          transparent 100%
+        );
+        animation: progress-indeterminate-shimmer 1.5s ease-in-out infinite;
+      }
+    }
+
+    &.left > .fill {
+      animation-direction: reverse;
+      
+      &::after {
+        animation-direction: reverse;
+      }
+    }
+  }
+}
+
+@keyframes progress-indeterminate-move {
+  0% {
+    transform: translateX(-100%);
+  }
+  50% {
+    transform: translateX(350%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes progress-indeterminate-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+.ui.loading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  /* Circular Loading Indicator */
+  &.circular {
+    width: 40px;
+    height: 40px;
+    position: relative;
+
+    &::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: 4px solid color(initial, light);
+      border-top-color: color(initial);
+      border-radius: 50%;
+      animation: loading-spin 0.8s linear infinite;
+    }
+
+    /* Circular Loading Sizes */
+    $circular-sizes: (
+      tiny: (size: 20px, border: 2px),
+      small: (size: 30px, border: 3px),
+      large: (size: 60px, border: 5px),
+      huge: (size: 80px, border: 6px)
+    );
+
+    @each $name, $props in $circular-sizes {
+      &.#{$name} {
+        width: map-get($props, size);
+        height: map-get($props, size);
+
+        &::before {
+          border-width: map-get($props, border);
+        }
+      }
+    }
+
+    /* Circular Loading Speeds */
+    $circular-speeds: (
+      slow: 1.6s,
+      fast: 0.4s
+    );
+
+    @each $name, $duration in $circular-speeds {
+      &.#{$name}::before {
+        animation-duration: $duration;
+      }
+    }
+  }
+
+  /* Dots Loading Indicator */
+  &.dots {
+    gap: spacing(xs);
+
+    > span {
+      width: 8px;
+      height: 8px;
+      background: color(initial, light);
+      border-radius: 50%;
+      display: inline-block;
+      animation: loading-dots 1.4s ease-in-out infinite;
+    }
+
+    /* Generate animation delays for dots using loop */
+    $max-dots: 5;
+    $delay-step: 0.2s;
+
+    @for $i from 1 through $max-dots {
+      > span:nth-child(#{$i}) {
+        animation-delay: calc(($i - 1) * #{$delay-step});
+      }
+    }
+
+    /* Dots Loading Sizes */
+    $dots-sizes: (
+      tiny: (size: 4px, gap: calc(spacing(xs) * 0.5)),
+      small: (size: 6px, gap: calc(spacing(xs) * 0.75)),
+      large: (size: 12px, gap: spacing(sm)),
+      huge: (size: 16px, gap: spacing(md))
+    );
+
+    @each $name, $props in $dots-sizes {
+      &.#{$name} {
+        gap: map-get($props, gap);
+
+        > span {
+          width: map-get($props, size);
+          height: map-get($props, size);
+        }
+      }
+    }
+
+    /* Dots Loading Speeds */
+    $dots-speeds: (
+      slow: 2.1s,
+      fast: 0.7s
+    );
+
+    @each $name, $duration in $dots-speeds {
+      &.#{$name} > span {
+        animation-duration: $duration;
+      }
+    }
+  }
+}
+
+@keyframes loading-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes loading-dots {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1.2);
+    opacity: 1;
+  }
+}
+
+.ui.backdrop .ui.loading {
+  position: relative;
+  z-index: 2;
+}
+
+.ui.divider,
+.ui.separator {
+  border: none;
+  margin: spacing(sm) 0;
+  height: $border-width;
+  background-color: color(initial);
+
+  &.vertical {
+    width: $border-width;
+    height: 100%;
+    margin: 0 spacing(sm);
+    display: inline-block;
+    vertical-align: middle;
+  }
+}
+  
+.ui.tooltip {
+  position: absolute;
+  padding: spacing(xs) spacing(sm);
+  background: color(text);
+  color: color(text, inverted);
+  border-radius: border-radius(sm);
+  font-size: font-size(small);
+  font-weight: font-weight(semibold);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+  transform: translate(-50%, -50%);
+  transition: opacity 0.2s ease;
+  box-shadow: shadow(md);
+
+  &.show {
+    opacity: 1;
+  }
+
+  &::after {
+    content: '';
+    position: absolute;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 6px;
+    height: 6px;
+    background-color: color(text);
+  }
+
+  &.top::after {
+    top: 100%;
+    left: 50%;
+  }
+
+  &.bottom::after {
+    top: 0%;
+    left: 50%;
+  }
+
+  &.left::after {
+    left: 100%;
+    top: 50%;
+  }
+
+  &.right::after {
+    left: 0%;
+    top: 50%;
+  }
+}
+
+.ui.breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: font-size(base);
+  color: color(text, secondary);
+
+  .item {
+    display: inline-flex;
+    align-items: center;
+    color: color(text, secondary);
+    text-decoration: none;
+    transition: color 0.15s ease;
+    white-space: nowrap;
+
+    & > i:not(.right) {
+      margin-right: spacing(xs);
+    }
+
+    & > i.right {
+      margin-left: spacing(xs);
+    }
+
+    &:hover {
+      color: color(text);
+    }
+
+    &.active {
+      color: color(text);
+      font-weight: font-weight(semibold);
+      cursor: default;
+      pointer-events: none;
+    }
+
+    &.disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+  }
+
+  .divider {
+    color: color(text, muted);
+    user-select: none;
+    margin: 0 spacing(xs);
+    
+    &::before {
+      content: '/';
+    }
+  }
+
+  // Icon support
+  .item .icon {
+    margin-right: spacing(xs);
+    font-size: 0.9em;
+  }
+
+  // Link styling
+  a.item {
+    &:hover {
+      text-decoration: underline;
+    }
+
+    &.active {
+      text-decoration: none;
+    }
+  }
+
+  // Size variants
+  &.small {
+    font-size: font-size(small);
+    gap: spacing(xs) * 0.75;
+
+    .divider {
+      margin: 0 spacing(xs) * 0.75;
+    }
+  }
+
+  &.large {
+    font-size: font-size(large);
+    gap: spacing(sm);
+
+    .divider {
+      margin: 0 spacing(sm);
+    }
+  }
+
+  // Inverted variant
+  &.inverted {
+    color: color(text, inverted, 0.8);
+
+    .item {
+      color: color(text, inverted, 0.8);
+
+      &:hover {
+        color: color(text, inverted);
+      }
+
+      &.active {
+        color: color(text, inverted);
+      }
+    }
+
+    .divider {
+      color: color(text, inverted, 0.6);
+    }
+  }
+}
+
+.ui.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: spacing(xs);
+  border-radius: border-radius(md);
+  font-weight: font-weight(semibold);
+  padding: spacing-component(button-vertical) spacing-component(button-horizontal);
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  font-size: font-size(base);
+  line-height: line-height(tight);
+  position: relative;
+  background-color: color(initial);
+  color: color(text, inverted);
+
+  > i:not(.right) {
+    margin-right: spacing(xs);
+    margin-left: calc(spacing(xs) * -1);
+  }
+
+  > i.right {
+    margin-left: spacing(xs);
+    margin-right: calc(spacing(xs) * -1);
+    order: 2;
+  }
+
+  &:hover {
+    background-color: color(initial, light);
+  }
+  
+  &.outline {
+    background: transparent;
+    border: $border-width solid;
+    border-color: color(initial, light);
+    color: color(initial);
+
+    &:hover {
+      border-color: color(initial);
+      background: color(initial);
+      color: color(text, inverted);
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+/*
+ _____ _      _     _     
+|  ___(_) ___| | __| |___ 
+| |_  | |/ _ \ |/ _` / __|
+|  _| | |  __/ | (_| \__ \
+|_|   |_|\___|_|\__,_|___/
+*/
+.ui.field,
+.ui.form .field {
+  display: grid;
+  gap: spacing(xs);
+  height: fit-content;
+
+  label {
+    font-size: font-size(medium);
+    font-weight: font-weight(semibold);
+    color: color(text, secondary);
+  }
+}
+
+// Required field indicator - applies to labels in fields or forms
+.ui.field label.required,
+.ui.form label.required,
+.ui.form .field label.required {
+  &::after {
+    content: '*';
+    color: color(red);
+    margin-left: 0.25rem;
+    font-weight: font-weight(bold);
+  }
+}
+
+.ui.form .error-message,
+.ui.field .error-message {
+  display: block;
+  color: color(red);
+  font-size: font-size(medium);
+  margin-top: spacing(xs);
+}
+
+@include input-textarea-selector() {
+  border-radius: border-radius(md);
+  border: $border-width solid color(initial, light);
+  padding: spacing(sm);
+  font: inherit;
+  background: color(input, background);
+  color: color(text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  width: 100%;
+  box-sizing: border-box;
+  outline: none;
+
+  &::placeholder {
+    color: color(text, secondary);
+  }
+  
+  // Error state
+  &.error {
+    background-color: color(red, background);
+    border-color: color(red, light);
+    
+    &:focus {
+      border-color: color(red);
+      box-shadow: 0 10px 24px rgba(220, 53, 69, 0.15);
+    }
+  }
+  
+  // Success state
+  &.success {
+    background-color: color(green, background);
+    border-color: color(green, light);
+    
+    &:focus {
+      border-color: color(green);
+      box-shadow: 0 10px 24px rgba(40, 167, 69, 0.15);
+    }
+  }
+}
+
+// Error/Success states for input wrapper
+.ui.input.error input,
+.ui.input.error textarea,
+.ui.field.error input,
+.ui.field.error textarea,
+.ui.field .input.error input,
+.ui.field .input.error textarea {
+  background-color: color(red, background);
+  border-color: color(red, light);
+  
+  &:focus {
+    border-color: color(red);
+    box-shadow: 0 10px 24px rgba(220, 53, 69, 0.15);
+  }
+}
+
+.ui.input.success input,
+.ui.input.success textarea,
+.ui.field.success input,
+.ui.field.success textarea,
+.ui.field .input.success input,
+.ui.field .input.success textarea {
+  background-color: color(green, background);
+  border-color: color(green, light);
+  
+  &:focus {
+    border-color: color(green);
+    box-shadow: 0 10px 24px rgba(40, 167, 69, 0.15);
+  }
+}
+
+@include textarea-selector() {
+  min-height: 100px;
+  resize: vertical;
+}
+
+@include input-selector('[type="file"]') {
+  position: relative;
+  cursor: pointer;
+
+  &::file-selector-button {
+    padding: spacing(sm) spacing(md);
+    border-radius: border-radius(md);
+    border: none;
+    background-color: color(initial);
+    color: color(text);
+    font: inherit;
+    font-weight: font-weight(semibold);
+    cursor: pointer;
+    margin-right: spacing(md);
+    transition: background 0.2s ease, scale 0.2s ease;
+  }
+
+  &.outline::file-selector-button {
+    background: transparent;
+    border: $border-width solid;
+    border-color: color(initial, light);
+    color: color(initial);
+  }
+
+  &::file-selector-button:hover {
+    background: color(initial, light);
+  }
+
+  &.outline::file-selector-button:hover {
+    border-color: color(initial);
+    background: color(initial);
+    color: color(text, inverted);
+  }
+
+  &::file-selector-button:active {
+    scale: 0.98;
+  }
+}
+
+@include input-selector('[type="number"]') {
+  -moz-appearance: textfield;
+  appearance: textfield;
+
+  &::-webkit-outer-spin-button,
+  &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+  }
+}
+
+@include input-wrapper() {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  input {
+    flex: 1;
+    width: 100%;
+  }
+}
+
+@include input-wrapper-child('> i') {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  color: color(initial, light);
+  font-size: font-size(base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: size(icon);
+  height: size(icon);
+  top: 50%;
+  transform: translateY(-50%);
+
+  &:not(.right) {
+    left: spacing(sm);
+  }
+
+  &.right {
+    right: spacing(sm);
+    left: auto;
+  }
+}
+
+@include input-component(spinner) {
+  position: relative;
+
+  input[type="number"] {
+    padding-right: spacing-component(field-icon);
+  }
+
+  &::before {
+    content: "\f077";
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    right: spacing-component(spinner-controls-right);
+    bottom: 26px;
+    width: 28px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: color(initial);
+    font-size: font-size(small);
+    cursor: pointer;
+    background: transparent;
+    border-radius: border-radius(sm);
+    transition: background 0.2s ease, color 0.2s ease;
+    z-index: 2;
+  }
+
+  &::after {
+    content: "\f078";
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+    position: absolute;
+    right: spacing-component(spinner-controls-right);
+    bottom: 6px;
+    width: 28px;
+    height: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: color(initial);
+    font-size: font-size(small);
+    cursor: pointer;
+    background: transparent;
+    border-radius: border-radius(sm);
+    transition: background 0.2s ease, color 0.2s ease;
+    z-index: 2;
+  }
+}
+
+@include field-component(toggle) {
+  display: flex;
+  align-items: center;
+  gap: spacing(sm);
+  cursor: pointer;
+
+  > input[type="checkbox"] {
+    display: none;
+  }
+
+  > .toggle-switch {
+    position: relative;
+    width: 48px;
+    height: 26px;
+    background: color(toggle, background);
+    border-radius: 9999px;
+    transition: background 0.3s ease;
+    flex-shrink: 0;
+
+    &::before {
+      content: '';
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: color(initial, background);
+      top: 2px;
+      left: 2px;
+      transition: transform 0.3s ease, box-shadow 0.2s ease;
+      box-shadow: shadow(sm);
+    }
+  }
+
+  > input[type="checkbox"]:checked + .toggle-switch {
+    background: color(initial, light);
+
+    &::before {
+      transform: translateX(22px);
+    }
+  }
+
+  &:hover > .toggle-switch {
+    background: color(toggle, background-light);
+  }
+
+  &:hover > input[type="checkbox"]:checked + .toggle-switch {
+    background: color(initial);
+  }
+
+  &.error > .toggle-switch {
+    background-color: color(red, background);
+    border-color: color(red, light);
+    
+    &:focus {
+      border-color: color(red);
+      box-shadow: 0 10px 24px rgba(220, 53, 69, 0.15);
+    }
+  }
+
+  &.success > .toggle-switch {
+    background-color: color(green, background);
+    border-color: color(green, light);
+    
+    &:focus {
+      border-color: color(green);
+      box-shadow: 0 10px 24px rgba(40, 167, 69, 0.15);
+    }
+  }
+
+  > .toggle-label {
+    font-size: font-size(medium);
+    color: color(text);
+    user-select: none;
+  }
+}
+
+.ui.radio-group,
+.ui.field .radio-group,
+.ui.form .radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: spacing(sm);
+}
+
+@include field-component(radio) {
+  display: flex;
+  align-items: center;
+  gap: spacing(sm);
+  cursor: pointer;
+
+  > input[type="radio"] {
+    display: none;
+  }
+
+  > .radio-circle {
+    width: size(icon);
+    height: size(icon);
+    border: $border-width solid color(initial, light);
+    border-radius: 50%;
+    position: relative;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    background-color: color(initial, background);
+
+    &::before {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: color(initial, light);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+  }
+
+  &:hover > .radio-circle {
+    border-color: color(initial);
+
+    &::before {
+      background: color(initial);
+    }
+  }
+
+  &.error > .radio-circle {
+    background-color: color(red, background);
+    border-color: color(red, light);
+    
+    &:focus {
+      border-color: color(red);
+      box-shadow: 0 10px 24px rgba(220, 53, 69, 0.15);
+    }
+  }
+
+  &.success > .radio-circle {
+    background-color: color(green, background);
+    border-color: color(green, light);
+    
+    &:focus {
+      border-color: color(green);
+      box-shadow: 0 10px 24px rgba(40, 167, 69, 0.15);
+    }
+  }
+
+  > input[type="radio"]:checked + .radio-circle::before {
+    transform: translate(-50%, -50%) scale(1);
+  }
+
+  > .radio-label {
+    font-size: font-size(medium);
+    color: color(text);
+    user-select: none;
+  }
+}
+
+@include field-component(checkbox) {
+  display: flex;
+  align-items: center;
+  gap: spacing(sm);
+  cursor: pointer;
+
+  > input[type="checkbox"] {
+    display: none;
+  }
+
+  > .checkbox-box {
+    width: size(icon);
+    height: size(icon);
+    border: $border-width solid color(initial, light);
+    border-radius: border-radius(sm);
+    position: relative;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: color(initial, background);
+
+    &::after {
+      content: '\f00c'; // Font Awesome check icon
+      font-family: 'Font Awesome 5 Free';
+      font-weight: 900;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0;
+      color: color(initial, background);
+      font-size: font-size(small);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+  }
+
+  > input[type="checkbox"]:checked + .checkbox-box {
+    background: color(initial, light);
+    border-color: color(initial, light);
+
+    &::after {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+      color: color(initial, background);
+    }
+  }
+
+  &.error > .checkbox-box {
+    background-color: color(red, background);
+    border-color: color(red, light);
+    
+    &:focus {
+      border-color: color(red);
+      box-shadow: 0 10px 24px rgba(220, 53, 69, 0.15);
+    }
+  }
+
+  &:hover > .checkbox-box {
+    border-color: color(initial);
+  }
+
+  &:hover > input[type="checkbox"]:checked + .checkbox-box {
+    background: color(initial);
+  }
+
+  > .checkbox-label {
+    font-size: font-size(medium);
+    color: color(text);
+    user-select: none;
+  }
+}
+
+@include input-selector('[type="range"]') {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  background: color(initial, light);
+  border-radius: border-radius(sm);
+  outline: none;
+  transition: background 0.2s ease;
+  cursor: pointer;
+  margin: spacing(sm) 0;
+  border: none;
+  padding: 0;
+
+  &:hover {
+    background: color(initial);
+  }
+
+  &:focus {
+    background: color(initial);
+    box-shadow: shadow(sm);
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    background: color(initial, background);
+    border: $border-width solid color(initial);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    box-shadow: shadow(sm);
+  }
+
+  &::-moz-range-thumb {
+    &:hover {
+      transform: scale(1.1);
+      border-color: color(initial);
+      background: color(initial, light);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  &::-moz-range-track {
+    width: 100%;
+    height: 8px;
+    background: color(initial, light);
+    border-radius: border-radius(sm);
+    cursor: pointer;
+  }
+}
+
+.ui.input.searchable,
+.ui.input.dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  border-radius: border-radius(md);
+  border: $border-width solid color(initial, light);
+  padding: spacing(sm);
+  font: inherit;
+  background: color(input, background);
+  color: color(text);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  cursor: pointer;
+  gap: spacing(sm);
+
+  &.error {
+    background-color: color(red, background);
+    border-color: color(red, light);
+    
+    &:focus {
+      border-color: color(red);
+      box-shadow: 0 10px 24px rgba(220, 53, 69, 0.15);
+    }
+  }
+
+  &.success {
+    background-color: color(green, background);
+    border-color: color(green, light);
+    
+    &:focus {
+      border-color: color(green);
+      box-shadow: 0 10px 24px rgba(40, 167, 69, 0.15);
+    }
+  }
+}
+
+.ui.input.datepicker input,
+.ui.input.timepicker input,
+.ui.input.datetimepicker input {
+  cursor: pointer;
+}
+
+.ui.input.searchable .menu,
+.ui.input.dropdown .menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin-top: 4px;
+  background: color(initial, background);
+  border: $border-width solid color(initial, light);
+  border-radius: border-radius(md);
+  box-shadow: shadow(md);
+  max-height: 240px;
+  overflow-y: auto;
+  z-index: 100;
+  transform-origin: top;
+  transform: scaleY(0);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
+
+  &.active {
+    transform: scaleY(1);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  > .item {
+    padding: spacing(xs) spacing(md);
+    cursor: pointer;
+    transition: background 0.2s ease;
+    color: color(text);
+
+    &.filtered {
+      display: none;
+    }
+
+    &:hover {
+      background: color(initial, light);
+    }
+
+    &.empty-message,
+    &.loading-message {
+      cursor: default;
+      pointer-events: none;
+      color: color(text, secondary);
+      font-style: normal;
+
+      &:hover {
+        background: transparent;
+      }
+    }
+  }
+}
+
+.ui.input.searchable > input[type="text"],
+.ui.input.dropdown > input[type="text"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.ui.input.searchable .content,
+.ui.input.dropdown .content {
+  flex: 1;
+  text-align: left;
+  color: color(text, secondary);
+  min-width: 0;
+  position: relative;
+  padding: 0;
+  min-height: 1.5em;
+
+  &.has-selection {
+    color: color(text);
+  }
+}
+
+.ui.input.searchable.action-button .content,
+.ui.input.dropdown.action-button .content,
+.ui.input.datepicker.action-button > input,
+.ui.input.timepicker.action-button > input,
+.ui.input.datetimepicker.action-button > input {
+  padding-right: spacing-component(field-icon);
+}
+
+.ui.input.searchable:has(> i:not(.right)),
+.ui.input.searchable:has(> i.left),
+.ui.input.dropdown:has(> i:not(.right)),
+.ui.input.dropdown:has(> i.left),
+.ui.input:has(> i:not(.right)) > input,
+.ui.field .input:has(> i:not(.right)) > input,
+.ui.form .input:has(> i:not(.right)) > input {
+  padding-left: spacing-component(field-icon);
+}
+
+.ui.input.searchable:has(> i.right):not(.action-button),
+.ui.input.dropdown:has(> i.right):not(.action-button),
+.ui.input:has(> i.right) > input,
+.ui.field .input:has(> i.right) > input,
+.ui.form .input:has(> i.right) > input {
+  padding-right: spacing-component(field-icon);
+}
+
+.ui.input.clearable.clear > input,
+.ui.field .input.clearable.clear > input,
+.ui.form .input.clearable.clear > input {
+  padding-right: spacing-component(field-icon);
+}
+
+.ui.input.dropdown:has(i.right).action-button.arrow::after,
+.ui.input.datepicker:has(i.right).action-button.arrow::after,
+.ui.input.timepicker:has(i.right).action-button.arrow::after,
+.ui.input.datetimepicker:has(i.right).action-button.arrow::after {
+  display: none;
+}
+
+.ui.input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable:has(> input).clear>i.right,
+.ui.field .input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable:has(> input).clear>i.right,
+.ui.form .input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable:has(> input).clear>i.right,
+.ui.input.searchable.action-button>i.right,
+.ui.input.dropdown.action-button:not(.arrow)>i.right,
+.ui.input.datepicker.action-button:not(.arrow)>i.right,
+.ui.input.timepicker.action-button:not(.arrow)>i.right,
+.ui.input.datetimepicker.action-button:not(.arrow)>i.right {
+  display: none;
+}
+
+.ui.input.searchable.action-button::after,
+.ui.input.dropdown.action-button::after,
+.ui.input.datepicker.action-button::after,
+.ui.input.timepicker.action-button::after,
+.ui.input.datetimepicker.action-button::after,
+.ui.input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable:has(> input)::after,
+.ui.field .input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable:has(> input)::after,
+.ui.form .input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable:has(> input)::after {
+  font-family: 'Font Awesome 5 Free';
+  font-weight: 900;
+  color: color(initial);
+  transition: color 0.2s ease, background 0.2s ease;
+  position: absolute;
+  right: 0.65rem;
+  top: 50%;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: size(action-button);
+  height: size(action-button);
+  border-radius: border-radius(sm);
+  cursor: pointer;
+  z-index: 1;
+}
+
+.ui.input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable:has(> input).clear::after,
+.ui.field .input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable:has(> input).clear::after,
+.ui.form .input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable:has(> input).clear::after,
+.ui.input.searchable.action-button.clear::after,
+.ui.input.dropdown.action-button.clear::after,
+.ui.input.datepicker.action-button.clear::after,
+.ui.input.timepicker.action-button.clear::after,
+.ui.input.datetimepicker.action-button.clear::after {
+  content: "\f00d";
+}
+
+.ui.input.searchable.action-button.add::after {
+  content: "\f067";
+}
+
+.ui.input.dropdown.action-button.arrow::after,
+.ui.input.datepicker.action-button.arrow::after,
+.ui.input.timepicker.action-button.arrow::after,
+.ui.input.datetimepicker.action-button.arrow::after {
+  content: "\f078";
+  transition: transform .2s ease, color .2s ease, background .2s ease;
+}
+
+.ui.input.dropdown.action-button.arrow.rotated::after,
+.ui.input.datepicker.action-button.arrow.rotated::after,
+.ui.input.timepicker.action-button.arrow.rotated::after,
+.ui.input.datetimepicker.action-button.arrow.rotated::after {
+  transform: translateY(-50%) rotate(180deg);
+}
+
+.ui.button:disabled,
+.ui.button.disabled,
+.ui.tabs > .header > .tab:disabled,
+.ui.tabs > .header > .tab.disabled,
+.ui.carousel .indicator:disabled,
+.ui.carousel .indicator.disabled,
+.ui.carousel .arrow:disabled,
+.ui.carousel .arrow.disabled,
+.ui.table .table-pagination > button:disabled,
+.ui.table .table-pagination > button.disabled,
+.ui.progress.disabled,
+.ui.input.datepicker.disabled,
+.ui.input.timepicker.disabled,
+.ui.input.datetimepicker.disabled,
+.ui.input.searchable.disabled,
+.ui.input.dropdown.disabled,
+.ui.input.datepicker .calendar.active button:disabled,
+.ui.input.datepicker .calendar.active .calendar-day.disabled,
+.ui.input.datepicker .calendar.active .calendar-year.disabled,
+.ui.tag.action.disabled {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+
+@include input-selector(':disabled') {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+
+@include input-selector('.disabled') {
+  opacity: 0.5;
+  cursor: default;
+  pointer-events: none;
+}
+
+@include field-component(toggle) {
+  input[type="checkbox"]:disabled ~ .toggle-label,
+  input[type="checkbox"]:disabled ~ .toggle-switch,
+  input[type="checkbox"].disabled ~ .toggle-label,
+  input[type="checkbox"].disabled ~ .toggle-switch {
+    opacity: 0.5;
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+@include field-component(radio) {
+  input[type="radio"]:disabled ~ .radio-label,
+  input[type="radio"]:disabled ~ .radio-circle,
+  input[type="radio"].disabled + .radio-label,
+  input[type="radio"].disabled + .radio-circle,
+  :has(input[type="radio"]:disabled),
+  :has(input[type="radio"].disabled) {
+    opacity: 0.5;
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+@include field-component(checkbox) {
+  input[type="checkbox"]:disabled ~ .checkbox-label,
+  input[type="checkbox"]:disabled ~ .checkbox-box,
+  input[type="checkbox"].disabled + .checkbox-label,
+  input[type="checkbox"].disabled ~ .checkbox-box {
+    opacity: 0.5;
+    cursor: default;
+    pointer-events: none;
+  }
+}
+
+.ui.input.datepicker .calendar .calendar-nav button,
+.ui.input.timepicker .time-selector .time-nav button,
+.ui.input.datetimepicker .calendar .calendar-nav button,
+.ui.input.datetimepicker .time-selector .time-nav button {
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  color: color(text, secondary);
+  border-radius: border-radius(sm);
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.ui.input.datepicker .calendar .calendar-title,
+.ui.input.timepicker .time-selector .time-title,
+.ui.input.datetimepicker .calendar .calendar-title,
+.ui.input.datetimepicker .time-selector .time-title {
+  font-weight: font-weight(semibold);
+  color: color(text);
+  transition: color 0.2s ease, background 0.2s ease;
+  border-radius: border-radius(sm);
+  margin: 0 calc(spacing(xs) * -1);
+  flex: 1;
+  text-align: center;
+  cursor: pointer;
+}
+
+.ui.input.searchable .content .tag,
+.ui.input.dropdown .content .tag {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing-component(tag);
+  background: transparent;
+  border: $border-width solid color(initial, light);
+  cursor: pointer;
+  color: color(action-add);
+  opacity: 0.6;
+  transition: opacity 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  padding: calc(spacing-component(tag) - 2px) spacing(xs) calc(spacing-component(tag) - 3px) spacing(xs);
+  margin-bottom: 0px;
+  border-radius: border-radius(sm);
+  font-size: font-size(small);
+  font-weight: font-weight(semibold);
+  transform: scale(1);
+}
+
+/* Standalone Tags */
+.ui.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing-component(tag);
+  background: transparent;
+  border: $border-width solid color(initial);
+  color: color(initial);
+  opacity: 0.6;
+  transition: opacity 0.2s ease, color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+  padding: calc(spacing-component(tag) - 2px) spacing(xs) calc(spacing-component(tag) - 3px) spacing(xs);
+  margin-bottom: 0px;
+  border-radius: border-radius(sm);
+  font-size: font-size(small);
+  font-weight: font-weight(semibold);
+  transform: scale(1);
+
+  &.action {	
+    cursor: pointer;
+  }
+  
+  &.action:hover {
+    opacity: 1.0;
+    background: color(initial, light);
+  }
+  
+  &.action:active {
+    opacity: 1.0;
+    background: color(initial);
+    color: color(text, inverted);
+    border-color: color(initial);
+  }
+}
+
+.ui.input.datepicker .calendar .calendar-year,
+.ui.input.datepicker .calendar .calendar-day,
+.ui.input.datetimepicker .calendar .calendar-year,
+.ui.input.datetimepicker .calendar .calendar-day {
+  text-align: center;
+  cursor: pointer;
+  border-radius: border-radius(sm);
+  transition: background 0.2s ease, color 0.2s ease;
+  padding: 0 0.2rem;
+  color: color(text);
+}
+
+.ui.input.datepicker .calendar .calendar-day.other-month,
+.ui.input.datetimepicker .calendar .calendar-day.other-month {
+  opacity: 0.3;
+  cursor: default;
+  pointer-events: none;
+}
+
+.ui.input.datepicker .calendar-day.today,
+.ui.input.datetimepicker .calendar-day.today {
+  font-weight: font-weight(semibold);
+  border: $border-width solid color(initial, light);
+}
+
+.ui.input.searchable.action-button:hover::after,
+.ui.input.searchable .content .tag:hover,
+.ui.input.dropdown.action-button:hover::after,
+.ui.input.dropdown .content .tag:hover,
+.ui.input.datepicker.action-button:hover::after,
+.ui.input.datepicker .calendar .calendar-nav button:hover,
+.ui.input.datepicker .calendar .calendar-title:hover,
+.ui.input.datepicker .calendar .calendar-year:hover,
+.ui.input.datepicker .calendar .calendar-day:not(.other-month):hover,
+.ui.input.timepicker.action-button:hover::after,
+.ui.input.datetimepicker.action-button:hover::after,
+.ui.input.datetimepicker .calendar .calendar-nav button:hover,
+.ui.input.datetimepicker .calendar .calendar-title:hover,
+.ui.input.datetimepicker .calendar .calendar-year:hover,
+.ui.input.datetimepicker .calendar .calendar-day:not(.other-month):hover,
+/* Spinner Hover States */
+.ui.input.spinner:hover::before,
+.ui.field .input.spinner:hover::before,
+.ui.form .input.spinner:hover::before,
+.ui.input.spinner:hover::after,
+.ui.field .input.spinner:hover::after,
+.ui.form .input.spinner:hover::after {
+  opacity: 1.0;
+  background: color(initial, light);
+}
+
+.ui.input.searchable.action-button.pressing:not(.clear):not(.add)::after,
+.ui.input.searchable .content .tag:active,
+.ui.input.dropdown.action-button.active.arrow::after,
+.ui.input.dropdown .content .tag:active,
+.ui.input.datepicker.action-button.pressing:not(.clear)::after,
+.ui.input.datepicker.action-button.active.arrow::after,
+.ui.input.datepicker .calendar .calendar-nav button:active,
+.ui.input.datepicker .calendar .calendar-title:active,
+.ui.input.datepicker .calendar .calendar-year:active,
+.ui.input.datepicker .calendar .calendar-year.selected,
+.ui.input.datepicker .calendar .calendar-day:not(.other-month):active,
+.ui.input.datepicker .calendar .calendar-day:not(.other-month).selected,
+.ui.input.timepicker.action-button.pressing:not(.clear)::after,
+.ui.input.timepicker.action-button.active.arrow::after,
+.ui.input.datetimepicker.action-button.pressing:not(.clear)::after,
+.ui.input.datetimepicker.action-button.active.arrow::after,
+.ui.input.datetimepicker .calendar .calendar-nav button:active,
+.ui.input.datetimepicker .calendar .calendar-title:active,
+.ui.input.datetimepicker .calendar .calendar-year:active,
+.ui.input.datetimepicker .calendar .calendar-year.selected,
+.ui.input.datetimepicker .calendar .calendar-day:not(.other-month):active,
+.ui.input.datetimepicker .calendar .calendar-day:not(.other-month).selected,
+.ui.input.spinner.pressing-up::before,
+.ui.field .input.spinner.pressing-up::before,
+.ui.form .input.spinner.pressing-up::before {
+  opacity: 1;
+  background: color(initial);
+  color: color(text, inverted);
+}
+
+.ui.input.spinner.pressing-down::after,
+.ui.field .input.spinner.pressing-down::after,
+.ui.form .input.spinner.pressing-down::after {
+  opacity: 1;
+  background: color(initial);
+}
+.ui.input.searchable > .menu > .item.highlighted,
+.ui.input.searchable > .menu > .item:active,
+.ui.input.dropdown > .menu > .item.highlighted,
+.ui.input.dropdown > .menu > .item:active {
+  opacity: 1;
+  background: color(initial);
+  color: color(text, inverted);
+}
+
+/* Input/Textarea Hover States */
+@include input-textarea-selector(':not(:disabled):not(.disabled):hover') {
+  box-shadow: shadow(sm);
+}
+
+.ui.input.searchable:hover,
+.ui.input.dropdown:hover,
+.ui.input.datepicker:hover,
+.ui.input.datetimepicker:hover {
+  box-shadow: shadow(sm);
+}
+
+/* Input/Textarea Focus States */
+@include input-textarea-selector(':focus') {
+  border-color: color(initial);
+  box-shadow: shadow(md);
+}
+
+.ui.input.searchable:focus,
+.ui.input.searchable.active,
+.ui.input.dropdown:focus,
+.ui.input.dropdown.active,
+.ui.input.datepicker.active > input,
+.ui.input.timepicker.active > input,
+.ui.input.datetimepicker.active > input {
+  border-color: color(initial);
+  box-shadow: shadow(md);
+}
+
+/* Action Button Colors */
+.ui.input.searchable.action-button.clearable.clear:not(.pressing)::after,
+.ui.input.dropdown.action-button.clearable.clear:not(.pressing)::after,
+.ui.input.datepicker.action-button.clearable.clear:not(.pressing)::after,
+.ui.input.timepicker.action-button.clearable.clear:not(.pressing)::after,
+.ui.input.datetimepicker.action-button.clearable.clear:not(.pressing)::after,
+.ui.input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable.clear:not(.pressing)::after,
+.ui.field .input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable.clear:not(.pressing)::after,
+.ui.form .input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable.clear:not(.pressing)::after {
+  color: color(action-clear);
+}
+
+.ui.input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable.clear:hover::after,
+.ui.field .input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable.clear:hover::after,
+.ui.form .input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable.clear:hover::after,
+.ui.input.searchable.action-button.clearable.clear:hover::after,
+.ui.input.dropdown.action-button.clearable.clear:hover::after,
+.ui.input.datepicker.action-button.clearable.clear:hover::after,
+.ui.input.timepicker.action-button.clearable.clear:hover::after,
+.ui.input.datetimepicker.action-button.clearable.clear:hover::after {
+  background-color: color(action-clear, light);
+}
+
+.ui.input.searchable.action-button.clearable.clear.pressing::after,
+.ui.input.dropdown.action-button.clearable.clear.pressing::after,
+.ui.input.datepicker.action-button.clearable.clear.pressing::after,
+.ui.input.timepicker.action-button.clearable.clear.pressing::after,
+.ui.input.datetimepicker.action-button.clearable.clear.pressing::after,
+.ui.input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable.clear.pressing::after,
+.ui.field .input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable.clear.pressing::after,
+.ui.form .input:not(.searchable):not(.dropdown):not(.datepicker):not(.timepicker):not(.datetimepicker):not(.spinner).clearable.clear.pressing::after {
+  background: color(action-clear);
+  color: color(text, inverted);
+}
+
+.ui.input.searchable.action-button.add:not(.pressing)::after {
+  color: color(action-add);
+}
+
+.ui.input.searchable.action-button.add:hover::after {
+  background-color: color(action-add, light);
+}
+
+.ui.input.searchable.action-button.add.pressing::after {
+  background: color(action-add);
+  color: color(text, inverted);
+}
+
+
+/* Menu z-index override (higher priority) */
+.ui.input.searchable .menu,
+.ui.input.dropdown .menu {
+  z-index: 1000;
+  transform: scaleY(0);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform .2s ease, opacity .2s ease, visibility .2s ease;
+}
+
+.ui.input.searchable .menu.active,
+.ui.input.dropdown .menu.active {
+  transform: scaleY(1);
+  opacity: 1;
+  visibility: visible;
+}
+
+.ui.input.searchable .content .search-input,
+.ui.input.dropdown .content .search-input {
+  position: relative;
+  padding: 0;
+  flex: 1;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font: inherit;
+  color: color(text);
+  outline: none;
+  width: 100%;
+  min-width: 120px;
+  z-index: 2;
+  display: none;
+  box-shadow: none;
+
+  &::placeholder {
+    color: color(text, secondary);
+  }
+}
+
+.ui.input.searchable.active .content .search-input,
+.ui.input.dropdown.active .content .search-input {
+  display: block !important;
+}
+
+.ui.input.searchable:not(.active) .content .search-input,
+.ui.input.dropdown:not(.active) .content .search-input {
+  display: none !important;
+}
+
+.ui.input.searchable.multiple .content,
+.ui.input.dropdown.multiple .content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing-component(tag);
+  align-items: center;
+}
+
+/* ==========================================================================
+    ANIMATIONS
+    ========================================================================== */
+
+/* Tag animations */
+.ui.input.searchable .content .tag.tag-enter,
+.ui.input.dropdown .content .tag.tag-enter {
+  transform: scale(0);
+  animation: tagScaleIn .2s ease forwards;
+}
+
+.ui.input.searchable .content .tag.tag-exit,
+.ui.input.dropdown .content .tag.tag-exit {
+  transform: scale(1);
+  animation: tagScaleOut .2s ease forwards;
+}
+
+@keyframes tagScaleIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
+
+@keyframes tagScaleOut {
+  from {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  to {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+
+/* Date & Time Picker Components */
+.ui.input input[type="date"]::-webkit-calendar-picker-indicator,
+.ui.field input[type="date"]::-webkit-calendar-picker-indicator,
+.ui.form input[type="date"]::-webkit-calendar-picker-indicator,
+.ui.input input[type="time"]::-webkit-calendar-picker-indicator,
+.ui.field input[type="time"]::-webkit-calendar-picker-indicator,
+.ui.form input[type="time"]::-webkit-calendar-picker-indicator,
+.ui.input input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+.ui.field input[type="datetime-local"]::-webkit-calendar-picker-indicator,
+.ui.form input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  display: none;
+  -webkit-appearance: none;
+}
+
+.ui.input.datepicker .calendar,
+.ui.input.timepicker .time-selector,
+.ui.input.datetimepicker .calendar,
+.ui.input.datetimepicker .time-selector {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  background: color(initial, background);
+  border: $border-width solid color(initial, light);
+  border-radius: border-radius(md);
+  box-shadow: shadow(md);
+  z-index: 100;
+  transform-origin: top;
+  transform: scaleY(0);
+  opacity: 0;
+  visibility: hidden;
+  transition: transform 0.2s ease, opacity 0.2s ease, visibility 0.2s ease;
+  padding: spacing(md);
+}
+
+.ui.input.datepicker .calendar.active,
+.ui.input.timepicker .time-selector.active,
+.ui.input.datetimepicker .calendar.active,
+.ui.input.datetimepicker .time-selector.active {
+  transform: scaleY(1);
+  opacity: 1;
+  visibility: visible;
+}
+
+.ui.input.datepicker .calendar .calendar-header,
+.ui.input.datetimepicker .calendar .calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: spacing(xs);
+}
+
+.ui.input.datepicker .calendar .calendar-nav,
+.ui.input.datetimepicker .calendar .calendar-nav {
+  display: flex;
+  align-items: center;
+  gap: spacing(sm);
+  width: 100%;
+  align-items: stretch;
+}
+
+.ui.input.datepicker .calendar .calendar-grid,
+.ui.input.datetimepicker .calendar .calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: spacing(xs);
+}
+
+.ui.input.datepicker .calendar .calendar-year-grid,
+.ui.input.datetimepicker .calendar .calendar-year-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: spacing(xs);
+}
+
+.ui.input.datepicker .calendar .calendar-day-header,
+.ui.input.datetimepicker .calendar .calendar-day-header {
+  text-align: center;
+  font-size: font-size(small);
+  font-weight: font-weight(semibold);
+  color: color(text, secondary);
+}
+
+.ui.input.timepicker .time-selector .time-wheel-container,
+.ui.input.datetimepicker .time-selector .time-wheel-container {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ui.input.timepicker .time-selector .time-wheel-divider,
+.ui.input.datetimepicker .time-selector .time-wheel-divider {
+  position: absolute;
+  top: calc(50% - 41px);
+  z-index: 3;
+  font-size: font-size(h3);
+  font-weight: font-weight(semibold);
+  color: color(initial);
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 40px;
+  line-height: line-height(tight);
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, transparent 0%, color(initial, background) 30%, color(initial, background) 70%, transparent 100%);
+}
+
+.ui.input.timepicker .time-selector .time-wheel-colon-1,
+.ui.input.datetimepicker .time-selector .time-wheel-colon-1
+{
+  left: calc(50%);
+}
+
+/* When seconds are present, adjust positions */
+.ui.input.timepicker .time-selector .time-wheel-container.has-seconds .time-wheel-colon-1,
+.ui.input.datetimepicker .time-selector .time-wheel-container.has-seconds .time-wheel-colon-1 
+{
+  left: calc(33.33%);
+}
+
+.ui.input.timepicker .time-selector .time-wheel-colon-2,
+.ui.input.datetimepicker .time-selector .time-wheel-colon-2
+{
+  left: calc(66.66%);
+}
+
+.ui.input.timepicker .time-selector .time-wheel,
+.ui.input.datetimepicker .time-selector .time-wheel {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  border-right: $border-width solid color(initial, light);
+}
+
+.ui.input.timepicker .time-selector .time-wheel:last-child,
+.ui.input.datetimepicker .time-selector .time-wheel:last-child {
+  border-right: none;
+}
+
+.ui.input.timepicker .time-selector .time-wheel-inner,
+.ui.input.datetimepicker .time-selector .time-wheel-inner {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 80px 0px;
+  width: 80px;
+  cursor: grab;
+}
+
+.ui.input.timepicker .time-selector .time-wheel-inner:active,
+.ui.input.datetimepicker .time-selector .time-wheel-inner:active {
+  cursor: grabbing;
+}
+
+.ui.input.timepicker .time-selector .time-wheel-inner::-webkit-scrollbar,
+.ui.input.datetimepicker .time-selector .time-wheel-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.ui.input.timepicker .time-selector .time-wheel-inner,
+.ui.input.datetimepicker .time-selector .time-wheel-inner {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.ui.input.timepicker .time-selector .time-wheel-item,
+.ui.input.datetimepicker .time-selector .time-wheel-item {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: font-size(base);
+  font-weight: font-weight(medium);
+  color: color(text, secondary);
+  transition: color 0.2s ease, font-weight 0.2s ease;
+  user-select: none;
+  cursor: pointer;
+
+  &.time-wheel-spacer {
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  &.selected {
+    color: color(initial);
+    font-weight: font-weight(semibold);
+    font-size: font-size(h5);
+  }
+}
+
+.ui.input.timepicker .time-selector .time-wheel::before,
+.ui.input.datetimepicker .time-selector .time-wheel::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 80px;
+  height: 40px;
+  border-top: $border-width solid color(initial, light);
+  border-bottom: $border-width solid color(initial, light);
+  pointer-events: none;
+  z-index: 2;
+  background: transparent;
+}
+
+.ui.input.timepicker .time-selector .time-wheel-container::before,
+.ui.input.datetimepicker .time-selector .time-wheel-container::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 80px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(to bottom, color(initial, background) 0%, transparent 100%);
+}
+
+.ui.input.timepicker .time-selector .time-wheel-container::after,
+.ui.input.datetimepicker .time-selector .time-wheel-container::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 80px;
+  pointer-events: none;
+  z-index: 1;
+  background: linear-gradient(to top, color(initial, background) 0%, transparent 100%);
+}
+
+.ui.carousel {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  border-radius: border-radius(md);
+
+  .container {
+    display: flex;
+    transition: transform 0.3s ease;
+    will-change: transform;
+    height: 100%;
+  }
+
+  &.vertical .container {
+    flex-direction: column;
+  }
+
+  .slide {
+    min-width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &.vertical .slide {
+    min-width: auto;
+    min-height: 100%;
+    width: 100%;
+    flex-shrink: 0;
+  }
+
+  /* Navigation Arrows */
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: color(initial, background);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    color: color(text);
+    transition: background 0.2s ease, opacity 0.2s ease, scale 0.2s ease;
+    box-shadow: shadow(md);
+
+    &:hover {
+      background: color(initial, light);
+    }
+
+    &:active {
+      scale: 0.98;
+      color: color(text, inverted);
+      background: color(initial);
+    }
+
+    /* Horizontal arrows */
+    &.left {
+      left: spacing(md);
+    }
+
+    &.right {
+      right: spacing(md);
+    }
+  }
+
+  /* Vertical arrows */
+  &.vertical .arrow {
+    &.up {
+      top: spacing(md);
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      bottom: auto;
+    }
+
+    &.down {
+      bottom: spacing(md);
+      top: auto;
+      left: 50%;
+      transform: translateX(-50%) translateY(0);
+      right: auto;
+    }
+  }
+
+  /* Indicators */
+  .indicators {
+    position: absolute;
+    display: flex;
+    gap: spacing(xs);
+    z-index: 10;
+  }
+
+  /* Horizontal indicators - bottom (default) */
+  &:not(.vertical) .indicators {
+    bottom: spacing(md);
+    left: 50%;
+    transform: translateX(-50%);
+    flex-direction: row;
+
+    &.top {
+      top: spacing(md);
+      bottom: auto;
+    }
+  }
+
+  /* Vertical indicators - right (default) */
+  &.vertical .indicators {
+    right: spacing(md);
+    top: 50%;
+    left: auto;
+    bottom: auto;
+    transform: translateY(-50%);
+    flex-direction: column;
+
+    &.left {
+      left: spacing(md);
+      right: auto;
+    }
+  }
+
+  .indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: color(initial, background);
+    border: $border-width solid color(initial, light);
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+    padding: 0;
+
+    &:hover {
+      background: color(initial, light);
+      transform: scale(1.2);
+    }
+
+    &:active,
+    &.active {
+      background: color(initial);
+      transform: scale(1.3);
+    }
+  }
+}
+
+/*
+    _                         _ _     _ _ _ _         
+   / \   ___ ___ ___  ___ ___(_) |__ (_) (_) |_ _   _ 
+  / _ \ / __/ __/ _ \/ __/ __| | '_ \| | | | __| | | |
+ / ___ \ (_| (_|  __/\__ \__ \ | |_) | | | | |_| |_| |
+/_/   \_\___\___\___||___/___/_|_.__/|_|_|_|\__|\__, |
+                                                |___/ 
+*/
+@media (prefers-reduced-motion:reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+  ____      _                
+ / ___|___ | | ___  _ __ ___ 
+| |   / _ \| |/ _ \| '__/ __|
+| |__| (_) | | (_) | |  \__ \
+ \____\___/|_|\___/|_|  |___/
+*/
+@each $color in $color-classes {
+  .ui.card.#{$color}:not(.inverted),
+  .ui.message.#{$color}:not(.inverted),
+  .ui.table.#{$color}:not(.inverted),
+  .ui.table.#{$color}:not(.inverted) > .table-pagination > button,
+  .ui.carousel.#{$color} .arrow,
+  .ui.carousel.#{$color} .indicator {
+    background-color: color($color, background);
+  }
+
+  /* Button */
+  .ui.button.#{$color}:not(.outline):hover,
+  /* File */
+  .ui.input.#{$color} input[type="file"]:not(.outline)::file-selector-button:hover,
+  .ui.field.#{$color} input[type="file"]:not(.outline)::file-selector-button:hover,
+  .ui.field .input.#{$color} input[type="file"]:not(.outline)::file-selector-button:hover,
+  .ui.input input[type="file"].#{$color}:not(.outline)::file-selector-button:hover,
+  .ui.field input[type="file"].#{$color}:not(.outline)::file-selector-button:hover,
+  .ui.form .input.#{$color} input[type="file"]:not(.outline)::file-selector-button:hover,
+  .ui.form .field.#{$color} input[type="file"]:not(.outline)::file-selector-button:hover,
+  .ui.form input[type="file"].#{$color}:not(.outline)::file-selector-button:hover,
+  /* Checkbox */
+  .ui.checkbox.#{$color} > input[type="checkbox"]:checked + .checkbox-box,
+  .ui.field.#{$color} .checkbox > input[type="checkbox"]:checked + .checkbox-box,
+  .ui.field .checkbox.#{$color} > input[type="checkbox"]:checked + .checkbox-box,
+  .ui.form .field.#{$color} .checkbox > input[type="checkbox"]:checked + .checkbox-box,
+  .ui.form .checkbox.#{$color} > input[type="checkbox"]:checked + .checkbox-box,
+  /* Radio */
+  .ui.radio.#{$color} > .radio-circle::before,
+  .ui.field.#{$color} .radio > .radio-circle::before,
+  .ui.field .radio.#{$color} > .radio-circle::before,
+  .ui.form .field.#{$color} .radio > input[type="radio"]:checked + .radio-circle::before,
+  .ui.form .radio.#{$color} > input[type="radio"]:checked + .radio-circle::before,
+  /* Toggle */
+  .ui.toggle.#{$color} > input[type="checkbox"]:checked + .toggle-switch,
+  .ui.field.#{$color} .toggle > input[type="checkbox"]:checked + .toggle-switch,
+  .ui.field .toggle.#{$color} > input[type="checkbox"]:checked + .toggle-switch,
+  .ui.form .field.#{$color} .toggle > input[type="checkbox"]:checked + .toggle-switch,
+  .ui.form .toggle.#{$color} > input[type="checkbox"]:checked + .toggle-switch,
+  /* Range */
+  .ui.input.#{$color} input[type="range"]:hover,
+  .ui.field.#{$color} input[type="range"]:hover,
+  .ui.field .input.#{$color} input[type="range"]:hover,
+  .ui.input input[type="range"].#{$color}:hover,
+  .ui.field input[type="range"].#{$color}:hover,
+  .ui.form .field.#{$color} input[type="range"]:hover,
+  .ui.form .input.#{$color} input[type="range"]:hover,
+  .ui.form input[type="range"].#{$color}:hover,
+  /* Spinner */
+  .ui.input.spinner.#{$color}:not(.pressing-up):not(.clear):hover::before,
+  .ui.input.spinner.#{$color}:not(.pressing-up):not(.clear):hover::after,
+  /* Searchable */
+  .ui.input.searchable.#{$color}.action-button:not(.pressing):not(.active):not(.clear):not(.add):hover::after,
+  .ui.input.searchable.#{$color} .content .tag:hover,
+  .ui.input.searchable.#{$color} > .menu > .item:hover,
+  /* Dropdown*/
+  .ui.input.dropdown.#{$color}.action-button:not(.pressing):not(.active):not(.clear):hover::after,
+  .ui.input.dropdown.#{$color} .content .tag:hover,
+  .ui.input.dropdown.#{$color} > .menu > .item:hover,
+  /* Date Picker */
+  .ui.input.datepicker.#{$color}.action-button:not(.pressing):not(.active):not(.clear):hover::after,
+  .ui.input.datepicker.#{$color} .calendar .calendar-nav button:hover,
+  .ui.input.datepicker.#{$color} .calendar .calendar-title:hover,
+  .ui.input.datepicker.#{$color} .calendar .calendar-year:hover,
+  .ui.input.datepicker.#{$color} .calendar .calendar-day:not(.other-month):hover,
+  /* Time Picker */
+  .ui.input.timepicker.#{$color}.action-button:not(.pressing):not(.active):not(.clear):hover::after,
+  /* DateTime Picker */
+  .ui.input.datetimepicker.#{$color}.action-button:not(.pressing):not(.active):not(.clear):hover::after,
+  .ui.input.datetimepicker.#{$color} .calendar .calendar-nav button:hover,
+  .ui.input.datetimepicker.#{$color} .calendar .calendar-title:hover,
+  .ui.input.datetimepicker.#{$color} .calendar .calendar-year:hover,
+  .ui.input.datetimepicker.#{$color} .calendar .calendar-day:not(.other-month):hover,
+  /* Tabs */
+  .ui.tabs.#{$color} > .header > .tab:hover,
+  .ui.tabs.#{$color} > .header > .tab.active,
+  .ui.tabs > .header > .tab.#{$color}:hover,
+  .ui.tabs > .header > .tab.#{$color}.active,
+  .ui.accordion.card.#{$color}:not(.active) > .header:hover::after,
+  .ui.tabs.#{$color}:not(.simple) > .content,
+  .ui.tabs:has(> .header > .tab.#{$color}.active):not(.simple) > .content,
+  /* Table */
+  .ui.table.#{$color} .table-pagination > button:hover:not(:disabled),
+  /* Carousel */
+  .ui.carousel.#{$color} .arrow:hover,
+  .ui.carousel.#{$color} .indicator:hover,
+  /* Loading Dots */
+  .ui.loading.dots.#{$color} > span,
+  .ui.tag.action.#{$color}:hover{
+      background-color: color($color, light);
+  }
+
+
+  /* Card */
+  .ui.card.#{$color}.inverted,
+  /* Message */
+  .ui.message.#{$color}.inverted,
+  /* Table */
+  .ui.table.#{$color}.inverted,
+  /* Divider */
+  .ui.divider.#{$color},
+  /* Separator */
+  .ui.separator.#{$color},
+  /* Button */
+  .ui.button.#{$color}:not(.outline),
+  .ui.button.#{$color}.outline:hover,
+  /* File */
+  .ui.input.#{$color} input[type="file"]:not(.outline)::file-selector-button,
+  .ui.field.#{$color} input[type="file"]:not(.outline)::file-selector-button,
+  .ui.input input[type="file"].#{$color}:not(.outline)::file-selector-button,
+  .ui.field input[type="file"].#{$color}:not(.outline)::file-selector-button,
+  .ui.form .field.#{$color} input[type="file"]:not(.outline)::file-selector-button,
+  .ui.form .input.#{$color} input[type="file"]:not(.outline)::file-selector-button,
+  .ui.form input[type="file"].#{$color}:not(.outline)::file-selector-button:hover,
+  .ui.input.#{$color} input[type="file"].outline::file-selector-button:hover,
+  .ui.field.#{$color} input[type="file"].outline::file-selector-button:hover,
+  .ui.input input[type="file"].#{$color}.outline::file-selector-button:hover,
+  .ui.field input[type="file"].#{$color}.outline::file-selector-button:hover,
+  .ui.form .field.#{$color} input[type="file"].outline::file-selector-button:hover,
+  .ui.form .input.#{$color} input[type="file"].outline::file-selector-button:hover,
+  .ui.form input[type="file"].#{$color}.outline::file-selector-button:hover,
+  /* Checkbox */
+  .ui.checkbox.#{$color}:hover input[type="checkbox"]:checked + .checkbox-box,
+  .ui.field.#{$color} .checkbox:hover input[type="checkbox"]:checked + .checkbox-box,
+  .ui.field .checkbox.#{$color}:hover input[type="checkbox"]:checked + .checkbox-box,
+  .ui.form .field.#{$color} .checkbox:hover input[type="checkbox"]:checked + .checkbox-box,
+  .ui.form .checkbox.#{$color}:hover input[type="checkbox"]:checked + .checkbox-box,
+  /* Radio */
+  .ui.radio.#{$color}:hover > .radio-circle::before,
+  .ui.field.#{$color} .radio:hover > .radio-circle::before,
+  .ui.field .radio.#{$color}:hover > .radio-circle::before,
+  .ui.form .field.#{$color} .radio:hover input[type="radio"]:checked + .radio-circle::before,
+  .ui.form .radio.#{$color}:hover input[type="radio"]:checked + .radio-circle::before,
+  /* Toggle */
+  .ui.toggle.#{$color}:hover > input[type="checkbox"]:checked + .toggle-switch,
+  .ui.field.#{$color} .toggle:hover > input[type="checkbox"]:checked + .toggle-switch,
+  .ui.field .toggle.#{$color}:hover > input[type="checkbox"]:checked + .toggle-switch,
+  .ui.form .field.#{$color} .toggle:hover input[type="checkbox"]:checked + .toggle-switch,
+  .ui.form .toggle.#{$color}:hover input[type="checkbox"]:checked + .toggle-switch,
+  /* Range */
+  .ui.input.#{$color} input[type="range"]:focus,
+  .ui.field.#{$color} input[type="range"]:focus,
+  .ui.input input[type="range"].#{$color}:focus,
+  .ui.field input[type="range"].#{$color}:focus,
+  .ui.form .field.#{$color} input[type="range"]:focus,
+  .ui.form .input.#{$color} input[type="range"]:focus,
+  .ui.form input[type="range"].#{$color}:focus,
+  /* Spinner */
+  .ui.input.spinner.#{$color}.pressing-up::before,
+  .ui.input.spinner.#{$color}.pressing-down::after,
+  /* Searchable */
+  .ui.input.searchable.#{$color}.action-button.pressing:not(.clear):not(.add)::after,
+  .ui.input.searchable.#{$color} .content .tag:active,
+  .ui.input.searchable.#{$color} > .menu > .item.highlighted,
+  .ui.input.searchable.#{$color} > .menu > .item:active,
+  /* Dropdown */
+  .ui.input.dropdown.#{$color}.action-button.active.arrow::after,
+  .ui.input.dropdown.#{$color} .content .tag:active,
+  .ui.input.dropdown.#{$color} > .menu > .item.highlighted,
+  .ui.input.dropdown.#{$color} > .menu > .item:active,
+  /* Date Picker */
+  .ui.input.datepicker.#{$color} .calendar .calendar-nav button:active,
+  .ui.input.datepicker.#{$color} .calendar .calendar-title:active,
+  .ui.input.datepicker.#{$color} .calendar .calendar-year:active,
+  .ui.input.datepicker.#{$color} .calendar .calendar-year.selected,
+  .ui.input.datepicker.#{$color} .calendar .calendar-day:not(.other-month):active,
+  .ui.input.datepicker.#{$color} .calendar .calendar-day:not(.other-month).selected,
+  /* DateTime Picker */
+  .ui.input.datetimepicker.#{$color} .calendar .calendar-nav button:active,
+  .ui.input.datetimepicker.#{$color} .calendar .calendar-title:active,
+  .ui.input.datetimepicker.#{$color} .calendar .calendar-year:active,
+  .ui.input.datetimepicker.#{$color} .calendar .calendar-year.selected,
+  .ui.input.datetimepicker.#{$color} .calendar .calendar-day:not(.other-month):active,
+  .ui.input.datetimepicker.#{$color} .calendar .calendar-day:not(.other-month).selected,
+  /* Date Picker */
+  .ui.input.datepicker.#{$color}.action-button.pressing:not(.clear)::after,
+  .ui.input.datepicker.#{$color}.action-button.active.arrow::after,
+  .ui.input.timepicker.#{$color}.action-button.pressing:not(.clear)::after,
+  .ui.input.timepicker.#{$color}.action-button.active.arrow::after,
+  .ui.input.datetimepicker.#{$color}.action-button.pressing:not(.clear)::after,
+  .ui.input.datetimepicker.#{$color}.action-button.active.arrow::after,
+  /* Tabs */
+  .ui.tabs.#{$color} > .header > .tab:active,
+  .ui.tabs > .header > .tab.#{$color}:active,
+  .ui.tabs.#{$color}.inverted > .header > .tab.active:not(:active),
+  .ui.tabs.inverted > .header > .tab.#{$color}.active:not(:active),
+  .ui.tabs > .header > .tab.#{$color}.active.inverted:not(:active),
+  .ui.tabs.#{$color}.inverted:not(.simple) > .content,
+  .ui.tabs.inverted:has(> .header > .tab.#{$color}.active):not(.simple) > .content,
+  .ui.tabs:has(> .header > .tab.#{$color}.active.inverted):not(.simple) > .content,
+  /* Accordion */
+  .ui.accordion.card.#{$color} > .header:active::after,
+  .ui.accordion.card:not(.active).#{$color}.active > .header::after,
+  /* Table */
+  .ui.table.#{$color} .table-pagination > button:active:not(:disabled),
+  .ui.table.#{$color} .table-pagination > button.active,
+  /* Carousel */
+  .ui.carousel.#{$color} .arrow:active,
+  .ui.carousel.#{$color} .arrow.active,
+  .ui.carousel.#{$color} .indicator:active,
+  .ui.carousel.#{$color} .indicator.active,
+  /* Tooltip */
+  .ui.tooltip.#{$color},
+  .ui.tooltip.#{$color}::after,
+  /* Progress */
+  .ui.progress.#{$color} .fill,
+  .ui.progress .fill.#{$color},
+  .ui.tag.action.#{$color}:active {
+      background-color: color($color);
+  }
+
+  /* Card */
+  .ui.card.#{$color},
+  /* Message */
+  .ui.message.#{$color},
+  /* Button */
+  .ui.button.#{$color}.outline,
+  /* Input */
+  .ui.input.#{$color} input,
+  .ui.field.#{$color} input,
+  .ui.field .input.#{$color} input,
+  .ui.form .field.#{$color} input,
+  .ui.form .input.#{$color} input,
+  .ui.input input.#{$color},
+  .ui.field input.#{$color},
+  .ui.form input.#{$color},
+  /* Textarea */
+  .ui.input.#{$color} textarea,
+  .ui.field.#{$color} textarea,
+  .ui.field .input.#{$color} textarea,
+  .ui.form .field.#{$color} textarea,
+  .ui.form .input.#{$color} textarea,
+  .ui.input textarea.#{$color},
+  .ui.field textarea.#{$color},
+  .ui.form textarea.#{$color},
+  /* File */
+  .ui.input.#{$color} input[type="file"].outline::file-selector-button,
+  .ui.field.#{$color} input[type="file"].outline::file-selector-button,
+  .ui.field .input.#{$color} input[type="file"].outline::file-selector-button,
+  .ui.input input[type="file"].#{$color}.outline::file-selector-button,
+  .ui.field input[type="file"].#{$color}.outline::file-selector-button,
+  .ui.form input[type="file"].#{$color}.outline::file-selector-button,
+  /* Radio */
+  .ui.radio.#{$color} > .radio-circle,
+  .ui.field.#{$color} .radio > .radio-circle,
+  .ui.field .radio.#{$color} > .radio-circle,
+  /* Checkbox */
+  .ui.checkbox.#{$color} > .checkbox-box,
+  .ui.field.#{$color} .checkbox > .checkbox-box,
+  .ui.field .checkbox.#{$color} > .checkbox-box,
+  /* Range */
+  .ui.input.#{$color} input[type="range"]::-webkit-slider-thumb,
+  .ui.field.#{$color} input[type="range"]::-webkit-slider-thumb,
+  .ui.input input[type="range"].#{$color}::-webkit-slider-thumb,
+  .ui.field input[type="range"].#{$color}::-webkit-slider-thumb,
+  .ui.form .field.#{$color} input[type="range"]::-webkit-slider-thumb,
+  .ui.form .input.#{$color} input[type="range"]::-webkit-slider-thumb,
+  .ui.form input[type="range"].#{$color}::-webkit-slider-thumb,
+  /* Searchable */
+  .ui.input.searchable.#{$color},
+  .ui.input.searchable.#{$color} .menu,
+  .ui.input.searchable.#{$color} .content .tag,
+  /* Dropdown */
+  .ui.input.dropdown.#{$color},
+  .ui.input.dropdown.#{$color} .menu,
+  .ui.input.dropdown.#{$color} .content .tag,
+  /* Date Picker */
+  .ui.input.datepicker.#{$color} .calendar,
+  .ui.input.datepicker.#{$color} .calendar-day.today,
+  /* Time Picker */
+  .ui.input.timepicker.#{$color} .time-selector,
+  .ui.input.timepicker.#{$color} .time-selector .time-wheel,
+  .ui.input.timepicker.#{$color} .time-selector .time-wheel::before,
+  /* DateTime Picker */
+  .ui.input.datetimepicker.#{$color} .calendar,
+  .ui.input.datetimepicker.#{$color} .time-selector,
+  .ui.input.datetimepicker.#{$color} .calendar-day.today,
+  .ui.input.datetimepicker.#{$color} .time-selector .time-wheel,
+  .ui.input.datetimepicker.#{$color} .time-selector .time-wheel::before,
+  /* Table */
+  .ui.table.#{$color},
+  .ui.table.#{$color} .table-pagination > button{
+      border-color: color($color, light);
+  }
+
+  /* Button */
+  .ui.button.#{$color}.outline:hover,
+  /* Input */
+  .ui.input.#{$color} input:focus,
+  .ui.input input[type="file"].#{$color}:focus,
+  .ui.field.#{$color} input:focus,
+  .ui.field input[type="file"].#{$color}:focus,
+  /* Textarea */
+  .ui.input.#{$color} textarea:focus,
+  .ui.input textarea.#{$color}:focus,
+  .ui.field.#{$color} textarea:focus,
+  .ui.field textarea.#{$color}:focus,
+  /* File */
+  .ui.input.#{$color} input[type="file"].outline::file-selector-button:hover,
+  .ui.input input[type="file"].#{$color}.outline::file-selector-button:hover,
+  .ui.field.#{$color} input[type="file"].outline::file-selector-button:hover,
+  .ui.field input[type="file"].#{$color}.outline::file-selector-button:hover,
+  /* Checkbox */
+  .ui.checkbox.#{$color}:hover > .checkbox-box,
+  .ui.field.#{$color} .checkbox:hover > .checkbox-box,
+  .ui.field .checkbox.#{$color}:hover > .checkbox-box,
+  /* Radio */
+  .ui.radio.#{$color}:hover > .radio-circle,
+  .ui.field.#{$color} .radio:hover > .radio-circle,
+  .ui.field .radio.#{$color}:hover > .radio-circle,
+  /* Range */
+  .ui.input.#{$color} input[type="range"]::-webkit-slider-thumb:hover,
+  .ui.field.#{$color} input[type="range"]::-webkit-slider-thumb:hover,
+  .ui.input input[type="range"].#{$color}::-webkit-slider-thumb:hover,
+  .ui.field input[type="range"].#{$color}::-webkit-slider-thumb:hover,
+  .ui.input.#{$color} input[type="range"]::-webkit-slider-thumb:active,
+  .ui.field.#{$color} input[type="range"]::-webkit-slider-thumb:active,
+  .ui.input input[type="range"].#{$color}::-webkit-slider-thumb:active,
+  .ui.field input[type="range"].#{$color}::-webkit-slider-thumb:active,
+  /* Searchable */
+  .ui.input.searchable.#{$color}:focus,
+  .ui.input.searchable.#{$color}.active,
+  /* Dropdown */
+  .ui.input.dropdown.#{$color}:focus,
+  .ui.input.dropdown.#{$color}.active,
+  /* Date Picker */
+  .ui.input.datepicker.#{$color}.active > input,
+  /* Time Picker */
+  .ui.input.timepicker.#{$color}.active > input,
+  /* DateTime Picker */
+  .ui.input.datetimepicker.#{$color}.active > input,
+  /* Tabs */
+  .ui.tabs.#{$color} > .header > .tab:hover,
+  .ui.tabs > .header > .tab.#{$color}:hover,
+  .ui.tabs.#{$color} > .header > .tab.active,
+  .ui.tabs > .header > .tab.#{$color}.active,
+  .ui.tabs.#{$color}:not(.simple) > .content,
+  .ui.tabs:has(> .header > .tab.#{$color}.active):not(.simple) > .content,
+  /* Table */
+  .ui.table.#{$color} .table-pagination > button.active,
+  .ui.tag.#{$color} {
+      border-color: color($color);
+  }
+
+  /* Loading Dots */
+  .ui.loading.circular.#{$color}::before {
+    border-top-color: color($color);
+  }
+
+  /* Checkbox */
+  .ui.checkbox.#{$color} > .checkbox-box i,
+  .ui.field.#{$color} .checkbox > .checkbox-box i,
+  .ui.field .checkbox.#{$color} > .checkbox-box i {
+      color: color($color, background);
+  }
+
+  /* Message */
+  .ui.message.#{$color}:not(.inverted) > i,
+  /* Button */
+  .ui.button.#{$color}.outline:not(:hover),
+  /* Input */
+  .ui.input.#{$color} > i,
+  .ui.field.#{$color} .input > i,
+  .ui.field .input.#{$color} > i,
+  /* File */
+  .ui.input.#{$color} > input[type="file"].outline::file-selector-button:not(:hover),
+  .ui.field.#{$color} input[type="file"].outline::file-selector-button:not(:hover),
+  .ui.field .input.#{$color} input[type="file"].outline::file-selector-button:not(:hover),
+  .ui.form .field.#{$color} input[type="file"].outline::file-selector-button:not(:hover),
+  .ui.form .input.#{$color} input[type="file"].outline::file-selector-button:not(:hover),
+  /* Spinner */
+  .ui.input.spinner.#{$color}:not(.clear):not(.pressing-up)::before,
+  .ui.input.spinner.#{$color}:not(.clear):not(.pressing-down)::after,
+  /* Searchable */
+  .ui.input.searchable.#{$color}.action-button:not(.clear):not(.add):not(.active)::after,
+  /* Dropdown */
+  .ui.input.dropdown.#{$color}.action-button:not(.clear):not(.active)::after,
+  /* Date Picker */
+  .ui.input.datepicker.#{$color}.action-button:not(.clear):not(.active)::after,
+  .ui.input.timepicker.#{$color}.action-button:not(.clear):not(.active)::after,
+  /* Time Picker */
+  .ui.input.timepicker.#{$color} .time-selector .time-wheel-item.selected,
+  .ui.input.timepicker.#{$color} .time-selector .time-wheel-divider,
+  /* DateTime Picker */
+  .ui.input.datetimepicker.#{$color}.action-button:not(.clear):not(.active)::after,
+  .ui.input.datetimepicker.#{$color} .time-selector .time-wheel-item.selected,
+  .ui.input.datetimepicker.#{$color} .time-selector .time-wheel-divider,
+  .ui.tag.#{$color}:not(.action),
+  .ui.tag.#{$color}:not(:active)
+  {
+    color: color($color);
+  }
+
+  /* Table */
+  .ui.table.#{$color}:not(.inverted) > thead,
+  .ui.table.#{$color}:not(.inverted) > tfoot {
+    background: color-mix(in srgb, color($color, background) 50%, color($color, light) 50%);
+  }
+
+  /* Table Inverted */
+  .ui.table.#{$color}.inverted > thead,
+  .ui.table.#{$color}.inverted > tfoot {
+    background: color-mix(in srgb, color($color) 50%, color($color, light) 50%);
+  }
+}

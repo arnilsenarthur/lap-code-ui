@@ -1,0 +1,3980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Form Validation - LAPCode UI Framework</title>
+<link rel="stylesheet" href="/css/lib.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism-themes/1.9.0/prism-coldark-dark.min.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script src="/js/lib.js"></script>
+
+
+</head>
+<body>
+    <header class="header">
+    <div class="header-inner">
+        <div class="brand-lockup">
+            <button class="sidebar-toggle" id="sidebar-toggle" style="background: none; border: none; cursor: pointer; padding: 0.5rem; margin-right: 0.5rem; display: none; color: #434a4c;">
+                <i class="fas fa-bars"></i>
+            </button>
+            <img src="/media/logo.svg" alt="LAPCode UI" />
+            <span>LAPCode UI</span>
+        </div>
+        <nav class="header-nav" aria-label="Main Navigation">
+            
+            <a href="/">Home</a>
+            
+            <a href="/documentation">Documentation</a>
+            
+            <a href="/components">Components</a>
+            
+            <a href="/examples">Examples</a>
+            
+        </nav>
+    </div>
+</header>
+
+
+    <div id="sidebar-navigation" class="ui sidebar left fixed active">
+    <div class="header">
+        <h3>Navigation</h3>
+    </div>
+    <div class="body">
+        <div class="sidebar-nav">
+            
+                
+                    <a href="/test-styles" class="sidebar-item" data-page="/test-styles">
+                        <i class="fas fa-palette"></i>
+                        <span>Style Test</span>
+                    </a>
+                
+            
+                
+                    <a href="/" class="sidebar-item" data-page="/">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                
+            
+                
+                    <div class="sidebar-sub-header">Documentation</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/getting-started">
+                        <a href="/getting-started" class="sidebar-page-header">
+                            <i class="fas fa-rocket"></i>
+                            <span>Getting Started</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/getting-started#installation" class="sidebar-section-item">
+                                    <span>Installation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/getting-started#quick-start" class="sidebar-section-item">
+                                    <span>Quick Start</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/getting-started#configuration" class="sidebar-section-item">
+                                    <span>Configuration</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-sub-header">Layout</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/layout/overview">
+                        <a href="/layout/overview" class="sidebar-page-header">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Layout System</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#row-column-grid" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#gap" class="sidebar-section-item">
+                                    <span>Spacing</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#responsive" class="sidebar-section-item">
+                                    <span>Responsive</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#alignment" class="sidebar-section-item">
+                                    <span>Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#showcase" class="sidebar-section-item">
+                                    <span>Showcase</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/layout/column">
+                        <a href="/layout/column" class="sidebar-page-header">
+                            <i class="fas fa-bars"></i>
+                            <span>Column</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Column Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-spacing" class="sidebar-section-item sidebar-section-child">
+                                    <span>Gap</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-vertical-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Vertical Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-horizontal-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Horizontal Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Child Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-child-vertical-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Vertical Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-child-horizontal-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Horizontal Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/layout/grid">
+                        <a href="/layout/grid" class="sidebar-page-header">
+                            <i class="fas fa-th"></i>
+                            <span>Grid</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Grid Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-spacing" class="sidebar-section-item sidebar-section-child">
+                                    <span>Gap</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Child Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-column-spans" class="sidebar-section-item sidebar-section-child">
+                                    <span>Column Spans</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-row-spans" class="sidebar-section-item sidebar-section-child">
+                                    <span>Row Spans</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-responsive" class="sidebar-section-item sidebar-section-child">
+                                    <span>Responsive</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/layout/row">
+                        <a href="/layout/row" class="sidebar-page-header">
+                            <i class="fas fa-grip-horizontal"></i>
+                            <span>Row</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Row Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-spacing" class="sidebar-section-item sidebar-section-child">
+                                    <span>Gap</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-auto" class="sidebar-section-item sidebar-section-child">
+                                    <span>Auto</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-horizontal-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Horizontal Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-vertical-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Vertical Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Child Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#child-sizing" class="sidebar-section-item sidebar-section-child">
+                                    <span>Sizing</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#child-horizontal-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Horizontal Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#child-vertical-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Vertical Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-sub-header">Containers</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/overview">
+                        <a href="/container/overview" class="sidebar-page-header">
+                            <i class="fas fa-box"></i>
+                            <span>Container Components</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#containers-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#accordions" class="sidebar-section-item">
+                                    <span>Accordions</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#cards" class="sidebar-section-item">
+                                    <span>Cards</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#messages" class="sidebar-section-item">
+                                    <span>Messages</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#modals" class="sidebar-section-item">
+                                    <span>Modals</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#sidebar" class="sidebar-section-item">
+                                    <span>Sidebar</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#tables" class="sidebar-section-item">
+                                    <span>Tables</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#tabs" class="sidebar-section-item">
+                                    <span>Tabs</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#containers-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/accordion">
+                        <a href="/container/accordion" class="sidebar-page-header">
+                            <i class="fas fa-list"></i>
+                            <span>Accordion</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-grouping" class="sidebar-section-item">
+                                    <span>Grouping</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-nesting" class="sidebar-section-item">
+                                    <span>Nesting</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-no-animation" class="sidebar-section-item">
+                                    <span>No Animation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-initialization" class="sidebar-section-item">
+                                    <span>Initialization</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/card">
+                        <a href="/container/card" class="sidebar-page-header">
+                            <i class="fas fa-square"></i>
+                            <span>Card</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/card#card-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/card#card-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/card#card-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/card#card-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/message">
+                        <a href="/container/message" class="sidebar-page-header">
+                            <i class="fas fa-comment"></i>
+                            <span>Message</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-icons" class="sidebar-section-item">
+                                    <span>Icons</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/modal">
+                        <a href="/container/modal" class="sidebar-page-header">
+                            <i class="fas fa-window-maximize"></i>
+                            <span>Modal</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-sizes" class="sidebar-section-item">
+                                    <span>Sizes</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-backdrop" class="sidebar-section-item">
+                                    <span>Backdrop</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-actions" class="sidebar-section-item">
+                                    <span>Actions</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/sidebar">
+                        <a href="/container/sidebar" class="sidebar-page-header">
+                            <i class="fas fa-bars"></i>
+                            <span>Sidebar</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-positioning" class="sidebar-section-item">
+                                    <span>Positioning</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-backdrop" class="sidebar-section-item">
+                                    <span>Backdrop</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-actions" class="sidebar-section-item">
+                                    <span>Actions</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/table">
+                        <a href="/container/table" class="sidebar-page-header">
+                            <i class="fas fa-table"></i>
+                            <span>Table</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/table#table-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/table#table-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/table#table-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/table#table-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/tabs">
+                        <a href="/container/tabs" class="sidebar-page-header">
+                            <i class="fas fa-folder"></i>
+                            <span>Tabs</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-multi-colored" class="sidebar-section-item">
+                                    <span>Multi-Colored Tabs</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-nesting" class="sidebar-section-item">
+                                    <span>Nesting</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-simple" class="sidebar-section-item">
+                                    <span>Simple</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-no-animation" class="sidebar-section-item">
+                                    <span>No Animation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-alignment" class="sidebar-section-item">
+                                    <span>Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-sub-header">Elements</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/element/overview">
+                        <a href="/element/overview" class="sidebar-page-header">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <span>Element Components</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#elements-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#buttons" class="sidebar-section-item">
+                                    <span>Buttons</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#breadcrumb" class="sidebar-section-item">
+                                    <span>Breadcrumb</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#dividers" class="sidebar-section-item">
+                                    <span>Dividers</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#inputs" class="sidebar-section-item">
+                                    <span>Inputs</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#labels-tags" class="sidebar-section-item">
+                                    <span>Labels &amp; Tags</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#loader" class="sidebar-section-item">
+                                    <span>Loader</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#notifications" class="sidebar-section-item">
+                                    <span>Notification</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#progress" class="sidebar-section-item">
+                                    <span>Progress</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#tooltips" class="sidebar-section-item">
+                                    <span>Tooltips</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#elements-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-sub-header">Forms</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/form/validation">
+                        <a href="/form/validation" class="sidebar-page-header">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Form Validation</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#form-validation-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#basic-validation" class="sidebar-section-item">
+                                    <span>Basic Validation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#validation-rules" class="sidebar-section-item">
+                                    <span>Validation Rules</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#selector-validation" class="sidebar-section-item">
+                                    <span>Selector Validation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#datetime-validation-rules" class="sidebar-section-item">
+                                    <span>Date/Time Validation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#conditional-validation" class="sidebar-section-item">
+                                    <span>Conditional Validation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#conditional-visibility" class="sidebar-section-item">
+                                    <span>Conditional Visibility</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#condition-operators" class="sidebar-section-item">
+                                    <span>Condition Operators</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#form-api-methods" class="sidebar-section-item">
+                                    <span>Form API Methods</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#form-validation-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+        </div>
+    </div>
+</div>
+
+    
+    <main class="content">
+        
+<!-- Form Validation Overview Section -->
+<section id="form-validation-overview" class="section">
+    <div class="section-heading">
+        <h2>Form Validation</h2>
+        <p>The Form Validation API provides comprehensive client-side validation with real-time feedback, conditional validation, and field visibility control. Use <code>$('#form').form(options)</code> to initialize form validation.</p>
+    </div>
+</section>
+
+<!-- Basic Validation -->
+<section id="basic-validation" class="section">
+    <div class="section-heading">
+        <h2>Basic Validation</h2>
+        <p>Define validation rules for each field using the <code>rules</code> option. Validation can be triggered on change, blur, or form submission.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <form id="basic-validation-form">
+                <div class="ui column gap">
+                    <div class="ui field">
+                        <label class="required">Email Address</label>
+                        <div class="ui input">
+                            <input type="email" name="email" placeholder="Enter your email">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label class="required">Password</label>
+                        <div class="ui input">
+                            <input type="password" name="password" placeholder="Enter password">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label>Age</label>
+                        <div class="ui input spinner">
+                            <input type="number" name="age" placeholder="Enter age" min="18" max="100">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="ui button primary">Submit</button>
+                </div>
+            </form>
+            
+            <div class="source-js">
+var form = $('#basic-validation-form').form({
+    rules: {
+        email: {
+            required: { value: true, message: 'Email is required' },
+            pattern: { value: 'email', message: 'Please enter a valid email address' }
+        },
+        password: {
+            required: { value: true, message: 'Password is required' },
+            minLength: { value: 8, message: 'Password must be at least 8 characters' }
+        },
+        age: {
+            min: { value: 18, message: 'You must be at least 18 years old' },
+            max: { value: 100, message: 'Please enter a valid age' }
+        }
+    },
+    validateOnChange: true,
+    validateOnBlur: true,
+    onSuccess: function(values) {
+        $.notify.show({
+            message: 'Form submitted successfully!',
+            color: 'green',
+            icon: 'fas fa-check-circle'
+        });
+    },
+    onError: function(errors) {
+        var errorList = [];
+        for (var field in errors) {
+            errorList = errorList.concat(errors[field]);
+        }
+        $.notify.show({
+            message: 'Please fix the following errors:\n' + errorList.map(function(err, idx) {
+                return (idx + 1) + '. ' + err;
+            }).join('\n'),
+            color: 'red',
+            icon: 'fas fa-exclamation-circle',
+            timeout: 5000
+        });
+    }
+});
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Validation Rules -->
+<section id="validation-rules" class="section">
+    <div class="section-heading">
+        <h2>Validation Rules</h2>
+        <p>Available validation rules for form fields. Each rule can have a custom error message.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <h3>String Validation Rules</h3>
+            <div class="ui column gap">
+                <div class="ui message primary">
+                    <p><strong>Available Rules:</strong></p>
+                    <ul>
+                        <li><code>required</code> - Field must be filled</li>
+                        <li><code>minLength</code> - Minimum string length</li>
+                        <li><code>maxLength</code> - Maximum string length</li>
+                        <li><code>contains</code> - String must contain substring</li>
+                        <li><code>startsWith</code> - String must start with prefix</li>
+                        <li><code>endsWith</code> - String must end with suffix</li>
+                        <li><code>pattern</code> - Regex pattern or named pattern (email, url, phone, numeric, alphanumeric)</li>
+                    </ul>
+                </div>
+                
+                <form id="string-validation-form">
+                <div class="ui column gap">
+                    <div class="ui field">
+                        <label class="required">Username (must contain "user")</label>
+                        <div class="ui input">
+                            <input type="text" name="username" placeholder="e.g. username123">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label class="required">Website URL (must start with "https://")</label>
+                        <div class="ui input">
+                            <input type="text" name="website" placeholder="https://example.com">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label class="required">File (must end with ".pdf")</label>
+                        <div class="ui input">
+                            <input type="text" name="filename" placeholder="document.pdf">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="ui button primary">Submit</button>
+                </div>
+            </form>
+            </div>
+            
+            <div class="source-js">
+var form = $('#string-validation-form').form({
+    rules: {
+        username: {
+            required: true,
+            contains: { value: 'user', message: 'Username must contain "user"' }
+        },
+        website: {
+            required: true,
+            startsWith: { value: 'https://', message: 'Website must start with "https://"' }
+        },
+        filename: {
+            required: true,
+            endsWith: { value: '.pdf', message: 'File must end with ".pdf"' }
+        }
+    }
+});
+            </div>
+        </div>
+        
+        <div class="ui example">
+            <h3>Number Validation Rules</h3>
+            <div class="ui column gap">
+                <div class="ui message primary">
+                    <p><strong>Available Rules:</strong></p>
+                    <ul>
+                        <li><code>integer</code> - Must be a whole number</li>
+                        <li><code>decimal</code> - Must be a decimal number</li>
+                        <li><code>number</code> - Must be any number (integer or decimal)</li>
+                        <li><code>min</code> - Minimum numeric value</li>
+                        <li><code>max</code> - Maximum numeric value</li>
+                    </ul>
+                </div>
+                
+                <form id="number-validation-form">
+                <div class="ui column gap">
+                    <div class="ui field">
+                        <label class="required">Quantity (must be whole number)</label>
+                        <div class="ui input">
+                            <input type="text" name="quantity" placeholder="e.g. 5">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label>Price (must be decimal)</label>
+                        <div class="ui input">
+                            <input type="text" name="price" placeholder="e.g. 19.99">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label>Any Number</label>
+                        <div class="ui input">
+                            <input type="text" name="anyNumber" placeholder="Any number">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="ui button primary">Submit</button>
+                </div>
+            </form>
+            </div>
+            
+            <div class="source-js">
+var form = $('#number-validation-form').form({
+    rules: {
+        quantity: {
+            required: true,
+            integer: { value: true, message: 'Quantity must be a whole number' }
+        },
+        price: {
+            decimal: { value: true, message: 'Price must be a decimal number' }
+        },
+        anyNumber: {
+            number: { value: true, message: 'Must be a number' }
+        }
+    }
+});
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Selector Validation -->
+<section id="selector-validation" class="section">
+    <div class="section-heading">
+        <h2>Selector Validation</h2>
+        <p>Validation rules for dropdown and searchable components with multiple selection support.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <div class="ui column gap">
+                <div class="ui message primary">
+                    <p><strong>Available Rules:</strong></p>
+                    <ul>
+                        <li><code>minCount</code> - Minimum number of selected items</li>
+                        <li><code>exactCount</code> - Exact number of selected items</li>
+                        <li><code>maxCount</code> - Maximum number of selected items</li>
+                    </ul>
+                </div>
+                
+                <form id="selector-validation-form">
+                <div class="ui column gap">
+                    <div class="ui field">
+                        <label class="required">Select 2-4 Countries</label>
+                        <div class="ui input dropdown multiple auto-init" id="countries-dropdown">
+                            <input type="text" name="countries" placeholder="Select 2-4 countries" readonly>
+                            <div class="menu">
+                                <div class="item" data-value="us">United States</div>
+                                <div class="item" data-value="uk">United Kingdom</div>
+                                <div class="item" data-value="ca">Canada</div>
+                                <div class="item" data-value="au">Australia</div>
+                                <div class="item" data-value="de">Germany</div>
+                                <div class="item" data-value="fr">France</div>
+                            </div>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="ui button primary">Submit</button>
+                </div>
+            </form>
+            </div>
+            
+            <div class="source-js">
+$('#countries-dropdown').dropdown({
+    multiple: true,
+    items: [
+        { value: 'us', text: 'United States' },
+        { value: 'uk', text: 'United Kingdom' },
+        { value: 'ca', text: 'Canada' },
+        { value: 'au', text: 'Australia' },
+        { value: 'de', text: 'Germany' },
+        { value: 'fr', text: 'France' }
+    ]
+});
+
+var form = $('#selector-validation-form').form({
+    rules: {
+        countries: {
+            required: true,
+            minCount: { value: 2, message: 'Please select at least 2 countries' },
+            maxCount: { value: 4, message: 'Please select no more than 4 countries' }
+        }
+    }
+});
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Date/Time Validation Rules -->
+<section id="datetime-validation-rules" class="section">
+    <div class="section-heading">
+        <h2>Date/Time Validation Rules</h2>
+        <p>Validation rules specifically for date, time, and datetime picker components.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <h3>Date Validation Rules</h3>
+            <div class="ui column gap">
+                <div class="ui message primary">
+                    <p><strong>Available Rules:</strong></p>
+                    <ul>
+                        <li><code>minDate</code> - Minimum date (date must be on or after this date)</li>
+                        <li><code>maxDate</code> - Maximum date (date must be on or before this date)</li>
+                    </ul>
+                </div>
+                
+                <form id="date-validation-form">
+                <div class="ui column gap">
+                    <div class="ui field">
+                        <label class="required">Start Date (must be today or later)</label>
+                        <div class="ui input datepicker auto-init">
+                            <input type="date" name="startDate">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label class="required">End Date (must be after start date)</label>
+                        <div class="ui input datepicker auto-init">
+                            <input type="date" name="endDate">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="ui button primary">Submit</button>
+                </div>
+            </form>
+            </div>
+            
+            <div class="source-js">
+var form = $('#date-validation-form').form({
+    rules: {
+        startDate: {
+            required: true,
+            minDate: new Date().toISOString().split('T')[0] // Today's date
+        },
+        endDate: {
+            required: true,
+            minDate: function(fieldName, value, instance) {
+                // End date must be after start date
+                var startDate = instance.getValue('startDate');
+                if (!startDate) return true; // Skip if start date not set
+                var start = new Date(startDate);
+                start.setDate(start.getDate() + 1); // Add 1 day
+                return start.toISOString().split('T')[0];
+            },
+            message: {
+                minDate: 'End date must be after start date'
+            }
+        }
+    }
+});
+            </div>
+        </div>
+        
+        <div class="ui example">
+            <h3>Time Validation Rules</h3>
+            <div class="ui column gap">
+                <div class="ui message primary">
+                    <p><strong>Available Rules:</strong></p>
+                    <ul>
+                        <li><code>minTime</code> - Minimum time (time must be at or after this time, format: HH:MM or HH:MM:SS)</li>
+                        <li><code>maxTime</code> - Maximum time (time must be at or before this time, format: HH:MM or HH:MM:SS)</li>
+                    </ul>
+                </div>
+                
+                <form id="time-validation-form">
+                <div class="ui column gap">
+                    <div class="ui field">
+                        <label class="required">Start Time (must be 09:00 or later)</label>
+                        <div class="ui input timepicker auto-init">
+                            <input type="time" name="startTime">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label class="required">End Time (must be before 18:00)</label>
+                        <div class="ui input timepicker auto-init">
+                            <input type="time" name="endTime">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="ui button primary">Submit</button>
+                </div>
+            </form>
+            </div>
+            
+            <div class="source-js">
+var form = $('#time-validation-form').form({
+    rules: {
+        startTime: {
+            required: true,
+            minTime: '09:00'
+        },
+        endTime: {
+            required: true,
+            maxTime: '18:00'
+        }
+    }
+});
+            </div>
+        </div>
+        
+        <div class="ui example">
+            <h3>DateTime Validation Rules</h3>
+            <div class="ui column gap">
+                <div class="ui message primary">
+                    <p><strong>Available Rules:</strong></p>
+                    <ul>
+                        <li><code>minDateTime</code> - Minimum date and time (datetime must be on or after this datetime)</li>
+                        <li><code>maxDateTime</code> - Maximum date and time (datetime must be on or before this datetime)</li>
+                    </ul>
+                </div>
+                
+                <form id="datetime-validation-form">
+                <div class="ui column gap">
+                    <div class="ui field">
+                        <label class="required">Event Start (must be in the future)</label>
+                        <div class="ui input datetimepicker auto-init">
+                            <input type="datetime-local" name="eventStart">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label class="required">Event End (must be after start)</label>
+                        <div class="ui input datetimepicker auto-init">
+                            <input type="datetime-local" name="eventEnd">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="ui button primary">Submit</button>
+                </div>
+            </form>
+            </div>
+            
+            <div class="source-js">
+var form = $('#datetime-validation-form').form({
+    rules: {
+        eventStart: {
+            required: true,
+            minDateTime: new Date().toISOString().slice(0, 16) // Current datetime
+        },
+        eventEnd: {
+            required: true,
+            minDateTime: function(fieldName, value, instance) {
+                // End datetime must be after start datetime
+                var startDateTime = instance.getValue('eventStart');
+                if (!startDateTime) return true; // Skip if start not set
+                var start = new Date(startDateTime);
+                start.setMinutes(start.getMinutes() + 30); // Add 30 minutes
+                return start.toISOString().slice(0, 16);
+            },
+            message: {
+                minDateTime: 'Event end must be at least 30 minutes after start'
+            }
+        }
+    }
+});
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Conditional Validation -->
+<section id="conditional-validation" class="section">
+    <div class="section-heading">
+        <h2>Conditional Validation</h2>
+        <p>Validate fields only when certain conditions are met using the <code>if</code> condition. Use AND logic (object) or OR logic (array).</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <h3>AND Logic</h3>
+            <p>Validate field only when ALL conditions are met.</p>
+            
+            <form id="conditional-validation-and-form">
+                <div class="ui column gap">
+                    <div class="ui field">
+                        <label class="required">Account Type</label>
+                        <div class="ui input dropdown auto-init" id="account-type-dropdown">
+                            <input type="text" name="accountType" placeholder="Select account type" readonly>
+                            <div class="menu">
+                                <div class="item" data-value="personal">Personal</div>
+                                <div class="item" data-value="business">Business</div>
+                                <div class="item" data-value="enterprise">Enterprise</div>
+                            </div>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label>Company Name</label>
+                        <div class="ui input">
+                            <input type="text" name="companyName" placeholder="Enter company name">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label>Business License</label>
+                        <div class="ui input">
+                            <input type="text" name="businessLicense" placeholder="Enter license number">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="ui button primary">Submit</button>
+                </div>
+            </form>
+            
+            <div class="source-js">
+$('#account-type-dropdown').dropdown({
+    items: [
+        { value: 'personal', text: 'Personal' },
+        { value: 'business', text: 'Business' },
+        { value: 'enterprise', text: 'Enterprise' }
+    ]
+});
+
+var form = $('#conditional-validation-and-form').form({
+    rules: {
+        accountType: {
+            required: true
+        },
+        companyName: {
+            required: {
+                value: true,
+                message: 'Company name is required for business accounts'
+            },
+            if: {
+                accountType: { value: 'business' }
+            }
+        },
+        businessLicense: {
+            required: {
+                value: true,
+                message: 'Business license is required'
+            },
+            minLength: {
+                value: 5,
+                message: 'License must be at least 5 characters'
+            },
+            if: {
+                accountType: { value: 'business' },
+                companyName: { required: true }
+            }
+        }
+    }
+});
+            </div>
+        </div>
+        
+        <div class="ui example">
+            <h3>OR Logic</h3>
+            <p>Validate field when ANY condition is met (use array for OR logic).</p>
+            
+            <form id="conditional-validation-or-form">
+                <div class="ui column gap">
+                    <div class="ui field">
+                        <label class="required">Payment Method</label>
+                        <div class="ui input dropdown auto-init" id="payment-method-dropdown">
+                            <input type="text" name="paymentMethod" placeholder="Select payment method" readonly>
+                            <div class="menu">
+                                <div class="item" data-value="credit">Credit Card</div>
+                                <div class="item" data-value="debit">Debit Card</div>
+                                <div class="item" data-value="paypal">PayPal</div>
+                            </div>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label>Card Number</label>
+                        <div class="ui input">
+                            <input type="text" name="cardNumber" placeholder="Enter card number">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="ui button primary">Submit</button>
+                </div>
+            </form>
+            
+            <div class="source-js">
+$('#payment-method-dropdown').dropdown({
+    items: [
+        { value: 'credit', text: 'Credit Card' },
+        { value: 'debit', text: 'Debit Card' },
+        { value: 'paypal', text: 'PayPal' }
+    ]
+});
+
+var form = $('#conditional-validation-or-form').form({
+    rules: {
+        paymentMethod: {
+            required: true
+        },
+        cardNumber: {
+            required: {
+                value: true,
+                message: 'Card number is required'
+            },
+            minLength: {
+                value: 13,
+                message: 'Card number must be at least 13 digits'
+            },
+            if: [
+                { paymentMethod: { value: 'credit' } },
+                { paymentMethod: { value: 'debit' } }
+            ]
+        }
+    }
+});
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Conditional Field Visibility -->
+<section id="conditional-visibility" class="section">
+    <div class="section-heading">
+        <h2>Conditional Field Visibility</h2>
+        <p>Show or hide fields based on other field values using the <code>show</code> condition. Hidden fields are automatically excluded from <code>.val()</code> and validation.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <h3>Basic Visibility</h3>
+            
+            <form id="conditional-visibility-form">
+                <div class="ui column gap">
+                    <div class="ui field">
+                        <label class="required">Show Additional Fields?</label>
+                        <div class="ui input dropdown auto-init" id="show-fields-dropdown">
+                            <input type="text" name="showFields" placeholder="Select option" readonly>
+                            <div class="menu">
+                                <div class="item" data-value="yes">Yes</div>
+                                <div class="item" data-value="no">No</div>
+                            </div>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label class="required">Additional Information</label>
+                        <div class="ui input">
+                            <input type="text" name="additionalInfo" placeholder="Enter additional info">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label>Extra Details</label>
+                        <textarea name="extraDetails" placeholder="Enter extra details"></textarea>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="ui button primary">Submit</button>
+                </div>
+            </form>
+            
+            <div class="source-js">
+$('#show-fields-dropdown').dropdown();
+
+var form = $('#conditional-visibility-form').form({
+    rules: {
+        showFields: {
+            required: true
+        },
+        additionalInfo: {
+            required: true,
+            show: {
+                showFields: { value: 'yes' }
+            }
+        },
+        extraDetails: {
+            show: {
+                showFields: { value: 'yes' }
+            }
+        }
+    }
+});
+            </div>
+        </div>
+        
+        <div class="ui example">
+            <h3>Complex Visibility with Multiple Conditions</h3>
+            
+            <form id="complex-visibility-form">
+                <div class="ui column gap">
+                    <div class="ui field">
+                        <label class="required">User Type</label>
+                        <div class="ui input dropdown auto-init" id="user-type-dropdown">
+                            <input type="text" name="userType" placeholder="Select user type" readonly>
+                            <div class="menu">
+                                <div class="item" data-value="student">Student</div>
+                                <div class="item" data-value="teacher">Teacher</div>
+                                <div class="item" data-value="admin">Admin</div>
+                            </div>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label>Enrolled in Program</label>
+                        <div class="ui checkbox">
+                            <input type="checkbox" name="enrolled" id="enrolled-checkbox">
+                            <span class="checkbox-box"></span>
+                            <label for="enrolled-checkbox">Yes, I am enrolled</label>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label class="required">Student ID</label>
+                        <div class="ui input">
+                            <input type="text" name="studentId" placeholder="Enter student ID">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label class="required">School Name</label>
+                        <div class="ui input">
+                            <input type="text" name="schoolName" placeholder="Enter school name">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="ui button primary">Submit</button>
+                </div>
+            </form>
+            
+            <div class="source-js">
+$('#user-type-dropdown').dropdown({
+    items: [
+        { value: 'student', text: 'Student' },
+        { value: 'teacher', text: 'Teacher' },
+        { value: 'admin', text: 'Admin' }
+    ]
+});
+
+var form = $('#complex-visibility-form').form({
+    rules: {
+        userType: {
+            required: true
+        },
+        enrolled: {
+            show: {
+                userType: { value: 'student' }
+            }
+        },
+        studentId: {
+            required: true,
+            show: {
+                userType: { value: 'student' },
+                enrolled: { required: true }
+            }
+        },
+        schoolName: {
+            required: true,
+            show: [
+                { userType: { value: 'student' } },
+                { userType: { value: 'teacher' } }
+            ]
+        }
+    }
+});
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Condition Operators -->
+<section id="condition-operators" class="section">
+    <div class="section-heading">
+        <h2>Condition Operators</h2>
+        <p>Available operators for conditional validation and visibility. Use these in the <code>if</code> and <code>show</code> conditions.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <div class="ui column gap">
+                <div class="ui message primary">
+                    <p><strong>Available Operators:</strong></p>
+                    <ul>
+                        <li><code>value</code> - Field equals a specific value</li>
+                        <li><code>required</code> - Field is filled/required</li>
+                        <li><code>in</code> - Field value is in an array of values</li>
+                        <li><code>notIn</code> - Field value is NOT in an array of values</li>
+                        <li><code>function</code> - Custom condition function</li>
+                    </ul>
+                </div>
+                
+                <form id="condition-operators-form">
+                <div class="ui column gap">
+                    <div class="ui field">
+                        <label class="required">Country</label>
+                        <div class="ui input dropdown auto-init" id="country-operators-dropdown">
+                            <input type="text" name="country" placeholder="Select country" readonly>
+                            <div class="menu">
+                                <div class="item" data-value="us">United States</div>
+                                <div class="item" data-value="uk">United Kingdom</div>
+                                <div class="item" data-value="ca">Canada</div>
+                                <div class="item" data-value="au">Australia</div>
+                                <div class="item" data-value="other">Other</div>
+                            </div>
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label>State/Province (US, CA, AU only)</label>
+                        <div class="ui input">
+                            <input type="text" name="state" placeholder="Enter state/province">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label>Tax ID (Not for US or UK)</label>
+                        <div class="ui input">
+                            <input type="text" name="taxId" placeholder="Enter tax ID">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <button type="submit" class="ui button primary">Submit</button>
+                </div>
+            </form>
+            </div>
+            
+            <div class="source-js">
+$('#country-operators-dropdown').dropdown({
+    items: [
+        { value: 'us', text: 'United States' },
+        { value: 'uk', text: 'United Kingdom' },
+        { value: 'ca', text: 'Canada' },
+        { value: 'au', text: 'Australia' },
+        { value: 'other', text: 'Other' }
+    ]
+});
+
+var form = $('#condition-operators-form').form({
+    rules: {
+        country: {
+            required: true
+        },
+        state: {
+            show: {
+                country: { in: ['us', 'ca', 'au'] }
+            }
+        },
+        taxId: {
+            show: {
+                country: { notIn: ['us', 'uk'] }
+            }
+        }
+    }
+});
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Form API Methods -->
+<section id="form-api-methods" class="section">
+    <div class="section-heading">
+        <h2>Form API Methods</h2>
+        <p>Available methods for programmatic form control and data retrieval.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <div class="ui column gap">
+                <div class="ui message primary">
+                    <p><strong>Available Methods:</strong></p>
+                    <ul>
+                        <li><code>form.val()</code> - Get all visible field values (returns object)</li>
+                        <li><code>form.getValue(fieldName)</code> - Get value for specific field</li>
+                        <li><code>form.getValues()</code> - Alias for <code>val()</code></li>
+                        <li><code>form.setValue(fieldName, value)</code> - Set value for specific field</li>
+                        <li><code>form.validate()</code> - Validate all fields</li>
+                        <li><code>form.validateField(fieldName)</code> - Validate specific field</li>
+                        <li><code>form.isValid()</code> - Check if form is valid</li>
+                        <li><code>form.getErrors()</code> - Get all validation errors</li>
+                        <li><code>form.clearErrors()</code> - Clear all validation errors</li>
+                        <li><code>form.reset()</code> - Reset form to initial state</li>
+                        <li><code>form.submit()</code> - Programmatically submit form</li>
+                    </ul>
+                </div>
+                
+                <form id="api-methods-form">
+                <div class="ui column gap">
+                    <div class="ui field">
+                        <label class="required">Name</label>
+                        <div class="ui input">
+                            <input type="text" name="name" placeholder="Enter name">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <label class="required">Email</label>
+                        <div class="ui input">
+                            <input type="email" name="email" placeholder="Enter email">
+                        </div>
+                        <span class="error-message"></span>
+                    </div>
+                    
+                    <div class="ui field">
+                        <div class="ui row gap">
+                            <button type="button" class="ui button" id="get-values-btn">Get Values</button>
+                            <button type="button" class="ui button" id="validate-btn">Validate</button>
+                            <button type="button" class="ui button" id="clear-errors-btn">Clear Errors</button>
+                            <button type="button" class="ui button" id="reset-btn">Reset</button>
+                        </div>
+                    </div>
+                </div>
+            </form>
+            </div>
+            
+            <div class="source-js">
+var form = $('#api-methods-form').form({
+    rules: {
+        name: {
+            required: true
+        },
+        email: {
+            required: true,
+            pattern: 'email'
+        }
+    }
+});
+
+$('#get-values-btn').on('click', function() {
+    var values = form.val();
+    $.notify.show({
+        message: 'Values: ' + JSON.stringify(values, null, 2),
+        color: 'blue',
+        timeout: 3000
+    });
+});
+
+$('#validate-btn').on('click', function() {
+    var isValid = form.validate();
+    $.notify.show({
+        message: isValid ? 'Form is valid!' : 'Form has errors',
+        color: isValid ? 'green' : 'red'
+    });
+});
+
+$('#clear-errors-btn').on('click', function() {
+    form.clearErrors();
+    $.notify.show({
+        message: 'Errors cleared',
+        color: 'blue'
+    });
+});
+
+$('#reset-btn').on('click', function() {
+    form.reset();
+    $.notify.show({
+        message: 'Form reset',
+        color: 'blue'
+    });
+});
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reference -->
+<section id="form-validation-reference" class="section">
+    <div class="section-heading">
+        <h2>Reference</h2>
+        <p>Complete reference for form validation parameters, methods, and events.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui tabs right">
+            <div class="header">
+                <div class="tab active">Classes</div>
+                <div class="tab">Validation Rules</div>
+                <div class="tab">Parameters</div>
+                <div class="tab">Methods</div>
+                <div class="tab">Events</div>
+                <div class="tab">Examples</div>
+            </div>
+            <div class="content">
+                <div class="panel active">
+                    <h4>Form Validation Classes</h4>
+                    <table class="ui table">
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>.ui.form</code></td>
+                                <td>Base form container for form validation</td>
+                            </tr>
+                            <tr>
+                                <td><code>.ui.field</code></td>
+                                <td>Field wrapper that contains label, input, and error message</td>
+                            </tr>
+                            <tr>
+                                <td><code>.ui.field.error</code></td>
+                                <td>Error state - field wrapper with validation error</td>
+                            </tr>
+                            <tr>
+                                <td><code>.ui.field.success</code></td>
+                                <td>Success state - field wrapper with valid input (if successClass is set)</td>
+                            </tr>
+                            <tr>
+                                <td><code>.ui.input.error</code></td>
+                                <td>Error state - input component with validation error</td>
+                            </tr>
+                            <tr>
+                                <td><code>.ui.input.success</code></td>
+                                <td>Success state - input component with valid input (if successClass is set)</td>
+                            </tr>
+                            <tr>
+                                <td><code>.error-message</code></td>
+                                <td>Error message element displayed below invalid fields</td>
+                            </tr>
+                            <tr>
+                                <td><code>label.required</code></td>
+                                <td>Required field label - automatically shows red asterisk using <code>::after</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>.ui.field.hidden</code></td>
+                                <td>Hidden field state - applied when conditional visibility hides a field</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="panel">
+                    <h4>Validation Rules</h4>
+                    <p>Available validation rules for form fields. Rules can be combined for comprehensive validation.</p>
+                    <table class="ui table">
+                        <thead>
+                            <tr>
+                                <th>Rule</th>
+                                <th>Value Type</th>
+                                <th>Description</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>required</code></td>
+                                <td>Boolean</td>
+                                <td>Field must be filled. For checkboxes/toggles, value must be <code>true</code></td>
+                                <td><code>{ required: true }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>minLength</code></td>
+                                <td>Number</td>
+                                <td>Minimum string length (characters)</td>
+                                <td><code>{ minLength: 8 }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>maxLength</code></td>
+                                <td>Number</td>
+                                <td>Maximum string length (characters)</td>
+                                <td><code>{ maxLength: 100 }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>min</code></td>
+                                <td>Number</td>
+                                <td>Minimum numeric value</td>
+                                <td><code>{ min: 18 }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>max</code></td>
+                                <td>Number</td>
+                                <td>Maximum numeric value</td>
+                                <td><code>{ max: 100 }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>pattern</code></td>
+                                <td>String/RegExp</td>
+                                <td>Regex pattern or named pattern (<code>'email'</code>, <code>'url'</code>, <code>'phone'</code>, <code>'numeric'</code>, <code>'alphanumeric'</code>)</td>
+                                <td><code>{ pattern: 'email' }</code> or <code>{ pattern: /^[A-Z]+$/ }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>contains</code></td>
+                                <td>String</td>
+                                <td>String must contain the specified substring</td>
+                                <td><code>{ contains: 'user' }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>startsWith</code></td>
+                                <td>String</td>
+                                <td>String must start with the specified prefix</td>
+                                <td><code>{ startsWith: 'https://' }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>endsWith</code></td>
+                                <td>String</td>
+                                <td>String must end with the specified suffix</td>
+                                <td><code>{ endsWith: '.pdf' }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>integer</code></td>
+                                <td>Boolean</td>
+                                <td>Value must be a whole number (integer)</td>
+                                <td><code>{ integer: true }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>decimal</code></td>
+                                <td>Boolean</td>
+                                <td>Value must be a decimal number (not integer)</td>
+                                <td><code>{ decimal: true }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>number</code></td>
+                                <td>Boolean</td>
+                                <td>Value must be any number (integer or decimal)</td>
+                                <td><code>{ number: true }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>minCount</code></td>
+                                <td>Number</td>
+                                <td>Minimum number of selected items (for dropdowns/searchables with multiple selection)</td>
+                                <td><code>{ minCount: 2 }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>exactCount</code></td>
+                                <td>Number</td>
+                                <td>Exact number of selected items (for dropdowns/searchables)</td>
+                                <td><code>{ exactCount: 3 }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>maxCount</code></td>
+                                <td>Number</td>
+                                <td>Maximum number of selected items (for dropdowns/searchables with multiple selection)</td>
+                                <td><code>{ maxCount: 5 }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>minDate</code></td>
+                                <td>String/Date/Function</td>
+                                <td>Minimum date (date must be on or after this date). Accepts date string (YYYY-MM-DD), Date object, or function returning date string.</td>
+                                <td><code>{ minDate: '2024-01-01' }</code> or <code>{ minDate: new Date().toISOString().split('T')[0] }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>maxDate</code></td>
+                                <td>String/Date/Function</td>
+                                <td>Maximum date (date must be on or before this date). Accepts date string (YYYY-MM-DD), Date object, or function returning date string.</td>
+                                <td><code>{ maxDate: '2024-12-31' }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>minTime</code></td>
+                                <td>String/Function</td>
+                                <td>Minimum time (time must be at or after this time). Format: HH:MM or HH:MM:SS. Accepts function returning time string.</td>
+                                <td><code>{ minTime: '09:00' }</code> or <code>{ minTime: '09:00:00' }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>maxTime</code></td>
+                                <td>String/Function</td>
+                                <td>Maximum time (time must be at or before this time). Format: HH:MM or HH:MM:SS. Accepts function returning time string.</td>
+                                <td><code>{ maxTime: '18:00' }</code> or <code>{ maxTime: '18:00:00' }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>minDateTime</code></td>
+                                <td>String/Date/Function</td>
+                                <td>Minimum date and time (datetime must be on or after this datetime). Accepts ISO datetime string, Date object, or function returning datetime string.</td>
+                                <td><code>{ minDateTime: '2024-01-01T09:00' }</code> or <code>{ minDateTime: new Date().toISOString().slice(0, 16) }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>maxDateTime</code></td>
+                                <td>String/Date/Function</td>
+                                <td>Maximum date and time (datetime must be on or before this datetime). Accepts ISO datetime string, Date object, or function returning datetime string.</td>
+                                <td><code>{ maxDateTime: '2024-12-31T18:00' }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>custom</code></td>
+                                <td>Function</td>
+                                <td>Custom validation function. Returns <code>true</code> for valid, <code>false</code> for invalid, or <code>{ valid: boolean, message: string }</code></td>
+                                <td><code>{ custom: function(fieldName, value) { return value.length > 5; } }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>if</code></td>
+                                <td>Object/Array</td>
+                                <td>Conditional validation - only validate when conditions are met. Use object for AND logic, array for OR logic</td>
+                                <td><code>{ if: { fieldA: { value: 'yes' } } }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>show</code></td>
+                                <td>Object/Array</td>
+                                <td>Conditional visibility - show/hide field based on conditions. Use object for AND logic, array for OR logic</td>
+                                <td><code>{ show: { fieldA: { value: 'yes' } } }</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h4 style="margin-top: 1.5rem;">Condition Operators</h4>
+                    <table class="ui table">
+                        <thead>
+                            <tr>
+                                <th>Operator</th>
+                                <th>Type</th>
+                                <th>Description</th>
+                                <th>Example</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>value</code></td>
+                                <td>Any</td>
+                                <td>Field equals a specific value</td>
+                                <td><code>{ fieldA: { value: 'yes' } }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>required</code></td>
+                                <td>Boolean</td>
+                                <td>Field is filled/required (<code>true</code>) or empty (<code>false</code>)</td>
+                                <td><code>{ fieldA: { required: true } }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>in</code></td>
+                                <td>Array</td>
+                                <td>Field value is in an array of values</td>
+                                <td><code>{ fieldA: { in: ['us', 'ca', 'au'] } }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>notIn</code></td>
+                                <td>Array</td>
+                                <td>Field value is NOT in an array of values</td>
+                                <td><code>{ fieldA: { notIn: ['us', 'uk'] } }</code></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="panel">
+                    <h4>Initialization Parameters</h4>
+                    <table class="ui table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Type</th>
+                                <th>Default</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>rules</code></td>
+                                <td>Object</td>
+                                <td><code>{}</code></td>
+                                <td>Validation rules for each field. Each field can have multiple rules. Rules can be objects with <code>value</code> and <code>message</code> properties, or simple values.</td>
+                            </tr>
+                            <tr>
+                                <td><code>messages</code></td>
+                                <td>Object</td>
+                                <td><code>{}</code></td>
+                                <td>Custom error messages per field/rule. Format: <code>{ fieldName: { ruleName: 'Custom message' } }</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>validateOnChange</code></td>
+                                <td>Boolean</td>
+                                <td><code>false</code></td>
+                                <td>Validate fields automatically on input change (as user types)</td>
+                            </tr>
+                            <tr>
+                                <td><code>validateOnBlur</code></td>
+                                <td>Boolean</td>
+                                <td><code>false</code></td>
+                                <td>Validate fields automatically when they lose focus</td>
+                            </tr>
+                            <tr>
+                                <td><code>errorClass</code></td>
+                                <td>String</td>
+                                <td><code>'error'</code></td>
+                                <td>CSS class added to invalid fields, field wrappers, and components</td>
+                            </tr>
+                            <tr>
+                                <td><code>successClass</code></td>
+                                <td>String</td>
+                                <td><code>null</code></td>
+                                <td>CSS class added to valid fields (optional). If <code>null</code>, no success class is applied.</td>
+                            </tr>
+                            <tr>
+                                <td><code>errorMessageClass</code></td>
+                                <td>String</td>
+                                <td><code>'error-message'</code></td>
+                                <td>CSS class for error message elements</td>
+                            </tr>
+                            <tr>
+                                <td><code>preventReload</code></td>
+                                <td>Boolean</td>
+                                <td><code>false</code></td>
+                                <td>Prevent form submission (page reload). When <code>true</code>, form won't submit on successful validation, only callbacks are executed.</td>
+                            </tr>
+                            <tr>
+                                <td><code>onFieldChange</code></td>
+                                <td>Function</td>
+                                <td><code>null</code></td>
+                                <td>Callback function called when any field value changes. Receives <code>fieldName</code>, <code>newValue</code>, and <code>oldValue</code> as parameters. The form instance is available as <code>this</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><code>onFieldBlur</code></td>
+                                <td>Function</td>
+                                <td><code>null</code></td>
+                                <td>Callback function called when any field loses focus. Receives <code>fieldName</code> and <code>value</code> as parameters. The form instance is available as <code>this</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><code>onSuccess</code></td>
+                                <td>Function</td>
+                                <td><code>null</code></td>
+                                <td>Callback function called when form validation succeeds. Receives <code>values</code> object (only visible fields) as parameter. The form instance is available as <code>this</code>.</td>
+                            </tr>
+                            <tr>
+                                <td><code>onError</code></td>
+                                <td>Function</td>
+                                <td><code>null</code></td>
+                                <td>Callback function called when form validation fails. Receives <code>errors</code> object with field names as keys and arrays of error messages as values. The form instance is available as <code>this</code>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="panel">
+                    <h4>Form API Methods</h4>
+                    <table class="ui table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Description</th>
+                                <th>Returns</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>val()</code></td>
+                                <td>Get all visible field values as an object. Hidden fields are automatically excluded.</td>
+                                <td>Object with field names as keys and values</td>
+                            </tr>
+                            <tr>
+                                <td><code>getValues()</code></td>
+                                <td>Alias for <code>val()</code>. Returns all visible field values.</td>
+                                <td>Object with field names as keys and values</td>
+                            </tr>
+                            <tr>
+                                <td><code>getValue(fieldName)</code></td>
+                                <td>Get the value for a specific field by name.</td>
+                                <td>Field value or <code>null</code> if field doesn't exist</td>
+                            </tr>
+                            <tr>
+                                <td><code>setValue(fieldName, value)</code></td>
+                                <td>Set the value for a specific field. Works with all field types including dropdowns, searchables, checkboxes, radios, toggles, date/time pickers, etc.</td>
+                                <td>Form instance (chainable)</td>
+                            </tr>
+                            <tr>
+                                <td><code>validate()</code></td>
+                                <td>Validate all fields in the form. Returns <code>true</code> if all visible fields are valid, <code>false</code> otherwise. Triggers <code>onSuccess</code> or <code>onError</code> callbacks.</td>
+                                <td>Boolean (<code>true</code> if valid, <code>false</code> if invalid)</td>
+                            </tr>
+                            <tr>
+                                <td><code>validateField(fieldName)</code></td>
+                                <td>Validate a specific field by name. Returns <code>true</code> if valid, <code>false</code> otherwise. Updates error display automatically.</td>
+                                <td>Boolean (<code>true</code> if valid, <code>false</code> if invalid)</td>
+                            </tr>
+                            <tr>
+                                <td><code>isValid()</code></td>
+                                <td>Check if the form is currently valid (no validation errors). Does not trigger validation, only checks existing error state.</td>
+                                <td>Boolean (<code>true</code> if no errors, <code>false</code> if errors exist)</td>
+                            </tr>
+                            <tr>
+                                <td><code>getErrors()</code></td>
+                                <td>Get all current validation errors. Returns an object with field names as keys and arrays of error messages as values.</td>
+                                <td>Object with field names as keys and error message arrays as values</td>
+                            </tr>
+                            <tr>
+                                <td><code>clearErrors()</code></td>
+                                <td>Clear all validation errors and remove error classes from all fields.</td>
+                                <td>Form instance (chainable)</td>
+                            </tr>
+                            <tr>
+                                <td><code>reset()</code></td>
+                                <td>Reset the form to its initial state. Clears all field values, errors, and resets fields to their default state.</td>
+                                <td>Form instance (chainable)</td>
+                            </tr>
+                            <tr>
+                                <td><code>submit()</code></td>
+                                <td>Programmatically submit the form. Validates all fields first, then submits if valid. Triggers <code>onSuccess</code> or <code>onError</code> callbacks.</td>
+                                <td>Form instance (chainable)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="panel">
+                    <h4>Form Events</h4>
+                    <p>Events triggered by the form validation system. Events can be listened to using jQuery's <code>.on()</code> method.</p>
+                    <table class="ui table">
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Description</th>
+                                <th>Parameters</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>fieldChange</code></td>
+                                <td>Triggered when any field value changes</td>
+                                <td><code>event</code>, <code>fieldName</code>, <code>newValue</code>, <code>oldValue</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>fieldBlur</code></td>
+                                <td>Triggered when any field loses focus</td>
+                                <td><code>event</code>, <code>fieldName</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>success</code></td>
+                                <td>Triggered when form validation succeeds</td>
+                                <td><code>event</code></td>
+                            </tr>
+                            <tr>
+                                <td><code>error</code></td>
+                                <td>Triggered when form validation fails</td>
+                                <td><code>event</code>, <code>errors</code> (object)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h4 style="margin-top: 1.5rem;">Event Usage</h4>
+                    <pre><code class="language-javascript">// Listen to form events
+$('#my-form').on('fieldChange', function(e, fieldName, newValue, oldValue) {
+    console.log('Field changed:', fieldName, 'from', oldValue, 'to', newValue);
+});
+
+$('#my-form').on('success', function(e) {
+    console.log('Form is valid!');
+});
+
+$('#my-form').on('error', function(e, errors) {
+    console.log('Form has errors:', errors);
+});</code></pre>
+                </div>
+                <div class="panel">
+                    <h4>Usage Examples</h4>
+                    <h5 style="margin-top: 1rem;">Basic Initialization</h5>
+                    <pre><code class="language-javascript">var form = $('#my-form').form({
+    rules: {
+        email: {
+            required: { value: true, message: 'Email is required' },
+            pattern: { value: 'email', message: 'Please enter a valid email' }
+        },
+        password: {
+            required: true,
+            minLength: { value: 8, message: 'Password must be at least 8 characters' }
+        }
+    },
+    validateOnChange: true,
+    validateOnBlur: true
+});</code></pre>
+                    
+                    <h5 style="margin-top: 1.5rem;">Getting Values</h5>
+                    <pre><code class="language-javascript">// Get all visible field values
+var values = form.val();
+console.log(values); // { email: 'user@example.com', password: 'secret123' }
+
+// Get specific field value
+var email = form.getValue('email');
+console.log(email); // 'user@example.com'</code></pre>
+                    
+                    <h5 style="margin-top: 1.5rem;">Setting Values</h5>
+                    <pre><code class="language-javascript">// Set field values
+form.setValue('email', 'newemail@example.com');
+form.setValue('password', 'newpassword');
+
+// Works with all field types
+form.setValue('country', 'us'); // Dropdown
+form.setValue('terms', true); // Checkbox
+form.setValue('gender', 'male'); // Radio</code></pre>
+                    
+                    <h5 style="margin-top: 1.5rem;">Validation</h5>
+                    <pre><code class="language-javascript">// Validate entire form
+var isValid = form.validate();
+if (isValid) {
+    console.log('Form is valid!');
+}
+
+// Validate specific field
+var fieldValid = form.validateField('email');
+if (!fieldValid) {
+    console.log('Email field has errors');
+}
+
+// Check if form is valid (without validating)
+if (form.isValid()) {
+    console.log('No errors currently');
+}</code></pre>
+                    
+                    <h5 style="margin-top: 1.5rem;">Error Handling</h5>
+                    <pre><code class="language-javascript">// Get all errors
+var errors = form.getErrors();
+// { email: ['Email is required'], password: ['Password must be at least 8 characters'] }
+
+// Clear all errors
+form.clearErrors();
+
+// Get errors for specific field
+var emailErrors = form.getErrors()['email'] || [];
+console.log('Email errors:', emailErrors);</code></pre>
+                    
+                    <h5 style="margin-top: 1.5rem;">Conditional Validation</h5>
+                    <pre><code class="language-javascript">var form = $('#my-form').form({
+    rules: {
+        accountType: { required: true },
+        companyName: {
+            required: true,
+            // Only validate if accountType equals 'business'
+            if: {
+                accountType: { value: 'business' }
+            }
+        },
+        // OR logic example
+        cardNumber: {
+            required: true,
+            if: [
+                { paymentMethod: { value: 'credit' } },
+                { paymentMethod: { value: 'debit' } }
+            ]
+        }
+    }
+});</code></pre>
+                    
+                    <h5 style="margin-top: 1.5rem;">Conditional Visibility</h5>
+                    <pre><code class="language-javascript">var form = $('#my-form').form({
+    rules: {
+        showFields: { required: true },
+        additionalInfo: {
+            required: true,
+            // Show only when showFields equals 'yes'
+            show: {
+                showFields: { value: 'yes' }
+            }
+        },
+        // OR logic for visibility
+        extraField: {
+            show: [
+                { fieldA: { value: 'x' } },
+                { fieldB: { value: 'y' } }
+            ]
+        }
+    }
+});
+
+// Hidden fields are automatically excluded from form.val()
+var values = form.val(); // Only includes visible fields</code></pre>
+                    
+                    <h5 style="margin-top: 1.5rem;">Callbacks</h5>
+                    <pre><code class="language-javascript">var form = $('#my-form').form({
+    rules: { /* ... */ },
+    onFieldChange: function(fieldName, newValue, oldValue) {
+        console.log('Field', fieldName, 'changed from', oldValue, 'to', newValue);
+    },
+    onFieldBlur: function(fieldName, value) {
+        console.log('Field', fieldName, 'lost focus with value', value);
+    },
+    onSuccess: function(values) {
+        console.log('Form submitted successfully!', values);
+        // Submit to server, show success message, etc.
+    },
+    onError: function(errors) {
+        console.log('Form has validation errors:', errors);
+        // Show error notification, scroll to first error, etc.
+    }
+});</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+$(document).ready(function() {
+    // Basic Validation Form
+    $('#basic-validation-form').form({
+        rules: {
+            email: {
+                required: { value: true, message: 'Email is required' },
+                pattern: { value: 'email', message: 'Please enter a valid email address' }
+            },
+            password: {
+                required: { value: true, message: 'Password is required' },
+                minLength: { value: 8, message: 'Password must be at least 8 characters' }
+            },
+            age: {
+                min: { value: 18, message: 'You must be at least 18 years old' },
+                max: { value: 100, message: 'Please enter a valid age' }
+            }
+        },
+        validateOnChange: true,
+        validateOnBlur: true,
+        onSuccess: function(values) {
+            $.notify.show({
+                message: 'Form submitted successfully!',
+                color: 'green',
+                icon: 'fas fa-check-circle'
+            });
+        },
+        onError: function(errors) {
+            var errorList = [];
+            for (var field in errors) {
+                errorList = errorList.concat(errors[field]);
+            }
+            $.notify.show({
+                message: 'Please fix the following errors:\n' + errorList.map(function(err, idx) {
+                    return (idx + 1) + '. ' + err;
+                }).join('\n'),
+                color: 'red',
+                icon: 'fas fa-exclamation-circle',
+                timeout: 5000
+            });
+        }
+    });
+    
+    // String Validation Form
+    $('#string-validation-form').form({
+        rules: {
+            username: {
+                required: true,
+                contains: { value: 'user', message: 'Username must contain "user"' }
+            },
+            website: {
+                required: true,
+                startsWith: { value: 'https://', message: 'Website must start with "https://"' }
+            },
+            filename: {
+                required: true,
+                endsWith: { value: '.pdf', message: 'File must end with ".pdf"' }
+            }
+        },
+        validateOnChange: true,
+        validateOnBlur: true
+    });
+    
+    // Number Validation Form
+    $('#number-validation-form').form({
+        rules: {
+            quantity: {
+                required: true,
+                integer: { value: true, message: 'Quantity must be a whole number' }
+            },
+            price: {
+                decimal: { value: true, message: 'Price must be a decimal number' }
+            },
+            anyNumber: {
+                number: { value: true, message: 'Must be a number' }
+            }
+        },
+        validateOnChange: true,
+        validateOnBlur: true
+    });
+    
+    // Selector Validation Form
+    $('#countries-dropdown').dropdown({
+        multiple: true,
+        items: [
+            { value: 'us', text: 'United States' },
+            { value: 'uk', text: 'United Kingdom' },
+            { value: 'ca', text: 'Canada' },
+            { value: 'au', text: 'Australia' },
+            { value: 'de', text: 'Germany' },
+            { value: 'fr', text: 'France' }
+        ]
+    });
+    
+    $('#selector-validation-form').form({
+        rules: {
+            countries: {
+                required: true,
+                minCount: { value: 2, message: 'Please select at least 2 countries' },
+                maxCount: { value: 4, message: 'Please select no more than 4 countries' }
+            }
+        },
+        validateOnChange: true,
+        validateOnBlur: true
+    });
+    
+    // Date Validation Form
+    $('#date-validation-form').form({
+        rules: {
+            startDate: {
+                required: true,
+                minDate: new Date().toISOString().split('T')[0] // Today's date
+            },
+            endDate: {
+                required: true,
+                minDate: function(fieldName, value, instance) {
+                    // End date must be after start date
+                    var startDate = instance.getValue('startDate');
+                    if (!startDate) return true; // Skip if start date not set
+                    var start = new Date(startDate);
+                    start.setDate(start.getDate() + 1); // Add 1 day
+                    return start.toISOString().split('T')[0];
+                },
+                message: {
+                    minDate: 'End date must be after start date'
+                }
+            }
+        },
+        validateOnChange: true,
+        validateOnBlur: true
+    });
+    
+    // Time Validation Form
+    $('#time-validation-form').form({
+        rules: {
+            startTime: {
+                required: true,
+                minTime: '09:00'
+            },
+            endTime: {
+                required: true,
+                maxTime: '18:00'
+            }
+        },
+        validateOnChange: true,
+        validateOnBlur: true
+    });
+    
+    // DateTime Validation Form
+    $('#datetime-validation-form').form({
+        rules: {
+            eventStart: {
+                required: true,
+                minDateTime: new Date().toISOString().slice(0, 16) // Current datetime
+            },
+            eventEnd: {
+                required: true,
+                minDateTime: function(fieldName, value, instance) {
+                    // End datetime must be after start datetime
+                    var startDateTime = instance.getValue('eventStart');
+                    if (!startDateTime) return true; // Skip if start not set
+                    var start = new Date(startDateTime);
+                    start.setMinutes(start.getMinutes() + 30); // Add 30 minutes
+                    return start.toISOString().slice(0, 16);
+                },
+                message: {
+                    minDateTime: 'Event end must be at least 30 minutes after start'
+                }
+            }
+        },
+        validateOnChange: true,
+        validateOnBlur: true
+    });
+    
+    // Conditional Validation AND Form
+    $('#account-type-dropdown').dropdown({
+        items: [
+            { value: 'personal', text: 'Personal' },
+            { value: 'business', text: 'Business' },
+            { value: 'enterprise', text: 'Enterprise' }
+        ]
+    });
+    
+    $('#conditional-validation-and-form').form({
+        rules: {
+            accountType: {
+                required: true
+            },
+            companyName: {
+                required: {
+                    value: true,
+                    message: 'Company name is required for business accounts'
+                },
+                if: {
+                    accountType: { value: 'business' }
+                }
+            },
+            businessLicense: {
+                required: {
+                    value: true,
+                    message: 'Business license is required'
+                },
+                minLength: {
+                    value: 5,
+                    message: 'License must be at least 5 characters'
+                },
+                if: {
+                    accountType: { value: 'business' },
+                    companyName: { required: true }
+                }
+            }
+        },
+        validateOnChange: true,
+        validateOnBlur: true
+    });
+    
+    // Conditional Validation OR Form
+    $('#payment-method-dropdown').dropdown({
+        items: [
+            { value: 'credit', text: 'Credit Card' },
+            { value: 'debit', text: 'Debit Card' },
+            { value: 'paypal', text: 'PayPal' }
+        ]
+    });
+    
+    $('#conditional-validation-or-form').form({
+        rules: {
+            paymentMethod: {
+                required: true
+            },
+            cardNumber: {
+                required: {
+                    value: true,
+                    message: 'Card number is required'
+                },
+                minLength: {
+                    value: 13,
+                    message: 'Card number must be at least 13 digits'
+                },
+                if: [
+                    { paymentMethod: { value: 'credit' } },
+                    { paymentMethod: { value: 'debit' } }
+                ]
+            }
+        },
+        validateOnChange: true,
+        validateOnBlur: true
+    });
+    
+    // Conditional Visibility Form
+    $('#show-fields-dropdown').dropdown();
+    
+    $('#conditional-visibility-form').form({
+        rules: {
+            showFields: {
+                required: true
+            },
+            additionalInfo: {
+                required: true,
+                show: {
+                    showFields: { value: 'yes' }
+                }
+            },
+            extraDetails: {
+                show: {
+                    showFields: { value: 'yes' }
+                }
+            }
+        },
+        validateOnChange: true,
+        validateOnBlur: true
+    });
+    
+    // Complex Visibility Form
+    $('#user-type-dropdown').dropdown({
+        items: [
+            { value: 'student', text: 'Student' },
+            { value: 'teacher', text: 'Teacher' },
+            { value: 'admin', text: 'Admin' }
+        ]
+    });
+    
+    $('#complex-visibility-form').form({
+        rules: {
+            userType: {
+                required: true
+            },
+            enrolled: {
+                show: {
+                    userType: { value: 'student' }
+                }
+            },
+            studentId: {
+                required: true,
+                show: {
+                    userType: { value: 'student' },
+                    enrolled: { required: true }
+                }
+            },
+            schoolName: {
+                required: true,
+                show: [
+                    { userType: { value: 'student' } },
+                    { userType: { value: 'teacher' } }
+                ]
+            }
+        },
+        validateOnChange: true,
+        validateOnBlur: true
+    });
+    
+    // Condition Operators Form
+    $('#country-operators-dropdown').dropdown({
+        items: [
+            { value: 'us', text: 'United States' },
+            { value: 'uk', text: 'United Kingdom' },
+            { value: 'ca', text: 'Canada' },
+            { value: 'au', text: 'Australia' },
+            { value: 'other', text: 'Other' }
+        ]
+    });
+    
+    $('#condition-operators-form').form({
+        rules: {
+            country: {
+                required: true
+            },
+            state: {
+                show: {
+                    country: { in: ['us', 'ca', 'au'] }
+                }
+            },
+            taxId: {
+                show: {
+                    country: { notIn: ['us', 'uk'] }
+                }
+            }
+        },
+        validateOnChange: true,
+        validateOnBlur: true
+    });
+    
+    // API Methods Form
+    var apiMethodsForm = $('#api-methods-form').form({
+        rules: {
+            name: {
+                required: true
+            },
+            email: {
+                required: true,
+                pattern: 'email'
+            }
+        },
+        validateOnChange: true,
+        validateOnBlur: true
+    });
+    
+    $('#get-values-btn').on('click', function() {
+        var values = apiMethodsForm.val();
+        $.notify.show({
+            message: 'Values: ' + JSON.stringify(values, null, 2),
+            color: 'blue',
+            timeout: 5000
+        });
+    });
+    
+    $('#validate-btn').on('click', function() {
+        var isValid = apiMethodsForm.validate();
+        $.notify.show({
+            message: isValid ? 'Form is valid!' : 'Form has errors',
+            color: isValid ? 'green' : 'red'
+        });
+    });
+    
+    $('#clear-errors-btn').on('click', function() {
+        apiMethodsForm.clearErrors();
+        $.notify.show({
+            message: 'Errors cleared',
+            color: 'blue'
+        });
+    });
+    
+    $('#reset-btn').on('click', function() {
+        apiMethodsForm.reset();
+        $.notify.show({
+            message: 'Form reset',
+            color: 'blue'
+        });
+    });
+});
+</script>
+
+
+    </main>
+    
+    <footer style="padding: 3rem 0; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 4rem; background: #2a2d30; color: #ffffff;">
+    <p style="color: #eeeeee; margin: 0;">© 2025 LAPCode UI Framework. Built with ❤️</p>
+</footer>
+
+
+    <script>
+    $(document).ready(function() {
+        // Initialize sidebar
+        var sidebar = $('#sidebar-navigation');
+        sidebar.sidebar();
+        
+        // Get current page URL
+        var currentPage = window.location.pathname;
+        if (currentPage === '/index.html' || currentPage === '/' || currentPage === '') {
+            currentPage = '/';
+        }
+        
+        // Normalize current page for comparison
+        var normalizedCurrent = currentPage.replace(/\/$/, '') || '/';
+        
+        // Show sections for current page (always visible, not closable)
+        var activeSidebarPage = null;
+        $('.sidebar-page').each(function() {
+            var pageUrl = $(this).data('page');
+            if (pageUrl) {
+                var normalizedPage = pageUrl.replace(/\/$/, '') || '/';
+                
+                // Check if this is the current page
+                if (normalizedCurrent === normalizedPage || normalizedCurrent.startsWith(normalizedPage + '/')) {
+                    $(this).addClass('active');
+                    activeSidebarPage = $(this);
+                } else {
+                    $(this).removeClass('active');
+                }
+            }
+        });
+        
+        // Center the active sidebar page in the sidebar body scroll
+        if (activeSidebarPage && activeSidebarPage.length) {
+            // Wait a bit for layout to settle
+            setTimeout(function() {
+                var sidebarBody = sidebar.find('.body');
+                if (sidebarBody.length && sidebarBody.length > 0) {
+                    var sidebarBodyHeight = sidebarBody.height();
+                    var sidebarBodyScrollTop = sidebarBody.scrollTop();
+                    
+                    // Get the position of the active page relative to the sidebar-nav container
+                    var sidebarNav = sidebarBody.find('.sidebar-nav');
+                    var activePageOffset = activeSidebarPage.position().top;
+                    var activePageHeight = activeSidebarPage.outerHeight();
+                    
+                    // Calculate the scroll position to center the active page
+                    // We want the center of the active page to be at the center of the visible area
+                    var targetScrollTop = activePageOffset - (sidebarBodyHeight / 2) + (activePageHeight / 2);
+                    
+                    // Ensure we don't scroll beyond bounds
+                    var maxScroll = sidebarNav.outerHeight() - sidebarBodyHeight;
+                    targetScrollTop = Math.max(0, Math.min(targetScrollTop, maxScroll));
+                    
+                    //dont animate, just set it
+                    sidebarBody.scrollTop(targetScrollTop);
+                }
+            }, 150);
+        }
+        
+        // Toggle sidebar on mobile
+        $('#sidebar-toggle').on('click', function() {
+            sidebar.sidebar().toggle();
+        });
+        
+        // Close sidebar when clicking outside on mobile
+        $(document).on('click', function(e) {
+            if ($(window).width() <= 1024) {
+                if (!$(e.target).closest('.ui.sidebar, #sidebar-toggle').length) {
+                    sidebar.removeClass('active');
+                }
+            }
+        });
+        
+        // Handle page navigation (non-hash links)
+        $('.sidebar-item[data-page], .sidebar-page-header').on('click', function(e) {
+            var href = $(this).attr('href');
+            // If it's a full page link (not hash), let it navigate normally
+            if (href && !href.includes('#')) {
+                // Update active state
+                $('.sidebar-item').removeClass('active');
+                $(this).addClass('active');
+                
+                // Close sidebar on mobile
+                if ($(window).width() <= 1024) {
+                    sidebar.sidebar().close();
+                }
+                return; // Let browser handle navigation
+            }
+        });
+        
+        // Smooth scrolling for hash navigation links
+        $('a[href^="#"], a[href*="#"]').on('click', function(e) {
+            var href = $(this).attr('href');
+            // Only prevent default if it's a hash link on the same page
+            if (href && href.includes('#') && !href.startsWith('http')) {
+                e.preventDefault();
+                var targetId = href.replace(/^.*#/, '#');
+                var target = $(targetId);
+     
+                if (target.length) {
+                    $('html, body').animate({
+                        scrollTop: target.offset().top - 110
+                    }, 600);
+                    
+                    // Update active state
+                    $('.sidebar-item, .sidebar-section-item').removeClass('active');
+                    $(this).addClass('active');
+                    
+                    // Close sidebar on mobile after navigation
+                    if ($(window).width() <= 1024) {
+                        sidebar.sidebar().close();
+                    }
+                }
+            }
+        });
+        
+        // Set initial active item based on scroll position (for hash links)
+        function updateActiveNav() {
+            var scrollPos = $(window).scrollTop();
+            var windowHeight = $(window).height();
+            var scrollOffset = scrollPos + 150; // Offset for header/fixed elements
+            
+            var activeItem = null;
+            var activeItemTop = -Infinity;
+            var sections = [];
+            
+            // Collect all sections with their positions
+            $('.sidebar-section-item').each(function() {
+                var currLink = $(this);
+                var href = currLink.attr('href');
+                if (!href || !href.includes('#')) return;
+                
+                var targetId = href.replace(/^.*#/, '#');
+                var refElement = $(targetId);
+                
+                if (!refElement.length) return;
+                
+                // Get absolute position relative to document
+                var elementTop = refElement.offset().top;
+                var elementBottom = elementTop + refElement.outerHeight();
+
+                sections.push({
+                    link: currLink,
+                    top: elementTop,
+                    bottom: elementBottom,
+                    height: refElement.outerHeight()
+                });
+            });
+            
+            // Sort sections by top position
+            sections.sort(function(a, b) {
+                return a.top - b.top;
+            });
+            
+            // Find the section that is currently most relevant
+            // Priority: section that contains the scroll offset point
+            // If none, use the last section that has been scrolled past
+            for (var i = 0; i < sections.length; i++) {
+                var section = sections[i];
+                
+                // Check if scroll offset is within this section
+                if (scrollOffset >= section.top && scrollOffset < section.bottom) {
+                    activeItem = section.link;
+                    break;
+                }
+                
+                // Track the last section we've scrolled past
+                if (section.top <= scrollOffset) {
+                    activeItem = section.link;
+                }
+            }
+            
+            // If we're at the very top of the page, highlight the first section
+            if (scrollPos < 100) {
+                activeItem = sections.length > 0 ? sections[0].link : null;
+            }
+            
+            // If we're at the bottom of the page, highlight the last section
+            var documentHeight = $(document).height();
+            if (scrollPos + windowHeight >= documentHeight - 100) {
+                activeItem = sections.length > 0 ? sections[sections.length - 1].link : null;
+            }
+            
+            // Update active state
+            if (activeItem && activeItem.length) {
+                $('.sidebar-section-item').removeClass('active');
+                activeItem.addClass('active');
+            }
+        }
+        
+        $(window).on('scroll', updateActiveNav);
+        updateActiveNav();
+        
+        // Show/hide sidebar toggle based on screen size
+        function handleResize() {
+            if ($(window).width() <= 1024) {
+                $('#sidebar-toggle').show();
+                sidebar.removeClass('active');
+            } else {
+                $('#sidebar-toggle').hide();
+                sidebar.addClass('active');
+            }
+        }
+        
+        $(window).on('resize', handleResize);
+        handleResize();
+        
+        // Add copy buttons to code blocks
+        function addCopyButtons() {
+            $('pre code').each(function() {
+                var $pre = $(this).closest('pre');
+                if ($pre.find('.copy-button').length === 0) {
+                    var $copyButton = $('<button class="ui button outline primary copy-button desktop-only tablet-only" title="Copy code"><i class="fas fa-copy"></i><span>Copy</span></button>');
+                    $pre.append($copyButton);
+                }
+            });
+        }
+        
+        // Initialize copy buttons
+        addCopyButtons();
+        
+        // Handle copy button clicks
+        $(document).on('click', '.copy-button', function(e) {
+            e.preventDefault();
+            var $button = $(this);
+            var $pre = $button.closest('pre');
+            var $code = $pre.find('code');
+            var codeText = $code.text();
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(codeText).then(function() {
+                // Update button state
+                var $icon = $button.find('i');
+                var $span = $button.find('span');
+                
+                $button.addClass('copied');
+                $icon.removeClass('fa-copy').addClass('fa-check');
+                $span.text('Copied!');
+                
+                // Reset after 2 seconds
+                setTimeout(function() {
+                    $button.removeClass('copied');
+                    $icon.removeClass('fa-check').addClass('fa-copy');
+                    $span.text('Copy');
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Failed to copy code:', err);
+                // Fallback for older browsers
+                var textArea = document.createElement('textarea');
+                textArea.value = codeText;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    $button.addClass('copied');
+                    $button.find('i').removeClass('fa-copy').addClass('fa-check');
+                    $button.find('span').text('Copied!');
+                    setTimeout(function() {
+                        $button.removeClass('copied');
+                        $button.find('i').removeClass('fa-check').addClass('fa-copy');
+                        $button.find('span').text('Copy');
+                    }, 2000);
+                } catch (err) {
+                    console.error('Fallback copy failed:', err);
+                }
+                document.body.removeChild(textArea);
+            });
+        });
+        
+        // Initialize tabs
+        $('.ui.tabs.auto-init').each(function() {
+            $(this).tabs();
+        });
+        
+        // Initialize accordions
+        $('.ui.accordion.card.auto-init').each(function() {
+            $(this).accordion();
+        });
+
+        // Initialize dropdowns
+        $('.ui.input.dropdown.auto-init, .ui.dropdown.auto-init').each(function() {
+            $(this).dropdown();
+        });
+
+        //Initialize searchables
+        $('.ui.input.searchable.auto-init, .ui.searchable.auto-init').each(function() {
+            $(this).searchable();
+        });
+
+        //Initialize date pickers
+        $('.ui.input.datepicker.auto-init').each(function() {
+            $(this).datepicker();
+        });
+
+        //Initialize time pickers
+        $('.ui.input.timepicker.auto-init').each(function() {
+            $(this).timepicker();
+        });
+
+        //Initialize datetime pickers
+        $('.ui.input.datetimepicker.auto-init').each(function() {
+            $(this).datetimepicker();
+        });
+
+        //Initialize progress bars
+        $('.ui.progress.auto-init').each(function() {
+            $(this).progress();
+        });
+        
+        // Initialize indeterminate progress bars (they may not have auto-init)
+        $('.ui.progress.indeterminate').each(function() {
+            if (!$(this).data('progress-api')) {
+                $(this).progress();
+            }
+        });
+        
+        // Handle modal open/close buttons
+        $(document).on('click', '[data-modal-target]', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('modal-target');
+            var $modal = $('#' + targetId);
+            $modal.modal().open();
+        });
+        
+        $(document).on('click', '[data-modal-close]', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('modal-close');
+            var $modal = $('#' + targetId);
+            $modal.modal().close();
+        });
+        
+        // Initialize sidebars
+        $('.ui.sidebar').each(function() {
+            $(this).sidebar();
+        });
+        
+        // Handle sidebar open/close buttons
+        $(document).on('click', '[data-sidebar-target]', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('sidebar-target');
+            var $sidebar = $('#' + targetId);
+            $sidebar.sidebar().open();
+        });
+        
+        $(document).on('click', '[data-sidebar-close]', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('sidebar-close');
+            var $sidebar = $('#' + targetId);
+            $sidebar.sidebar().close();
+        });
+        
+        // Auto-example component: automatically converts content into tabs (Example/Code)
+        function initAutoExamples() {
+            $('.ui.example').each(function() {
+                var $example = $(this);
+                
+                // Skip if already processed
+                if ($example.data('auto-example-processed')) {
+                    return;
+                }
+                
+                // Mark as processed
+                $example.data('auto-example-processed', true);
+                
+                // Check if simple mode
+                var isSimple = $example.hasClass('simple');
+                
+                // Define available source languages
+                var languages = [
+                    { selector: '.source-html', name: 'HTML', language: 'html', formatter: formatHtml },
+                    { selector: '.source-js', name: 'JS', language: 'javascript', formatter: formatText },
+                    { selector: '.source-css', name: 'CSS', language: 'css', formatter: formatText },
+                    { selector: '.source-scss', name: 'SCSS', language: 'scss', formatter: formatText }
+                ];
+                
+                // Collect source code for each language
+                var sources = [];
+                for (var i = 0; i < languages.length; i++) {
+                    var lang = languages[i];
+                    var $source = $example.find(lang.selector).first();
+                    if ($source.length) {
+                        var sourceContent = lang.selector === '.source-html' ? $source.html() : $source.text().trim();
+                        if (sourceContent) {
+                            sources.push({
+                                name: lang.name,
+                                language: lang.language,
+                                content: lang.formatter(sourceContent),
+                                element: $source
+                            });
+                        }
+                    }
+                }
+                
+                // If no sources found, try to extract from example content as HTML
+                if (sources.length === 0) {
+                    var sourceHtml = '';
+                    $example.contents().each(function() {
+                        if (this.nodeType === 1) { // Element node
+                            sourceHtml += this.outerHTML;
+                        } else if (this.nodeType === 3) { // Text node
+                            var text = this.textContent.trim();
+                            if (text) {
+                                sourceHtml += text;
+                            }
+                        }
+                    });
+                    
+                    if (!sourceHtml) {
+                        sourceHtml = $example.html();
+                    }
+                    
+                    if (sourceHtml) {
+                        sources.push({
+                            name: 'HTML',
+                            language: 'html',
+                            content: formatHtml(sourceHtml),
+                            element: null
+                        });
+                    }
+                }
+                
+                // Remove source elements from DOM
+                $example.find('.source-html, .source-js, .source-css, .source-scss').remove();
+
+                // Create tab structure
+                var tabClass = 'ui tabs right';
+                if (isSimple) {
+                    tabClass += ' simple';
+                }
+                
+                var $tabs = $('<div class="' + tabClass + '"></div>');
+                var $header = $('<div class="header"></div>');
+                var $content = $('<div class="content"></div>');
+                
+                // Create example tab
+                var $exampleTab = $('<button class="tab active">Example</button>');
+                
+    
+                // Remove source elements (already done above, but ensure they're removed)
+                $example.find('.source-html, .source-js, .source-css, .source-scss').remove();
+                $header.append($exampleTab);
+                
+                // Create code tabs and panels for each source
+                var codePanels = [];
+                for (var j = 0; j < sources.length; j++) {
+                    var source = sources[j];
+                    var $codeTab = $('<button class="tab">' + source.name + '</button>');
+                    var $codePanel = $('<div class="panel"></div>');
+                    var $pre = $('<pre></pre>');
+                    var $code = $('<code class="language-' + source.language + '"></code>');
+                    $code.text(source.content);
+                    $pre.append($code);
+                    $codePanel.append($pre);
+                    
+                    $header.append($codeTab);
+                    codePanels.push($codePanel);
+                }
+                
+                // If no code sources, create a single "Code" tab
+                if (sources.length === 0) {
+                    var $codeTab = $('<button class="tab">Code</button>');
+                    var $codePanel = $('<div class="panel"></div>');
+                    var $pre = $('<pre></pre>');
+                    var $code = $('<code class="language-html"></code>');
+                    $code.text('No source code available');
+                    $pre.append($code);
+                    $codePanel.append($pre);
+                    
+                    $header.append($codeTab);
+                    codePanels.push($codePanel);
+                }
+                
+                // Append panels: example first, then code panels
+                $example.before($tabs);
+                $content.append($example);
+                $content.append("<div class=\"panel active\"></div>");
+                for (var k = 0; k < codePanels.length; k++) {
+                    $content.append(codePanels[k]);
+                }
+                
+                $tabs.append($header).append($content);
+                
+                // Initialize the tabs
+                $tabs.tabs({
+                    onChange: function(from, to) {
+                        // Scroll to code panel when switching to code tabs
+                        if (to > 0) {
+                            var $activePanel = codePanels[to - 1];
+                            if ($activePanel && $activePanel.length) {
+                                $('html, body').animate({
+                                    scrollTop: $activePanel.offset().top - $(window).height() / 2
+                                }, 600);
+                            }
+                        }
+                    }
+                });
+                
+                // Highlight code with Prism.js
+                setTimeout(function() {
+                    if (typeof Prism !== 'undefined') {
+                        for (var l = 0; l < codePanels.length; l++) {
+                            var codeElement = codePanels[l].find('code')[0];
+                            if (codeElement) {
+                                if (Prism.highlightElement) {
+                                    try {
+                                        Prism.highlightElement(codeElement);
+                                    } catch (e) {
+                                        if (Prism.highlightAll) {
+                                            Prism.highlightAll();
+                                        }
+                                    }
+                                } else if (Prism.highlightAll) {
+                                    Prism.highlightAll();
+                                }
+                            }
+                        }
+                    }
+                    
+                    // Re-initialize copy buttons for the new code blocks
+                    addCopyButtons();
+                }, 150);
+            });
+        }
+        
+        // Format HTML with proper indentation
+        function formatHtml(html) {
+            // Clean up empty attributes - remove ="" or ='' or whitespace-only values
+            html = html.replace(/\s+(\w+(?:-\w+)*)=""/g, ' $1');
+            html = html.replace(/\s+(\w+(?:-\w+)*)=''/g, ' $1');
+            html = html.replace(/\s+(\w+(?:-\w+)*)="\s+"/g, ' $1');
+            html = html.replace(/\s+(\w+(?:-\w+)*)='\s+'/g, ' $1');
+            
+            // Clean up the HTML first - remove extra whitespace between tags
+            html = html.replace(/>\s+</g, '><').trim();
+            
+            // Helper function to repeat string
+            function repeatString(str, count) {
+                var result = '';
+                for (var j = 0; j < count; j++) {
+                    result += str;
+                }
+                return result;
+            }
+            
+            // Check if a tag is self-closing
+            function isSelfClosingTag(tag) {
+                if (/\/>$/.test(tag)) return true;
+                var tagMatch = tag.match(/^<(\w+)/);
+                if (!tagMatch) return false;
+                var tagName = tagMatch[1].toLowerCase();
+                var selfClosingTags = ['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'];
+                return selfClosingTags.indexOf(tagName) !== -1;
+            }
+            
+            // Split into tokens (tags and text)
+            var tokens = [];
+            var regex = /(<[^>]+>|[^<]+)/g;
+            var match;
+            
+            while ((match = regex.exec(html)) !== null) {
+                var token = match[1];
+                if (token.trim()) {
+                    tokens.push(token);
+                }
+            }
+            
+            // Helper to extract tag name from opening tag
+            function getTagName(tag) {
+                var match = tag.match(/^<(\w+)/);
+                return match ? match[1].toLowerCase() : null;
+            }
+            
+            var formatted = '';
+            var indent = 0;
+            var tab = '    '; // 4 spaces
+            
+            for (var i = 0; i < tokens.length; i++) {
+                var token = tokens[i];
+                var trimmed = token.trim();
+                if (!trimmed) continue;
+                
+                // Check if it's a tag
+                if (trimmed.startsWith('<')) {
+                    var isClosing = trimmed.startsWith('</');
+                    var isSelfClosing = isSelfClosingTag(trimmed);
+                    
+                    if (isClosing) {
+                        // Decrease indent for closing tags before printing
+                        indent = Math.max(0, indent - 1);
+                        formatted += repeatString(tab, indent) + trimmed + '\n';
+                    } else if (isSelfClosing) {
+                        // Self-closing tags on their own line
+                        formatted += repeatString(tab, indent) + trimmed + '\n';
+                    } else {
+                        // Opening tag - check if it should be on one line
+                        var tagName = getTagName(trimmed);
+                        var nextToken = i + 1 < tokens.length ? tokens[i + 1].trim() : '';
+                        var nextNextToken = i + 2 < tokens.length ? tokens[i + 2].trim() : '';
+                        
+                        // Check if element is empty: <div></div>
+                        var isEmpty = nextToken === '</' + tagName + '>';
+                        
+                        // Check if element only has text: <div>text</div>
+                        var hasOnlyText = nextToken && 
+                                          !nextToken.startsWith('<') && 
+                                          nextNextToken === '</' + tagName + '>';
+                        
+                        if (isEmpty || hasOnlyText) {
+                            // Put on one line
+                            if (isEmpty) {
+                                formatted += repeatString(tab, indent) + trimmed + nextToken + '\n';
+                                i++; // Skip the closing tag
+                            } else {
+                                formatted += repeatString(tab, indent) + trimmed + nextToken + nextNextToken + '\n';
+                                i += 2; // Skip text and closing tag
+                            }
+                        } else {
+                            // Normal opening tag - put on its own line
+                            formatted += repeatString(tab, indent) + trimmed + '\n';
+                            indent++;
+                        }
+                    }
+                } else {
+                    // It's text content - this should have been handled above for single-line elements
+                    // If we reach here, it's part of a multi-line element
+                    var text = trimmed;
+                    if (text) {
+                        formatted += repeatString(tab, indent) + text + '\n';
+                    }
+                }
+            }
+            return formatted.trim();
+        }
+        
+        // Format plain text (for JS, CSS, etc.)
+        function formatText(text) {
+            var lines = text.split('\n');
+            var spacesPerTab = 4;
+            var numberOfTabs = 0;
+            for(var i = 0; i < lines.length; i++) {
+                var line = lines[i];
+                var spaces = line.match(/^\s*/)[0].length;
+                var tabs = Math.floor(spaces / spacesPerTab);
+                line = line.replace(/^\s*/, '\t'.repeat(tabs));
+                lines[i] = line;
+                if(numberOfTabs == 0 || tabs < numberOfTabs)
+                    numberOfTabs = tabs;
+            }
+            
+            //remove the first numberOfTabs tabs from each line
+            for(var i = 0; i < lines.length; i++) {
+                var lineNumberOfTabs = lines[i].match(/^\t*/)[0].length;
+                if(numberOfTabs <= lineNumberOfTabs)
+                    lines[i] = lines[i].substring(numberOfTabs);
+            }
+            return lines.join('\n');
+        }
+        
+        // Initialize auto-examples
+        initAutoExamples();
+    });
+</script>
+
+</body>
+</html>
+

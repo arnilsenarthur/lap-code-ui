@@ -1,0 +1,2711 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elements - LAPCode UI Framework</title>
+<link rel="stylesheet" href="/css/lib.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism-themes/1.9.0/prism-coldark-dark.min.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script src="/js/lib.js"></script>
+
+
+</head>
+<body>
+    <header class="header">
+    <div class="header-inner">
+        <div class="brand-lockup">
+            <button class="sidebar-toggle" id="sidebar-toggle" style="background: none; border: none; cursor: pointer; padding: 0.5rem; margin-right: 0.5rem; display: none; color: #434a4c;">
+                <i class="fas fa-bars"></i>
+            </button>
+            <img src="/media/logo.svg" alt="LAPCode UI" />
+            <span>LAPCode UI</span>
+        </div>
+        <nav class="header-nav" aria-label="Main Navigation">
+            
+            <a href="/">Home</a>
+            
+            <a href="/documentation">Documentation</a>
+            
+            <a href="/components">Components</a>
+            
+            <a href="/examples">Examples</a>
+            
+        </nav>
+    </div>
+</header>
+
+
+    <div id="sidebar-navigation" class="ui sidebar left fixed active">
+    <div class="header">
+        <h3>Navigation</h3>
+    </div>
+    <div class="body">
+        <div class="sidebar-nav">
+            
+                
+                    <a href="/test-styles" class="sidebar-item" data-page="/test-styles">
+                        <i class="fas fa-palette"></i>
+                        <span>Style Test</span>
+                    </a>
+                
+            
+                
+                    <a href="/" class="sidebar-item" data-page="/">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                
+            
+                
+                    <div class="sidebar-sub-header">Documentation</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/getting-started">
+                        <a href="/getting-started" class="sidebar-page-header">
+                            <i class="fas fa-rocket"></i>
+                            <span>Getting Started</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/getting-started#installation" class="sidebar-section-item">
+                                    <span>Installation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/getting-started#quick-start" class="sidebar-section-item">
+                                    <span>Quick Start</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/getting-started#configuration" class="sidebar-section-item">
+                                    <span>Configuration</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-sub-header">Layout</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/layout/overview">
+                        <a href="/layout/overview" class="sidebar-page-header">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Layout System</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#row-column-grid" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#gap" class="sidebar-section-item">
+                                    <span>Spacing</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#responsive" class="sidebar-section-item">
+                                    <span>Responsive</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#alignment" class="sidebar-section-item">
+                                    <span>Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#showcase" class="sidebar-section-item">
+                                    <span>Showcase</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/layout/column">
+                        <a href="/layout/column" class="sidebar-page-header">
+                            <i class="fas fa-bars"></i>
+                            <span>Column</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Column Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-spacing" class="sidebar-section-item sidebar-section-child">
+                                    <span>Gap</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-vertical-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Vertical Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-horizontal-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Horizontal Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Child Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-child-vertical-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Vertical Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-child-horizontal-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Horizontal Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/layout/grid">
+                        <a href="/layout/grid" class="sidebar-page-header">
+                            <i class="fas fa-th"></i>
+                            <span>Grid</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Grid Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-spacing" class="sidebar-section-item sidebar-section-child">
+                                    <span>Gap</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Child Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-column-spans" class="sidebar-section-item sidebar-section-child">
+                                    <span>Column Spans</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-row-spans" class="sidebar-section-item sidebar-section-child">
+                                    <span>Row Spans</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-responsive" class="sidebar-section-item sidebar-section-child">
+                                    <span>Responsive</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/layout/row">
+                        <a href="/layout/row" class="sidebar-page-header">
+                            <i class="fas fa-grip-horizontal"></i>
+                            <span>Row</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Row Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-spacing" class="sidebar-section-item sidebar-section-child">
+                                    <span>Gap</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-auto" class="sidebar-section-item sidebar-section-child">
+                                    <span>Auto</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-horizontal-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Horizontal Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-vertical-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Vertical Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Child Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#child-sizing" class="sidebar-section-item sidebar-section-child">
+                                    <span>Sizing</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#child-horizontal-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Horizontal Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#child-vertical-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Vertical Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-sub-header">Containers</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/overview">
+                        <a href="/container/overview" class="sidebar-page-header">
+                            <i class="fas fa-box"></i>
+                            <span>Container Components</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#containers-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#accordions" class="sidebar-section-item">
+                                    <span>Accordions</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#cards" class="sidebar-section-item">
+                                    <span>Cards</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#messages" class="sidebar-section-item">
+                                    <span>Messages</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#modals" class="sidebar-section-item">
+                                    <span>Modals</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#sidebar" class="sidebar-section-item">
+                                    <span>Sidebar</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#tables" class="sidebar-section-item">
+                                    <span>Tables</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#tabs" class="sidebar-section-item">
+                                    <span>Tabs</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#containers-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/accordion">
+                        <a href="/container/accordion" class="sidebar-page-header">
+                            <i class="fas fa-list"></i>
+                            <span>Accordion</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-grouping" class="sidebar-section-item">
+                                    <span>Grouping</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-nesting" class="sidebar-section-item">
+                                    <span>Nesting</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-no-animation" class="sidebar-section-item">
+                                    <span>No Animation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-initialization" class="sidebar-section-item">
+                                    <span>Initialization</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/card">
+                        <a href="/container/card" class="sidebar-page-header">
+                            <i class="fas fa-square"></i>
+                            <span>Card</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/card#card-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/card#card-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/card#card-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/card#card-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/message">
+                        <a href="/container/message" class="sidebar-page-header">
+                            <i class="fas fa-comment"></i>
+                            <span>Message</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-icons" class="sidebar-section-item">
+                                    <span>Icons</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/modal">
+                        <a href="/container/modal" class="sidebar-page-header">
+                            <i class="fas fa-window-maximize"></i>
+                            <span>Modal</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-sizes" class="sidebar-section-item">
+                                    <span>Sizes</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-backdrop" class="sidebar-section-item">
+                                    <span>Backdrop</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-actions" class="sidebar-section-item">
+                                    <span>Actions</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/sidebar">
+                        <a href="/container/sidebar" class="sidebar-page-header">
+                            <i class="fas fa-bars"></i>
+                            <span>Sidebar</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-positioning" class="sidebar-section-item">
+                                    <span>Positioning</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-backdrop" class="sidebar-section-item">
+                                    <span>Backdrop</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-actions" class="sidebar-section-item">
+                                    <span>Actions</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/table">
+                        <a href="/container/table" class="sidebar-page-header">
+                            <i class="fas fa-table"></i>
+                            <span>Table</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/table#table-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/table#table-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/table#table-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/table#table-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/tabs">
+                        <a href="/container/tabs" class="sidebar-page-header">
+                            <i class="fas fa-folder"></i>
+                            <span>Tabs</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-multi-colored" class="sidebar-section-item">
+                                    <span>Multi-Colored Tabs</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-nesting" class="sidebar-section-item">
+                                    <span>Nesting</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-simple" class="sidebar-section-item">
+                                    <span>Simple</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-no-animation" class="sidebar-section-item">
+                                    <span>No Animation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-alignment" class="sidebar-section-item">
+                                    <span>Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-sub-header">Elements</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/element/overview">
+                        <a href="/element/overview" class="sidebar-page-header">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <span>Element Components</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#elements-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#buttons" class="sidebar-section-item">
+                                    <span>Buttons</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#breadcrumb" class="sidebar-section-item">
+                                    <span>Breadcrumb</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#dividers" class="sidebar-section-item">
+                                    <span>Dividers</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#inputs" class="sidebar-section-item">
+                                    <span>Inputs</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#labels-tags" class="sidebar-section-item">
+                                    <span>Labels &amp; Tags</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#loader" class="sidebar-section-item">
+                                    <span>Loader</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#notifications" class="sidebar-section-item">
+                                    <span>Notification</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#progress" class="sidebar-section-item">
+                                    <span>Progress</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#tooltips" class="sidebar-section-item">
+                                    <span>Tooltips</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#elements-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-sub-header">Forms</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/form/validation">
+                        <a href="/form/validation" class="sidebar-page-header">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Form Validation</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#form-validation-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#basic-validation" class="sidebar-section-item">
+                                    <span>Basic Validation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#validation-rules" class="sidebar-section-item">
+                                    <span>Validation Rules</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#selector-validation" class="sidebar-section-item">
+                                    <span>Selector Validation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#datetime-validation-rules" class="sidebar-section-item">
+                                    <span>Date/Time Validation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#conditional-validation" class="sidebar-section-item">
+                                    <span>Conditional Validation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#conditional-visibility" class="sidebar-section-item">
+                                    <span>Conditional Visibility</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#condition-operators" class="sidebar-section-item">
+                                    <span>Condition Operators</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#form-api-methods" class="sidebar-section-item">
+                                    <span>Form API Methods</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#form-validation-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+        </div>
+    </div>
+</div>
+
+    
+    <main class="content">
+        
+<!-- Introduction Section -->
+<section id="elements-overview" class="section">
+    <div class="section-heading">
+        <h2>Element Components</h2>
+        <p>LAPCode UI provides a comprehensive set of element components for building interactive user interfaces. These components include buttons, inputs, labels, progress indicators, tooltips, and more.</p>
+    </div>
+</section>
+
+<!-- Buttons Section -->
+<section id="buttons" class="section">
+    <div class="section-heading">
+        <h2>Button</h2>
+        <p>Use <code>.ui.button</code> to create interactive buttons with various styles and colors. Buttons are essential for user interactions and form submissions.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <div class="ui row gap">
+                <button class="ui button">Default</button>
+                <button class="ui button primary">Primary</button>
+                <button class="ui button outline">Outline</button>
+                <button class="ui button blue">Blue</button>
+                <button class="ui button green">Green</button>
+                <button class="ui button" disabled>Disabled</button>
+            </div>
+            
+            <div class="source-html">
+                <button class="ui button">Default</button>
+                <button class="ui button primary">Primary</button>
+                <button class="ui button outline">Outline</button>
+                <button class="ui button blue">Blue</button>
+                <button class="ui button green">Green</button>
+                <button class="ui button" disabled>Disabled</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Breadcrumb Section -->
+<section id="breadcrumb" class="section">
+    <div class="section-heading">
+        <h2>Breadcrumb</h2>
+        <p>Use <code>.ui.breadcrumb</code> to display navigation paths and hierarchical structures. Breadcrumbs help users understand their location within a site or application.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <h3>Basic Breadcrumb</h3>
+            <div class="ui breadcrumb">
+                <a href="#" class="item">Home</a>
+                <span class="divider"></span>
+                <a href="#" class="item">Products</a>
+                <span class="divider"></span>
+                <span class="item active">Electronics</span>
+            </div>
+            
+            <div class="source-html">
+<div class="ui breadcrumb">
+    <a href="#" class="item">Home</a>
+    <span class="divider"></span>
+    <a href="#" class="item">Products</a>
+    <span class="divider"></span>
+    <span class="item active">Electronics</span>
+</div>
+            </div>
+        </div>
+
+        <div class="ui example">
+            <h3>Breadcrumb with Icons</h3>
+            <div class="ui breadcrumb">
+                <a href="#" class="item"><i class="fas fa-home"></i> Home</a>
+                <span class="divider"></span>
+                <a href="#" class="item"><i class="fas fa-folder"></i> Documents</a>
+                <span class="divider"></span>
+                <span class="item active"><i class="fas fa-file"></i> Report.pdf</span>
+            </div>
+            
+            <div class="source-html">
+<div class="ui breadcrumb">
+    <a href="#" class="item"><i class="fas fa-home"></i> Home</a>
+    <span class="divider"></span>
+    <a href="#" class="item"><i class="fas fa-folder"></i> Documents</a>
+    <span class="divider"></span>
+    <span class="item active"><i class="fas fa-file"></i> Report.pdf</span>
+</div>
+            </div>
+        </div>
+
+        <div class="ui example">
+            <h3>Long Breadcrumb Path</h3>
+            <div class="ui breadcrumb">
+                <a href="#" class="item">Home</a>
+                <span class="divider"></span>
+                <a href="#" class="item">Store</a>
+                <span class="divider"></span>
+                <a href="#" class="item">Electronics</a>
+                <span class="divider"></span>
+                <a href="#" class="item">Computers</a>
+                <span class="divider"></span>
+                <a href="#" class="item">Laptops</a>
+                <span class="divider"></span>
+                <span class="item active">Gaming Laptops</span>
+            </div>
+            
+            <div class="source-html">
+<div class="ui breadcrumb">
+    <a href="#" class="item">Home</a>
+    <span class="divider"></span>
+    <a href="#" class="item">Store</a>
+    <span class="divider"></span>
+    <a href="#" class="item">Electronics</a>
+    <span class="divider"></span>
+    <a href="#" class="item">Computers</a>
+    <span class="divider"></span>
+    <a href="#" class="item">Laptops</a>
+    <span class="divider"></span>
+    <span class="item active">Gaming Laptops</span>
+</div>
+            </div>
+        </div>
+
+        <div class="ui example">
+            <h3>Breadcrumb Sizes</h3>
+            <div class="ui column gap">
+                <div class="ui breadcrumb small">
+                    <a href="#" class="item">Small</a>
+                    <span class="divider"></span>
+                    <span class="item active">Breadcrumb</span>
+                </div>
+                <div class="ui breadcrumb">
+                    <a href="#" class="item">Default</a>
+                    <span class="divider"></span>
+                    <span class="item active">Breadcrumb</span>
+                </div>
+                <div class="ui breadcrumb large">
+                    <a href="#" class="item">Large</a>
+                    <span class="divider"></span>
+                    <span class="item active">Breadcrumb</span>
+                </div>
+            </div>
+            
+            <div class="source-html">
+<div class="ui breadcrumb small">
+    <a href="#" class="item">Small</a>
+    <span class="divider"></span>
+    <span class="item active">Breadcrumb</span>
+</div>
+
+<div class="ui breadcrumb">
+    <a href="#" class="item">Default</a>
+    <span class="divider"></span>
+    <span class="item active">Breadcrumb</span>
+</div>
+
+<div class="ui breadcrumb large">
+    <a href="#" class="item">Large</a>
+    <span class="divider"></span>
+    <span class="item active">Breadcrumb</span>
+</div>
+            </div>
+        </div>
+
+        <div class="ui example">
+            <h3>Disabled Item</h3>
+            <div class="ui breadcrumb">
+                <a href="#" class="item">Home</a>
+                <span class="divider"></span>
+                <span class="item disabled">Disabled</span>
+                <span class="divider"></span>
+                <span class="item active">Current</span>
+            </div>
+            
+            <div class="source-html">
+<div class="ui breadcrumb">
+    <a href="#" class="item">Home</a>
+    <span class="divider"></span>
+    <span class="item disabled">Disabled</span>
+    <span class="divider"></span>
+    <span class="item active">Current</span>
+</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Dividers Section -->
+<section id="dividers" class="section">
+    <div class="section-heading">
+        <h2>Divider</h2>
+        <p>Use <code>.ui.divider</code> to create visual separators between content sections.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <div class="ui column gap">
+                <p>Content above the divider</p>
+                <div class="ui divider"></div>
+                <p>Content below the divider</p>
+            </div>
+            
+            <div class="source-html">
+                <p>Content above the divider</p>
+                <div class="ui divider"></div>
+                <p>Content below the divider</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Inputs Section -->
+<section id="inputs" class="section">
+    <div class="section-heading">
+        <h2>Input</h2>
+        <p>Use <code>.ui.input</code> to create form input fields. Inputs support various types including text, searchable, dropdown, datepicker, timepicker, and more.</p>
+    </div>
+
+    <div class="ui example">
+        <div class="ui row auto-two gap">
+            <div class="ui input">
+                <input type="text" placeholder="Basic input...">
+            </div>
+            <div class="ui input primary">
+                <i class="fas fa-user"></i>
+                <input type="text" placeholder="With icon">
+            </div>
+            <div class="ui input clearable">
+                <input type="text" placeholder="Clearable input" value="Sample text">
+            </div>
+            <div class="ui input dropdown auto-init">
+                <input type="text" placeholder="Select an item..." value="1">
+                <div class="content">Item 1</div>
+                <div class="menu">
+                    <div class="item" data-value="1">Item 1</div>
+                    <div class="item" data-value="2">Item 2</div>
+                    <div class="item" data-value="3">Item 3</div>
+                </div>
+            </div>
+            <div class="ui input dropdown multiple auto-init">
+                <input type="text" placeholder="Select items..." value="1,2">
+                <div class="content">
+                    <span class="ui tag">Item 1</span>
+                    <span class="ui tag">Item 2</span>
+                </div>
+                <div class="menu">
+                    <div class="item" data-value="1">Item 1</div>
+                    <div class="item" data-value="2">Item 2</div>
+                    <div class="item" data-value="3">Item 3</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="source-html">
+            <div class="ui input">
+                <input type="text" placeholder="Basic input...">
+            </div>
+            <div class="ui input primary">
+                <i class="fas fa-user"></i>
+                <input type="text" placeholder="With icon">
+            </div>
+            <div class="ui input clearable">
+                <input type="text" placeholder="Clearable input" value="Sample text">
+            </div>
+            <div class="ui input dropdown">
+                <input type="text" placeholder="Select an item...">
+                <div class="content"></div>
+                <div class="menu">
+                    <div class="item" data-value="1">Item 1</div>
+                    <div class="item" data-value="2">Item 2</div>
+                    <div class="item" data-value="3">Item 3</div>
+                </div>
+            </div>
+            <div class="ui input dropdown multiple">
+                <input type="text" placeholder="Select items...">
+                <div class="content">
+                    <span class="ui tag">Item 1</span>
+                    <span class="ui tag">Item 2</span>
+                </div>
+                <div class="menu">
+                    <div class="item" data-value="1">Item 1</div>
+                    <div class="item" data-value="2">Item 2</div>
+                    <div class="item" data-value="3">Item 3</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Labels & Tags Section -->
+<section id="labels-tags" class="section">
+    <div class="section-heading">
+        <h2>Labels & Tags</h2>
+        <p>Use <code>.ui.eyebrow</code> for small labels and tags for displaying metadata, categories, or status indicators.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <div class="ui column gap">
+                <div>
+                    <span class="ui eyebrow">Category</span>
+                    <h3>Section Title</h3>
+                </div>
+                <div class="ui row gap">
+                    <span class="ui tag">Tag</span>
+                    <span class="ui tag primary">Primary</span>
+                    <span class="ui tag blue">Blue</span>
+                    <span class="ui tag green">Green</span>
+                    <span class="ui tag action">Clickable</span>
+                    <span class="ui tag action red">Clickable Red</span>
+                </div>
+            </div>
+            
+            <div class="source-html">
+                <span class="ui eyebrow">Category</span>
+                <h3>Section Title</h3>
+                
+                <span class="ui tag">Tag</span>
+                <span class="ui tag primary">Primary</span>
+                <span class="ui tag blue">Blue</span>
+                <span class="ui tag green">Green</span>
+                <span class="ui tag action">Clickable</span>
+                <span class="ui tag action red">Clickable Red</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Notifications Section -->
+<section id="notifications" class="section">
+    <div class="section-heading">
+        <h2>Notification</h2>
+        <p>Use <code>$.notify.show()</code> to display toast notifications. Notifications appear in fixed positions and can be auto-dismissed.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <div class="ui row gap">
+                <button class="ui button primary" onclick="$.notify.show({ message: 'Operation completed successfully!', color: 'green', icon: 'fas fa-check-circle' });">
+                    Success
+                </button>
+                <button class="ui button blue" onclick="$.notify.show({ message: 'Information message', color: 'blue', icon: 'fas fa-info-circle' });">
+                    Info
+                </button>
+                <button class="ui button yellow" onclick="$.notify.show({ message: 'Warning message', color: 'yellow', icon: 'fas fa-exclamation-triangle' });">
+                    Warning
+                </button>
+                <button class="ui button red" onclick="$.notify.show({ message: 'Error occurred', color: 'red', icon: 'fas fa-times-circle' });">
+                    Error
+                </button>
+            </div>
+            
+            <div class="source-html">
+                <!-- Notifications are triggered via JavaScript -->
+            </div>
+            
+            <div class="source-js">
+// Show a notification
+$.notify.show({
+    message: 'Operation completed successfully!',
+    color: 'green',
+    icon: 'fas fa-check-circle',
+    timeout: 4000,
+    position: 'top-right'
+});
+
+// With title
+$.notify.show({
+    title: 'Success',
+    message: 'Your changes have been saved.',
+    color: 'green',
+    icon: 'fas fa-check-circle'
+});
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Progress Section -->
+<section id="progress" class="section">
+    <div class="section-heading">
+        <h2>Progress</h2>
+        <p>Use <code>.ui.progress</code> to display progress indicators for tasks, uploads, or loading states.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <div class="ui column gap">
+                <div class="ui progress auto-init" data-value="25">
+                    <div class="fill"></div>
+                </div>
+                <div class="ui progress primary auto-init" data-value="50">
+                    <div class="fill">
+                        <span class="percent"></span>
+                    </div>
+                </div>
+                <div class="ui progress auto-init" data-value="25,30,12">
+                    <div class="fill green">
+                        <span class="percent"></span>
+                    </div>
+                    <div class="fill blue">
+                        <span class="percent"></span>
+                    </div>
+                    <div class="fill red">
+                        <span class="percent"></span>
+                    </div>
+                </div>
+                <button class="ui button primary" id="randomize-progress">Randomize Progress</button>
+                <button class="ui button" id="toggle-indeterminate">Toggle Indeterminate</button>
+            </div>
+            
+            <div class="source-html">
+                <div class="ui progress" data-value="25">
+                    <div class="fill"></div>
+                </div>
+                <div class="ui progress primary" data-value="50">
+                    <div class="fill">
+                        <span class="percent"></span>
+                    </div>
+                </div>
+                <div class="ui progress" data-value="25,30,12">
+                    <div class="fill green"><span class="percent"></span></div>
+                    <div class="fill blue"><span class="percent"></span></div>
+                    <div class="fill red"><span class="percent"></span></div>
+                </div>
+            </div>
+            
+            <div class="source-js">
+$('#randomize-progress').on('click', function() {
+    var exampleContainer = $(this).closest('.ui.example');
+    var progressBars = exampleContainer.find('.ui.progress');
+    
+    progressBars.each(function() {
+        var $progress = $(this);
+        var currentValue = $progress.attr('data-value');
+        
+        if (!currentValue) return;
+        
+        if (currentValue.indexOf(',') !== -1) {
+            var segments = currentValue.split(',').length;
+            var values = [];
+            for (var i = 0; i < segments; i++) {
+                var randomValue = Math.floor(Math.random() * (30 - 10 + 1)) + 10;
+                values.push(randomValue);
+            }
+            $progress.attr('data-value', values.join(','));
+        } else {
+            var randomValue = Math.floor(Math.random() * 101);
+            $progress.attr('data-value', randomValue.toString());
+        }
+        
+        var progressApi = $progress.data('progress-api');
+        if (progressApi) {
+            progressApi.update();
+        }
+    });
+});
+
+$('#toggle-indeterminate').on('click', function() {
+    var exampleContainer = $(this).closest('.ui.example');
+    var progressBars = exampleContainer.find('.ui.progress');
+    
+    progressBars.each(function() {
+        var $progress = $(this);
+        $progress.toggleClass('indeterminate');
+    });
+});
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Loader Section -->
+<section id="loader" class="section">
+    <div class="section-heading">
+        <h2>Loader</h2>
+        <p>Use <code>.ui.loading</code> to display loading indicators. Supports circular and dots loading animations with various sizes and speeds.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <div class="ui row gap align-center">
+                <div class="ui loading circular"></div>
+                <div class="ui loading circular small"></div>
+                <div class="ui loading circular large"></div>
+                <div class="ui loading dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="ui loading dots small">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            
+            <div class="source-html">
+                <div class="ui loading circular"></div>
+                <div class="ui loading circular small"></div>
+                <div class="ui loading circular large"></div>
+                <div class="ui loading dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <div class="ui loading dots small">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Notifications Section -->
+<section id="notifications" class="section">
+    <div class="section-heading">
+        <h2>Notification</h2>
+        <p>Use <code>$.notify.show()</code> to display toast notifications. Notifications appear in fixed positions and can be auto-dismissed.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <div class="ui row gap">
+                <button class="ui button primary" onclick="$.notify.show({ message: 'Operation completed successfully!', color: 'green', icon: 'fas fa-check-circle' });">
+                    Success
+                </button>
+                <button class="ui button blue" onclick="$.notify.show({ message: 'Information message', color: 'blue', icon: 'fas fa-info-circle' });">
+                    Info
+                </button>
+                <button class="ui button yellow" onclick="$.notify.show({ message: 'Warning message', color: 'yellow', icon: 'fas fa-exclamation-triangle' });">
+                    Warning
+                </button>
+                <button class="ui button red" onclick="$.notify.show({ message: 'Error occurred', color: 'red', icon: 'fas fa-times-circle' });">
+                    Error
+                </button>
+            </div>
+            
+            <div class="source-html">
+                <!-- Notifications are triggered via JavaScript -->
+            </div>
+            
+            <div class="source-js">
+// Show a notification
+$.notify.show({
+    message: 'Operation completed successfully!',
+    color: 'green',
+    icon: 'fas fa-check-circle',
+    timeout: 4000,
+    position: 'top-right'
+});
+
+// With title
+$.notify.show({
+    title: 'Success',
+    message: 'Your changes have been saved.',
+    color: 'green',
+    icon: 'fas fa-check-circle'
+});
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tooltips Section -->
+<section id="tooltips" class="section">
+    <div class="section-heading">
+        <h2>Tooltip</h2>
+        <p>Use <code>.ui.tooltip</code> to display helpful information when users hover over elements.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <div class="ui row gap">
+                <button class="ui button" data-tooltip="Default tooltip">Hover me</button>
+                <button class="ui button primary" data-tooltip="Bottom tooltip" data-tooltip-position="bottom">Bottom</button>
+                <button class="ui button blue" data-tooltip="Blue tooltip" data-tooltip-color="blue">Colored</button>
+            </div>
+            
+            <div class="source-html">
+                <button class="ui button" data-tooltip="Default tooltip">Hover me</button>
+                <button class="ui button primary" data-tooltip="Bottom tooltip" data-tooltip-position="bottom">Bottom</button>
+                <button class="ui button blue" data-tooltip="Blue tooltip" data-tooltip-color="blue">Colored</button>
+            </div>
+            
+            <div class="source-js">
+$('[data-tooltip]').tooltip();
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Reference Section -->
+<section id="elements-reference" class="section">
+    <div class="section-heading">
+        <h2>Quick Reference</h2>
+        <p>Overview of all available element components and their primary use cases.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui card">
+            <h3>Element Components</h3>
+            <table class="ui table">
+                <thead>
+                    <tr>
+                        <th>Component</th>
+                        <th>Class</th>
+                        <th>Description</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Button</strong></td>
+                        <td><code>.ui.button</code></td>
+                        <td>Interactive buttons for user actions</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Breadcrumb</strong></td>
+                        <td><code>.ui.breadcrumb</code></td>
+                        <td>Navigation paths showing hierarchical structure</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Divider</strong></td>
+                        <td><code>.ui.divider</code></td>
+                        <td>Visual separators between content sections</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Input</strong></td>
+                        <td><code>.ui.input</code></td>
+                        <td>Form input fields with various types and features</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tag</strong></td>
+                        <td><code>.ui.tag</code></td>
+                        <td>Tags for displaying metadata, categories, or status indicators</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Loader</strong></td>
+                        <td><code>.ui.loading</code></td>
+                        <td>Loading indicators with circular or dots animations</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Notification</strong></td>
+                        <td><code>$.notify.show()</code></td>
+                        <td>Toast notifications for user feedback and alerts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Progress</strong></td>
+                        <td><code>.ui.progress</code></td>
+                        <td>Progress indicators for tasks or loading states</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Tooltip</strong></td>
+                        <td><code>.ui.tooltip</code></td>
+                        <td>Hover tooltips for additional information</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<script>
+$(document).ready(function() {
+    
+    // Randomize progress bar values
+    $('#randomize-progress').on('click', function() {
+        // Find all progress bars in this example
+        var exampleContainer = $(this).closest('.ui.example');
+        var progressBars = exampleContainer.find('.ui.progress');
+        
+        progressBars.each(function() {
+            var $progress = $(this);
+            var currentValue = $progress.attr('data-value');
+            
+            if (!currentValue) return;
+            
+            // Check if it's a multi-value progress bar (has commas)
+            if (currentValue.indexOf(',') !== -1) {
+                // Multi-segment progress bar - generate random values between 10 and 30
+                var segments = currentValue.split(',').length;
+                var values = [];
+                
+                for (var i = 0; i < segments; i++) {
+                    // Generate random value between 10 and 30
+                    var randomValue = Math.floor(Math.random() * (30 - 10 + 1)) + 10;
+                    values.push(randomValue);
+                }
+                
+                // Update the progress bar value
+                $progress.attr('data-value', values.join(','));
+            } else {
+                // Single value progress bar - random between 0-100
+                var randomValue = Math.floor(Math.random() * 101);
+                $progress.attr('data-value', randomValue.toString());
+            }
+            
+            // Trigger update if progress bar is initialized
+            var progressApi = $progress.data('progress-api');
+            if (progressApi) {
+                progressApi.update();
+            }
+        });
+    });
+
+    // Toggle indeterminate class on all progress bars
+    $('#toggle-indeterminate').on('click', function() {
+        var exampleContainer = $(this).closest('.ui.example');
+        var progressBars = exampleContainer.find('.ui.progress');
+        
+        progressBars.each(function() {
+            var $progress = $(this);
+            $progress.toggleClass('indeterminate');
+        });
+    });
+});
+</script>
+
+
+    </main>
+    
+    <footer style="padding: 3rem 0; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 4rem; background: #2a2d30; color: #ffffff;">
+    <p style="color: #eeeeee; margin: 0;">© 2025 LAPCode UI Framework. Built with ❤️</p>
+</footer>
+
+
+    <script>
+    $(document).ready(function() {
+        // Initialize sidebar
+        var sidebar = $('#sidebar-navigation');
+        sidebar.sidebar();
+        
+        // Get current page URL
+        var currentPage = window.location.pathname;
+        if (currentPage === '/index.html' || currentPage === '/' || currentPage === '') {
+            currentPage = '/';
+        }
+        
+        // Normalize current page for comparison
+        var normalizedCurrent = currentPage.replace(/\/$/, '') || '/';
+        
+        // Show sections for current page (always visible, not closable)
+        var activeSidebarPage = null;
+        $('.sidebar-page').each(function() {
+            var pageUrl = $(this).data('page');
+            if (pageUrl) {
+                var normalizedPage = pageUrl.replace(/\/$/, '') || '/';
+                
+                // Check if this is the current page
+                if (normalizedCurrent === normalizedPage || normalizedCurrent.startsWith(normalizedPage + '/')) {
+                    $(this).addClass('active');
+                    activeSidebarPage = $(this);
+                } else {
+                    $(this).removeClass('active');
+                }
+            }
+        });
+        
+        // Center the active sidebar page in the sidebar body scroll
+        if (activeSidebarPage && activeSidebarPage.length) {
+            // Wait a bit for layout to settle
+            setTimeout(function() {
+                var sidebarBody = sidebar.find('.body');
+                if (sidebarBody.length && sidebarBody.length > 0) {
+                    var sidebarBodyHeight = sidebarBody.height();
+                    var sidebarBodyScrollTop = sidebarBody.scrollTop();
+                    
+                    // Get the position of the active page relative to the sidebar-nav container
+                    var sidebarNav = sidebarBody.find('.sidebar-nav');
+                    var activePageOffset = activeSidebarPage.position().top;
+                    var activePageHeight = activeSidebarPage.outerHeight();
+                    
+                    // Calculate the scroll position to center the active page
+                    // We want the center of the active page to be at the center of the visible area
+                    var targetScrollTop = activePageOffset - (sidebarBodyHeight / 2) + (activePageHeight / 2);
+                    
+                    // Ensure we don't scroll beyond bounds
+                    var maxScroll = sidebarNav.outerHeight() - sidebarBodyHeight;
+                    targetScrollTop = Math.max(0, Math.min(targetScrollTop, maxScroll));
+                    
+                    //dont animate, just set it
+                    sidebarBody.scrollTop(targetScrollTop);
+                }
+            }, 150);
+        }
+        
+        // Toggle sidebar on mobile
+        $('#sidebar-toggle').on('click', function() {
+            sidebar.sidebar().toggle();
+        });
+        
+        // Close sidebar when clicking outside on mobile
+        $(document).on('click', function(e) {
+            if ($(window).width() <= 1024) {
+                if (!$(e.target).closest('.ui.sidebar, #sidebar-toggle').length) {
+                    sidebar.removeClass('active');
+                }
+            }
+        });
+        
+        // Handle page navigation (non-hash links)
+        $('.sidebar-item[data-page], .sidebar-page-header').on('click', function(e) {
+            var href = $(this).attr('href');
+            // If it's a full page link (not hash), let it navigate normally
+            if (href && !href.includes('#')) {
+                // Update active state
+                $('.sidebar-item').removeClass('active');
+                $(this).addClass('active');
+                
+                // Close sidebar on mobile
+                if ($(window).width() <= 1024) {
+                    sidebar.sidebar().close();
+                }
+                return; // Let browser handle navigation
+            }
+        });
+        
+        // Smooth scrolling for hash navigation links
+        $('a[href^="#"], a[href*="#"]').on('click', function(e) {
+            var href = $(this).attr('href');
+            // Only prevent default if it's a hash link on the same page
+            if (href && href.includes('#') && !href.startsWith('http')) {
+                e.preventDefault();
+                var targetId = href.replace(/^.*#/, '#');
+                var target = $(targetId);
+     
+                if (target.length) {
+                    $('html, body').animate({
+                        scrollTop: target.offset().top - 110
+                    }, 600);
+                    
+                    // Update active state
+                    $('.sidebar-item, .sidebar-section-item').removeClass('active');
+                    $(this).addClass('active');
+                    
+                    // Close sidebar on mobile after navigation
+                    if ($(window).width() <= 1024) {
+                        sidebar.sidebar().close();
+                    }
+                }
+            }
+        });
+        
+        // Set initial active item based on scroll position (for hash links)
+        function updateActiveNav() {
+            var scrollPos = $(window).scrollTop();
+            var windowHeight = $(window).height();
+            var scrollOffset = scrollPos + 150; // Offset for header/fixed elements
+            
+            var activeItem = null;
+            var activeItemTop = -Infinity;
+            var sections = [];
+            
+            // Collect all sections with their positions
+            $('.sidebar-section-item').each(function() {
+                var currLink = $(this);
+                var href = currLink.attr('href');
+                if (!href || !href.includes('#')) return;
+                
+                var targetId = href.replace(/^.*#/, '#');
+                var refElement = $(targetId);
+                
+                if (!refElement.length) return;
+                
+                // Get absolute position relative to document
+                var elementTop = refElement.offset().top;
+                var elementBottom = elementTop + refElement.outerHeight();
+
+                sections.push({
+                    link: currLink,
+                    top: elementTop,
+                    bottom: elementBottom,
+                    height: refElement.outerHeight()
+                });
+            });
+            
+            // Sort sections by top position
+            sections.sort(function(a, b) {
+                return a.top - b.top;
+            });
+            
+            // Find the section that is currently most relevant
+            // Priority: section that contains the scroll offset point
+            // If none, use the last section that has been scrolled past
+            for (var i = 0; i < sections.length; i++) {
+                var section = sections[i];
+                
+                // Check if scroll offset is within this section
+                if (scrollOffset >= section.top && scrollOffset < section.bottom) {
+                    activeItem = section.link;
+                    break;
+                }
+                
+                // Track the last section we've scrolled past
+                if (section.top <= scrollOffset) {
+                    activeItem = section.link;
+                }
+            }
+            
+            // If we're at the very top of the page, highlight the first section
+            if (scrollPos < 100) {
+                activeItem = sections.length > 0 ? sections[0].link : null;
+            }
+            
+            // If we're at the bottom of the page, highlight the last section
+            var documentHeight = $(document).height();
+            if (scrollPos + windowHeight >= documentHeight - 100) {
+                activeItem = sections.length > 0 ? sections[sections.length - 1].link : null;
+            }
+            
+            // Update active state
+            if (activeItem && activeItem.length) {
+                $('.sidebar-section-item').removeClass('active');
+                activeItem.addClass('active');
+            }
+        }
+        
+        $(window).on('scroll', updateActiveNav);
+        updateActiveNav();
+        
+        // Show/hide sidebar toggle based on screen size
+        function handleResize() {
+            if ($(window).width() <= 1024) {
+                $('#sidebar-toggle').show();
+                sidebar.removeClass('active');
+            } else {
+                $('#sidebar-toggle').hide();
+                sidebar.addClass('active');
+            }
+        }
+        
+        $(window).on('resize', handleResize);
+        handleResize();
+        
+        // Add copy buttons to code blocks
+        function addCopyButtons() {
+            $('pre code').each(function() {
+                var $pre = $(this).closest('pre');
+                if ($pre.find('.copy-button').length === 0) {
+                    var $copyButton = $('<button class="ui button outline primary copy-button desktop-only tablet-only" title="Copy code"><i class="fas fa-copy"></i><span>Copy</span></button>');
+                    $pre.append($copyButton);
+                }
+            });
+        }
+        
+        // Initialize copy buttons
+        addCopyButtons();
+        
+        // Handle copy button clicks
+        $(document).on('click', '.copy-button', function(e) {
+            e.preventDefault();
+            var $button = $(this);
+            var $pre = $button.closest('pre');
+            var $code = $pre.find('code');
+            var codeText = $code.text();
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(codeText).then(function() {
+                // Update button state
+                var $icon = $button.find('i');
+                var $span = $button.find('span');
+                
+                $button.addClass('copied');
+                $icon.removeClass('fa-copy').addClass('fa-check');
+                $span.text('Copied!');
+                
+                // Reset after 2 seconds
+                setTimeout(function() {
+                    $button.removeClass('copied');
+                    $icon.removeClass('fa-check').addClass('fa-copy');
+                    $span.text('Copy');
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Failed to copy code:', err);
+                // Fallback for older browsers
+                var textArea = document.createElement('textarea');
+                textArea.value = codeText;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    $button.addClass('copied');
+                    $button.find('i').removeClass('fa-copy').addClass('fa-check');
+                    $button.find('span').text('Copied!');
+                    setTimeout(function() {
+                        $button.removeClass('copied');
+                        $button.find('i').removeClass('fa-check').addClass('fa-copy');
+                        $button.find('span').text('Copy');
+                    }, 2000);
+                } catch (err) {
+                    console.error('Fallback copy failed:', err);
+                }
+                document.body.removeChild(textArea);
+            });
+        });
+        
+        // Initialize tabs
+        $('.ui.tabs.auto-init').each(function() {
+            $(this).tabs();
+        });
+        
+        // Initialize accordions
+        $('.ui.accordion.card.auto-init').each(function() {
+            $(this).accordion();
+        });
+
+        // Initialize dropdowns
+        $('.ui.input.dropdown.auto-init, .ui.dropdown.auto-init').each(function() {
+            $(this).dropdown();
+        });
+
+        //Initialize searchables
+        $('.ui.input.searchable.auto-init, .ui.searchable.auto-init').each(function() {
+            $(this).searchable();
+        });
+
+        //Initialize date pickers
+        $('.ui.input.datepicker.auto-init').each(function() {
+            $(this).datepicker();
+        });
+
+        //Initialize time pickers
+        $('.ui.input.timepicker.auto-init').each(function() {
+            $(this).timepicker();
+        });
+
+        //Initialize datetime pickers
+        $('.ui.input.datetimepicker.auto-init').each(function() {
+            $(this).datetimepicker();
+        });
+
+        //Initialize progress bars
+        $('.ui.progress.auto-init').each(function() {
+            $(this).progress();
+        });
+        
+        // Initialize indeterminate progress bars (they may not have auto-init)
+        $('.ui.progress.indeterminate').each(function() {
+            if (!$(this).data('progress-api')) {
+                $(this).progress();
+            }
+        });
+        
+        // Handle modal open/close buttons
+        $(document).on('click', '[data-modal-target]', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('modal-target');
+            var $modal = $('#' + targetId);
+            $modal.modal().open();
+        });
+        
+        $(document).on('click', '[data-modal-close]', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('modal-close');
+            var $modal = $('#' + targetId);
+            $modal.modal().close();
+        });
+        
+        // Initialize sidebars
+        $('.ui.sidebar').each(function() {
+            $(this).sidebar();
+        });
+        
+        // Handle sidebar open/close buttons
+        $(document).on('click', '[data-sidebar-target]', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('sidebar-target');
+            var $sidebar = $('#' + targetId);
+            $sidebar.sidebar().open();
+        });
+        
+        $(document).on('click', '[data-sidebar-close]', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('sidebar-close');
+            var $sidebar = $('#' + targetId);
+            $sidebar.sidebar().close();
+        });
+        
+        // Auto-example component: automatically converts content into tabs (Example/Code)
+        function initAutoExamples() {
+            $('.ui.example').each(function() {
+                var $example = $(this);
+                
+                // Skip if already processed
+                if ($example.data('auto-example-processed')) {
+                    return;
+                }
+                
+                // Mark as processed
+                $example.data('auto-example-processed', true);
+                
+                // Check if simple mode
+                var isSimple = $example.hasClass('simple');
+                
+                // Define available source languages
+                var languages = [
+                    { selector: '.source-html', name: 'HTML', language: 'html', formatter: formatHtml },
+                    { selector: '.source-js', name: 'JS', language: 'javascript', formatter: formatText },
+                    { selector: '.source-css', name: 'CSS', language: 'css', formatter: formatText },
+                    { selector: '.source-scss', name: 'SCSS', language: 'scss', formatter: formatText }
+                ];
+                
+                // Collect source code for each language
+                var sources = [];
+                for (var i = 0; i < languages.length; i++) {
+                    var lang = languages[i];
+                    var $source = $example.find(lang.selector).first();
+                    if ($source.length) {
+                        var sourceContent = lang.selector === '.source-html' ? $source.html() : $source.text().trim();
+                        if (sourceContent) {
+                            sources.push({
+                                name: lang.name,
+                                language: lang.language,
+                                content: lang.formatter(sourceContent),
+                                element: $source
+                            });
+                        }
+                    }
+                }
+                
+                // If no sources found, try to extract from example content as HTML
+                if (sources.length === 0) {
+                    var sourceHtml = '';
+                    $example.contents().each(function() {
+                        if (this.nodeType === 1) { // Element node
+                            sourceHtml += this.outerHTML;
+                        } else if (this.nodeType === 3) { // Text node
+                            var text = this.textContent.trim();
+                            if (text) {
+                                sourceHtml += text;
+                            }
+                        }
+                    });
+                    
+                    if (!sourceHtml) {
+                        sourceHtml = $example.html();
+                    }
+                    
+                    if (sourceHtml) {
+                        sources.push({
+                            name: 'HTML',
+                            language: 'html',
+                            content: formatHtml(sourceHtml),
+                            element: null
+                        });
+                    }
+                }
+                
+                // Remove source elements from DOM
+                $example.find('.source-html, .source-js, .source-css, .source-scss').remove();
+
+                // Create tab structure
+                var tabClass = 'ui tabs right';
+                if (isSimple) {
+                    tabClass += ' simple';
+                }
+                
+                var $tabs = $('<div class="' + tabClass + '"></div>');
+                var $header = $('<div class="header"></div>');
+                var $content = $('<div class="content"></div>');
+                
+                // Create example tab
+                var $exampleTab = $('<button class="tab active">Example</button>');
+                
+    
+                // Remove source elements (already done above, but ensure they're removed)
+                $example.find('.source-html, .source-js, .source-css, .source-scss').remove();
+                $header.append($exampleTab);
+                
+                // Create code tabs and panels for each source
+                var codePanels = [];
+                for (var j = 0; j < sources.length; j++) {
+                    var source = sources[j];
+                    var $codeTab = $('<button class="tab">' + source.name + '</button>');
+                    var $codePanel = $('<div class="panel"></div>');
+                    var $pre = $('<pre></pre>');
+                    var $code = $('<code class="language-' + source.language + '"></code>');
+                    $code.text(source.content);
+                    $pre.append($code);
+                    $codePanel.append($pre);
+                    
+                    $header.append($codeTab);
+                    codePanels.push($codePanel);
+                }
+                
+                // If no code sources, create a single "Code" tab
+                if (sources.length === 0) {
+                    var $codeTab = $('<button class="tab">Code</button>');
+                    var $codePanel = $('<div class="panel"></div>');
+                    var $pre = $('<pre></pre>');
+                    var $code = $('<code class="language-html"></code>');
+                    $code.text('No source code available');
+                    $pre.append($code);
+                    $codePanel.append($pre);
+                    
+                    $header.append($codeTab);
+                    codePanels.push($codePanel);
+                }
+                
+                // Append panels: example first, then code panels
+                $example.before($tabs);
+                $content.append($example);
+                $content.append("<div class=\"panel active\"></div>");
+                for (var k = 0; k < codePanels.length; k++) {
+                    $content.append(codePanels[k]);
+                }
+                
+                $tabs.append($header).append($content);
+                
+                // Initialize the tabs
+                $tabs.tabs({
+                    onChange: function(from, to) {
+                        // Scroll to code panel when switching to code tabs
+                        if (to > 0) {
+                            var $activePanel = codePanels[to - 1];
+                            if ($activePanel && $activePanel.length) {
+                                $('html, body').animate({
+                                    scrollTop: $activePanel.offset().top - $(window).height() / 2
+                                }, 600);
+                            }
+                        }
+                    }
+                });
+                
+                // Highlight code with Prism.js
+                setTimeout(function() {
+                    if (typeof Prism !== 'undefined') {
+                        for (var l = 0; l < codePanels.length; l++) {
+                            var codeElement = codePanels[l].find('code')[0];
+                            if (codeElement) {
+                                if (Prism.highlightElement) {
+                                    try {
+                                        Prism.highlightElement(codeElement);
+                                    } catch (e) {
+                                        if (Prism.highlightAll) {
+                                            Prism.highlightAll();
+                                        }
+                                    }
+                                } else if (Prism.highlightAll) {
+                                    Prism.highlightAll();
+                                }
+                            }
+                        }
+                    }
+                    
+                    // Re-initialize copy buttons for the new code blocks
+                    addCopyButtons();
+                }, 150);
+            });
+        }
+        
+        // Format HTML with proper indentation
+        function formatHtml(html) {
+            // Clean up empty attributes - remove ="" or ='' or whitespace-only values
+            html = html.replace(/\s+(\w+(?:-\w+)*)=""/g, ' $1');
+            html = html.replace(/\s+(\w+(?:-\w+)*)=''/g, ' $1');
+            html = html.replace(/\s+(\w+(?:-\w+)*)="\s+"/g, ' $1');
+            html = html.replace(/\s+(\w+(?:-\w+)*)='\s+'/g, ' $1');
+            
+            // Clean up the HTML first - remove extra whitespace between tags
+            html = html.replace(/>\s+</g, '><').trim();
+            
+            // Helper function to repeat string
+            function repeatString(str, count) {
+                var result = '';
+                for (var j = 0; j < count; j++) {
+                    result += str;
+                }
+                return result;
+            }
+            
+            // Check if a tag is self-closing
+            function isSelfClosingTag(tag) {
+                if (/\/>$/.test(tag)) return true;
+                var tagMatch = tag.match(/^<(\w+)/);
+                if (!tagMatch) return false;
+                var tagName = tagMatch[1].toLowerCase();
+                var selfClosingTags = ['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'];
+                return selfClosingTags.indexOf(tagName) !== -1;
+            }
+            
+            // Split into tokens (tags and text)
+            var tokens = [];
+            var regex = /(<[^>]+>|[^<]+)/g;
+            var match;
+            
+            while ((match = regex.exec(html)) !== null) {
+                var token = match[1];
+                if (token.trim()) {
+                    tokens.push(token);
+                }
+            }
+            
+            // Helper to extract tag name from opening tag
+            function getTagName(tag) {
+                var match = tag.match(/^<(\w+)/);
+                return match ? match[1].toLowerCase() : null;
+            }
+            
+            var formatted = '';
+            var indent = 0;
+            var tab = '    '; // 4 spaces
+            
+            for (var i = 0; i < tokens.length; i++) {
+                var token = tokens[i];
+                var trimmed = token.trim();
+                if (!trimmed) continue;
+                
+                // Check if it's a tag
+                if (trimmed.startsWith('<')) {
+                    var isClosing = trimmed.startsWith('</');
+                    var isSelfClosing = isSelfClosingTag(trimmed);
+                    
+                    if (isClosing) {
+                        // Decrease indent for closing tags before printing
+                        indent = Math.max(0, indent - 1);
+                        formatted += repeatString(tab, indent) + trimmed + '\n';
+                    } else if (isSelfClosing) {
+                        // Self-closing tags on their own line
+                        formatted += repeatString(tab, indent) + trimmed + '\n';
+                    } else {
+                        // Opening tag - check if it should be on one line
+                        var tagName = getTagName(trimmed);
+                        var nextToken = i + 1 < tokens.length ? tokens[i + 1].trim() : '';
+                        var nextNextToken = i + 2 < tokens.length ? tokens[i + 2].trim() : '';
+                        
+                        // Check if element is empty: <div></div>
+                        var isEmpty = nextToken === '</' + tagName + '>';
+                        
+                        // Check if element only has text: <div>text</div>
+                        var hasOnlyText = nextToken && 
+                                          !nextToken.startsWith('<') && 
+                                          nextNextToken === '</' + tagName + '>';
+                        
+                        if (isEmpty || hasOnlyText) {
+                            // Put on one line
+                            if (isEmpty) {
+                                formatted += repeatString(tab, indent) + trimmed + nextToken + '\n';
+                                i++; // Skip the closing tag
+                            } else {
+                                formatted += repeatString(tab, indent) + trimmed + nextToken + nextNextToken + '\n';
+                                i += 2; // Skip text and closing tag
+                            }
+                        } else {
+                            // Normal opening tag - put on its own line
+                            formatted += repeatString(tab, indent) + trimmed + '\n';
+                            indent++;
+                        }
+                    }
+                } else {
+                    // It's text content - this should have been handled above for single-line elements
+                    // If we reach here, it's part of a multi-line element
+                    var text = trimmed;
+                    if (text) {
+                        formatted += repeatString(tab, indent) + text + '\n';
+                    }
+                }
+            }
+            return formatted.trim();
+        }
+        
+        // Format plain text (for JS, CSS, etc.)
+        function formatText(text) {
+            var lines = text.split('\n');
+            var spacesPerTab = 4;
+            var numberOfTabs = 0;
+            for(var i = 0; i < lines.length; i++) {
+                var line = lines[i];
+                var spaces = line.match(/^\s*/)[0].length;
+                var tabs = Math.floor(spaces / spacesPerTab);
+                line = line.replace(/^\s*/, '\t'.repeat(tabs));
+                lines[i] = line;
+                if(numberOfTabs == 0 || tabs < numberOfTabs)
+                    numberOfTabs = tabs;
+            }
+            
+            //remove the first numberOfTabs tabs from each line
+            for(var i = 0; i < lines.length; i++) {
+                var lineNumberOfTabs = lines[i].match(/^\t*/)[0].length;
+                if(numberOfTabs <= lineNumberOfTabs)
+                    lines[i] = lines[i].substring(numberOfTabs);
+            }
+            return lines.join('\n');
+        }
+        
+        // Initialize auto-examples
+        initAutoExamples();
+    });
+</script>
+
+</body>
+</html>
+

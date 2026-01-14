@@ -1,0 +1,3725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tabs Documentation - LAPCode UI Framework</title>
+<link rel="stylesheet" href="/css/lib.css">
+<link rel="stylesheet" href="/css/style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism-themes/1.9.0/prism-coldark-dark.min.css">
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script src="/js/lib.js"></script>
+
+
+</head>
+<body>
+    <header class="header">
+    <div class="header-inner">
+        <div class="brand-lockup">
+            <button class="sidebar-toggle" id="sidebar-toggle" style="background: none; border: none; cursor: pointer; padding: 0.5rem; margin-right: 0.5rem; display: none; color: #434a4c;">
+                <i class="fas fa-bars"></i>
+            </button>
+            <img src="/media/logo.svg" alt="LAPCode UI" />
+            <span>LAPCode UI</span>
+        </div>
+        <nav class="header-nav" aria-label="Main Navigation">
+            
+            <a href="/">Home</a>
+            
+            <a href="/documentation">Documentation</a>
+            
+            <a href="/components">Components</a>
+            
+            <a href="/examples">Examples</a>
+            
+        </nav>
+    </div>
+</header>
+
+
+    <div id="sidebar-navigation" class="ui sidebar left fixed active">
+    <div class="header">
+        <h3>Navigation</h3>
+    </div>
+    <div class="body">
+        <div class="sidebar-nav">
+            
+                
+                    <a href="/test-styles" class="sidebar-item" data-page="/test-styles">
+                        <i class="fas fa-palette"></i>
+                        <span>Style Test</span>
+                    </a>
+                
+            
+                
+                    <a href="/" class="sidebar-item" data-page="/">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                
+            
+                
+                    <div class="sidebar-sub-header">Documentation</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/getting-started">
+                        <a href="/getting-started" class="sidebar-page-header">
+                            <i class="fas fa-rocket"></i>
+                            <span>Getting Started</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/getting-started#installation" class="sidebar-section-item">
+                                    <span>Installation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/getting-started#quick-start" class="sidebar-section-item">
+                                    <span>Quick Start</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/getting-started#configuration" class="sidebar-section-item">
+                                    <span>Configuration</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-sub-header">Layout</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/layout/overview">
+                        <a href="/layout/overview" class="sidebar-page-header">
+                            <i class="fas fa-layer-group"></i>
+                            <span>Layout System</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#row-column-grid" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#gap" class="sidebar-section-item">
+                                    <span>Spacing</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#responsive" class="sidebar-section-item">
+                                    <span>Responsive</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#alignment" class="sidebar-section-item">
+                                    <span>Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/overview#showcase" class="sidebar-section-item">
+                                    <span>Showcase</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/layout/column">
+                        <a href="/layout/column" class="sidebar-page-header">
+                            <i class="fas fa-bars"></i>
+                            <span>Column</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Column Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-spacing" class="sidebar-section-item sidebar-section-child">
+                                    <span>Gap</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-vertical-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Vertical Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-horizontal-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Horizontal Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Child Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-child-vertical-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Vertical Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-child-horizontal-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Horizontal Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/column#column-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/layout/grid">
+                        <a href="/layout/grid" class="sidebar-page-header">
+                            <i class="fas fa-th"></i>
+                            <span>Grid</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Grid Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-spacing" class="sidebar-section-item sidebar-section-child">
+                                    <span>Gap</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Child Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-column-spans" class="sidebar-section-item sidebar-section-child">
+                                    <span>Column Spans</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-row-spans" class="sidebar-section-item sidebar-section-child">
+                                    <span>Row Spans</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-responsive" class="sidebar-section-item sidebar-section-child">
+                                    <span>Responsive</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/grid#grid-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/layout/row">
+                        <a href="/layout/row" class="sidebar-page-header">
+                            <i class="fas fa-grip-horizontal"></i>
+                            <span>Row</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Row Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-spacing" class="sidebar-section-item sidebar-section-child">
+                                    <span>Gap</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-auto" class="sidebar-section-item sidebar-section-child">
+                                    <span>Auto</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-horizontal-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Horizontal Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-vertical-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Vertical Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                    <div class="sidebar-sub-header">Child Attributes</div>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#child-sizing" class="sidebar-section-item sidebar-section-child">
+                                    <span>Sizing</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#child-horizontal-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Horizontal Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#child-vertical-alignment" class="sidebar-section-item sidebar-section-child">
+                                    <span>Vertical Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/layout/row#row-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-sub-header">Containers</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/overview">
+                        <a href="/container/overview" class="sidebar-page-header">
+                            <i class="fas fa-box"></i>
+                            <span>Container Components</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#containers-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#accordions" class="sidebar-section-item">
+                                    <span>Accordions</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#cards" class="sidebar-section-item">
+                                    <span>Cards</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#messages" class="sidebar-section-item">
+                                    <span>Messages</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#modals" class="sidebar-section-item">
+                                    <span>Modals</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#sidebar" class="sidebar-section-item">
+                                    <span>Sidebar</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#tables" class="sidebar-section-item">
+                                    <span>Tables</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#tabs" class="sidebar-section-item">
+                                    <span>Tabs</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/overview#containers-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/accordion">
+                        <a href="/container/accordion" class="sidebar-page-header">
+                            <i class="fas fa-list"></i>
+                            <span>Accordion</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-grouping" class="sidebar-section-item">
+                                    <span>Grouping</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-nesting" class="sidebar-section-item">
+                                    <span>Nesting</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-no-animation" class="sidebar-section-item">
+                                    <span>No Animation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-initialization" class="sidebar-section-item">
+                                    <span>Initialization</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/accordion#accordion-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/card">
+                        <a href="/container/card" class="sidebar-page-header">
+                            <i class="fas fa-square"></i>
+                            <span>Card</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/card#card-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/card#card-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/card#card-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/card#card-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/message">
+                        <a href="/container/message" class="sidebar-page-header">
+                            <i class="fas fa-comment"></i>
+                            <span>Message</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-icons" class="sidebar-section-item">
+                                    <span>Icons</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/message#message-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/modal">
+                        <a href="/container/modal" class="sidebar-page-header">
+                            <i class="fas fa-window-maximize"></i>
+                            <span>Modal</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-sizes" class="sidebar-section-item">
+                                    <span>Sizes</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-backdrop" class="sidebar-section-item">
+                                    <span>Backdrop</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-actions" class="sidebar-section-item">
+                                    <span>Actions</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/modal#modal-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/sidebar">
+                        <a href="/container/sidebar" class="sidebar-page-header">
+                            <i class="fas fa-bars"></i>
+                            <span>Sidebar</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-positioning" class="sidebar-section-item">
+                                    <span>Positioning</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-backdrop" class="sidebar-section-item">
+                                    <span>Backdrop</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-actions" class="sidebar-section-item">
+                                    <span>Actions</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/sidebar#sidebar-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/table">
+                        <a href="/container/table" class="sidebar-page-header">
+                            <i class="fas fa-table"></i>
+                            <span>Table</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/table#table-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/table#table-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/table#table-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/table#table-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/container/tabs">
+                        <a href="/container/tabs" class="sidebar-page-header">
+                            <i class="fas fa-folder"></i>
+                            <span>Tabs</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-coloring" class="sidebar-section-item">
+                                    <span>Coloring</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-inverted" class="sidebar-section-item">
+                                    <span>Inverted</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-multi-colored" class="sidebar-section-item">
+                                    <span>Multi-Colored Tabs</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-nesting" class="sidebar-section-item">
+                                    <span>Nesting</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-simple" class="sidebar-section-item">
+                                    <span>Simple</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-no-animation" class="sidebar-section-item">
+                                    <span>No Animation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-alignment" class="sidebar-section-item">
+                                    <span>Alignment</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/container/tabs#tabs-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-sub-header">Elements</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/element/overview">
+                        <a href="/element/overview" class="sidebar-page-header">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <span>Element Components</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#elements-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#buttons" class="sidebar-section-item">
+                                    <span>Buttons</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#breadcrumb" class="sidebar-section-item">
+                                    <span>Breadcrumb</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#dividers" class="sidebar-section-item">
+                                    <span>Dividers</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#inputs" class="sidebar-section-item">
+                                    <span>Inputs</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#labels-tags" class="sidebar-section-item">
+                                    <span>Labels &amp; Tags</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#loader" class="sidebar-section-item">
+                                    <span>Loader</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#notifications" class="sidebar-section-item">
+                                    <span>Notification</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#progress" class="sidebar-section-item">
+                                    <span>Progress</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#tooltips" class="sidebar-section-item">
+                                    <span>Tooltips</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/element/overview#elements-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+                
+                    <div class="sidebar-sub-header">Forms</div>
+                
+            
+                
+                    <div class="sidebar-page" data-page="/form/validation">
+                        <a href="/form/validation" class="sidebar-page-header">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Form Validation</span>
+                        </a>
+                        <div class="sidebar-page-sections">
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#form-validation-overview" class="sidebar-section-item">
+                                    <span>Overview</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#basic-validation" class="sidebar-section-item">
+                                    <span>Basic Validation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#validation-rules" class="sidebar-section-item">
+                                    <span>Validation Rules</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#selector-validation" class="sidebar-section-item">
+                                    <span>Selector Validation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#datetime-validation-rules" class="sidebar-section-item">
+                                    <span>Date/Time Validation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#conditional-validation" class="sidebar-section-item">
+                                    <span>Conditional Validation</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#conditional-visibility" class="sidebar-section-item">
+                                    <span>Conditional Visibility</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#condition-operators" class="sidebar-section-item">
+                                    <span>Condition Operators</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#form-api-methods" class="sidebar-section-item">
+                                    <span>Form API Methods</span>
+                                </a>
+                                
+                            
+                                
+                                
+                                
+                                    
+                                
+                                <a href="/form/validation#form-validation-reference" class="sidebar-section-item">
+                                    <span>Reference</span>
+                                </a>
+                                
+                            
+                        </div>
+                    </div>
+                
+            
+        </div>
+    </div>
+</div>
+
+    
+    <main class="content">
+        
+<!-- Tabs Overview Section -->
+<section id="tabs-overview" class="section">
+    <div class="section-heading">
+        <h2>Tabs Container</h2>
+        <p>The <code>.ui.tabs</code> class creates tabbed interfaces for organizing content. Tabs allow users to switch between different panels of content within the same container.</p>
+    </div>
+    <div class="ui column gap">
+        <div class="ui example">
+            <h3>Basic Usage</h3>
+            <p>Tabs consist of a header with tab buttons and a content area with panels. Only one panel is visible at a time.</p>
+            <div class="ui column gap">
+                <div class="ui tabs">
+                    <div class="header">
+                        <div class="tab active">Overview</div>
+                        <div class="tab">Details</div>
+                        <div class="tab">Settings</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This is the overview panel content. Click on other tabs to see different content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>This is the details panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>This is the settings panel content.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="source-html">
+                <div class="ui tabs">
+                    <div class="header">
+                        <div class="tab active">Overview</div>
+                        <div class="tab">Details</div>
+                        <div class="tab">Settings</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This is the overview panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>This is the details panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>This is the settings panel content.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tabs Coloring -->
+<section id="tabs-coloring" class="section">
+    <div class="section-heading">
+        <h2>Coloring</h2>
+        <p>Apply color variants to tabs using color classes. Tabs support all available color themes in the framework.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <h3>Color Variants</h3>
+            <p>Add color classes to tabs to apply different color themes. Available colors: <code>primary</code>, <code>secondary</code>, <code>red</code>, <code>green</code>, <code>blue</code>, <code>yellow</code>, <code>orange</code>, <code>purple</code>, <code>pink</code>, <code>teal</code>, <code>cyan</code>, <code>indigo</code>, <code>gray</code>, <code>dark</code>, and <code>light</code>.</p>
+            
+            <div class="ui column gap">
+                
+                <div class="ui tabs primary">
+                    <div class="header">
+                        <div class="tab active">Primary Tab 1</div>
+                        <div class="tab">Primary Tab 2</div>
+                        <div class="tab">Primary Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>primary</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs secondary">
+                    <div class="header">
+                        <div class="tab active">Secondary Tab 1</div>
+                        <div class="tab">Secondary Tab 2</div>
+                        <div class="tab">Secondary Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>secondary</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs red">
+                    <div class="header">
+                        <div class="tab active">Red Tab 1</div>
+                        <div class="tab">Red Tab 2</div>
+                        <div class="tab">Red Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>red</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs green">
+                    <div class="header">
+                        <div class="tab active">Green Tab 1</div>
+                        <div class="tab">Green Tab 2</div>
+                        <div class="tab">Green Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>green</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs blue">
+                    <div class="header">
+                        <div class="tab active">Blue Tab 1</div>
+                        <div class="tab">Blue Tab 2</div>
+                        <div class="tab">Blue Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>blue</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs yellow">
+                    <div class="header">
+                        <div class="tab active">Yellow Tab 1</div>
+                        <div class="tab">Yellow Tab 2</div>
+                        <div class="tab">Yellow Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>yellow</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs orange">
+                    <div class="header">
+                        <div class="tab active">Orange Tab 1</div>
+                        <div class="tab">Orange Tab 2</div>
+                        <div class="tab">Orange Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>orange</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs purple">
+                    <div class="header">
+                        <div class="tab active">Purple Tab 1</div>
+                        <div class="tab">Purple Tab 2</div>
+                        <div class="tab">Purple Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>purple</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs pink">
+                    <div class="header">
+                        <div class="tab active">Pink Tab 1</div>
+                        <div class="tab">Pink Tab 2</div>
+                        <div class="tab">Pink Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>pink</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs teal">
+                    <div class="header">
+                        <div class="tab active">Teal Tab 1</div>
+                        <div class="tab">Teal Tab 2</div>
+                        <div class="tab">Teal Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>teal</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs cyan">
+                    <div class="header">
+                        <div class="tab active">Cyan Tab 1</div>
+                        <div class="tab">Cyan Tab 2</div>
+                        <div class="tab">Cyan Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>cyan</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs indigo">
+                    <div class="header">
+                        <div class="tab active">Indigo Tab 1</div>
+                        <div class="tab">Indigo Tab 2</div>
+                        <div class="tab">Indigo Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>indigo</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs gray">
+                    <div class="header">
+                        <div class="tab active">Gray Tab 1</div>
+                        <div class="tab">Gray Tab 2</div>
+                        <div class="tab">Gray Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>gray</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs dark">
+                    <div class="header">
+                        <div class="tab active">Dark Tab 1</div>
+                        <div class="tab">Dark Tab 2</div>
+                        <div class="tab">Dark Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>dark</code> color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="source-html">
+                
+                <div class="ui tabs primary">
+                    [...]
+                </div>
+                
+                <div class="ui tabs secondary">
+                    [...]
+                </div>
+                
+                <div class="ui tabs red">
+                    [...]
+                </div>
+                
+                <div class="ui tabs green">
+                    [...]
+                </div>
+                
+                <div class="ui tabs blue">
+                    [...]
+                </div>
+                
+                <div class="ui tabs yellow">
+                    [...]
+                </div>
+                
+                <div class="ui tabs orange">
+                    [...]
+                </div>
+                
+                <div class="ui tabs purple">
+                    [...]
+                </div>
+                
+                <div class="ui tabs pink">
+                    [...]
+                </div>
+                
+                <div class="ui tabs teal">
+                    [...]
+                </div>
+                
+                <div class="ui tabs cyan">
+                    [...]
+                </div>
+                
+                <div class="ui tabs indigo">
+                    [...]
+                </div>
+                
+                <div class="ui tabs gray">
+                    [...]
+                </div>
+                
+                <div class="ui tabs dark">
+                    [...]
+                </div>
+                
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<!-- Tabs Inverted -->
+<section id="tabs-inverted" class="section">
+    <div class="section-heading">
+        <h2>Inverted</h2>
+        <p>Use the <code>.inverted</code> class to create tabs with inverted color schemes, perfect for dark backgrounds or highlighting important content.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <h3>Inverted Tabs</h3>
+            <p>Add the <code>.inverted</code> class to tabs to invert the color scheme. Inverted tabs have dark backgrounds with light text.</p>
+            
+            <div class="ui column gap">
+                <div class="ui tabs inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Tab 1</div>
+                        <div class="tab">Inverted Tab 2</div>
+                        <div class="tab">Inverted Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This is a default inverted tab without any color variant.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs primary inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Primary Tab 1</div>
+                        <div class="tab">Inverted Primary Tab 2</div>
+                        <div class="tab">Inverted Primary Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>primary</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs secondary inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Secondary Tab 1</div>
+                        <div class="tab">Inverted Secondary Tab 2</div>
+                        <div class="tab">Inverted Secondary Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>secondary</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs red inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Red Tab 1</div>
+                        <div class="tab">Inverted Red Tab 2</div>
+                        <div class="tab">Inverted Red Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>red</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs green inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Green Tab 1</div>
+                        <div class="tab">Inverted Green Tab 2</div>
+                        <div class="tab">Inverted Green Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>green</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs blue inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Blue Tab 1</div>
+                        <div class="tab">Inverted Blue Tab 2</div>
+                        <div class="tab">Inverted Blue Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>blue</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs yellow inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Yellow Tab 1</div>
+                        <div class="tab">Inverted Yellow Tab 2</div>
+                        <div class="tab">Inverted Yellow Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>yellow</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs orange inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Orange Tab 1</div>
+                        <div class="tab">Inverted Orange Tab 2</div>
+                        <div class="tab">Inverted Orange Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>orange</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs purple inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Purple Tab 1</div>
+                        <div class="tab">Inverted Purple Tab 2</div>
+                        <div class="tab">Inverted Purple Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>purple</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs pink inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Pink Tab 1</div>
+                        <div class="tab">Inverted Pink Tab 2</div>
+                        <div class="tab">Inverted Pink Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>pink</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs teal inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Teal Tab 1</div>
+                        <div class="tab">Inverted Teal Tab 2</div>
+                        <div class="tab">Inverted Teal Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>teal</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs cyan inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Cyan Tab 1</div>
+                        <div class="tab">Inverted Cyan Tab 2</div>
+                        <div class="tab">Inverted Cyan Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>cyan</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs indigo inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Indigo Tab 1</div>
+                        <div class="tab">Inverted Indigo Tab 2</div>
+                        <div class="tab">Inverted Indigo Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>indigo</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs gray inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Gray Tab 1</div>
+                        <div class="tab">Inverted Gray Tab 2</div>
+                        <div class="tab">Inverted Gray Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>gray</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs dark inverted">
+                    <div class="header">
+                        <div class="tab active">Inverted Dark Tab 1</div>
+                        <div class="tab">Inverted Dark Tab 2</div>
+                        <div class="tab">Inverted Dark Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab uses the <code>dark</code> color variant with inverted styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Second panel content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Third panel content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="source-html">
+                <div class="ui tabs inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs primary inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs secondary inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs red inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs green inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs blue inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs yellow inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs orange inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs purple inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs pink inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs teal inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs cyan inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs indigo inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs gray inverted">
+                    [...]
+                </div>
+                
+                <div class="ui tabs dark inverted">
+                    [...]
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tabs Multi-Colored -->
+<section id="tabs-multi-colored" class="section">
+    <div class="section-heading">
+        <h2>Multi-Colored Tabs</h2>
+        <p>You can apply different colors to individual tabs by adding color classes directly to the tab elements. This allows you to create tabs with different colors within the same tab container.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <h3>Multi-Colored Tabs</h3>
+            <p>Apply different colors to individual tabs by adding color classes directly to the tab elements. This allows you to create tabs with different colors within the same tab container.</p>
+            
+            <div class="ui column gap">
+                <div class="ui tabs">
+                    <div class="header">
+                        <div class="tab active primary">Primary Tab</div>
+                        <div class="tab blue">Blue Tab</div>
+                        <div class="tab green">Green Tab</div>
+                        <div class="tab red">Red Tab</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This is the primary tab content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>This is the blue tab content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>This is the green tab content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>This is the red tab content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs">
+                    <div class="header">
+                        <div class="tab active purple">Purple Tab</div>
+                        <div class="tab orange">Orange Tab</div>
+                        <div class="tab teal">Teal Tab</div>
+                        <div class="tab pink">Pink Tab</div>
+                        <div class="tab yellow">Yellow Tab</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>Each tab can have its own color.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Mix and match colors as needed.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Create visually distinct tab sections.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Use colors to categorize content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Enhance user experience with color coding.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="source-html">
+                <div class="ui tabs">
+                    <div class="header">
+                        <div class="tab active primary">Primary Tab</div>
+                        <div class="tab blue">Blue Tab</div>
+                        <div class="tab green">Green Tab</div>
+                        <div class="tab red">Red Tab</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This is the primary tab content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>This is the blue tab content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>This is the green tab content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>This is the red tab content.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ui example">
+            <h3>Mixed Inverted Tabs</h3>
+            <p>Mix inverted and regular tabs within the same tab container by adding the <code>.inverted</code> class to individual tab elements. This allows you to create visually distinct sections with some tabs inverted and others not.</p>
+            
+            <div class="ui column gap">
+                <div class="ui tabs">
+                    <div class="header">
+                        <div class="tab active">Regular Tab</div>
+                        <div class="tab inverted">Inverted Tab</div>
+                        <div class="tab">Regular Tab</div>
+                        <div class="tab inverted">Inverted Tab</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This is a regular tab with normal styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>This is an inverted tab with dark background.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Another regular tab content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Another inverted tab content.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs primary">
+                    <div class="header">
+                        <div class="tab active primary">Primary Tab</div>
+                        <div class="tab primary inverted">Inverted Primary</div>
+                        <div class="tab blue">Blue Tab</div>
+                        <div class="tab blue inverted">Inverted Blue</div>
+                        <div class="tab green">Green Tab</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>Regular primary colored tab.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Inverted primary colored tab.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Regular blue colored tab.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Inverted blue colored tab.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Regular green colored tab.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="source-html">
+                <div class="ui tabs">
+                    <div class="header">
+                        <div class="tab active">Regular Tab</div>
+                        <div class="tab inverted">Inverted Tab</div>
+                        <div class="tab">Regular Tab</div>
+                        <div class="tab inverted">Inverted Tab</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This is a regular tab with normal styling.</p>
+                        </div>
+                        <div class="panel">
+                            <p>This is an inverted tab with dark background.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Another regular tab content.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Another inverted tab content.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tabs Nesting -->
+<section id="tabs-nesting" class="section">
+    <div class="section-heading">
+        <h2>Nesting</h2>
+        <p>Nest tabs inside other tabs to create hierarchical, tabbed content structures with multiple levels of organization.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <h3>Nested Tabs</h3>
+            <p>You can place tabs inside the panel content of another tab to create nested, hierarchical structures. This is useful for organizing complex information into multiple levels.</p>
+            
+            <div class="ui column gap">
+                <div class="ui tabs">
+                    <div class="header">
+                        <div class="tab active">Parent Tab 1</div>
+                        <div class="tab">Parent Tab 2</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This is the parent tab content.</p>
+                            <div class="ui tabs">
+                                <div class="header">
+                                    <div class="tab active">Nested Tab 1</div>
+                                    <div class="tab">Nested Tab 2</div>
+                                    <div class="tab">Nested Tab 3</div>
+                                </div>
+                                <div class="content">
+                                    <div class="panel active">
+                                        <p>This is a nested tab inside the parent tab.</p>
+                                    </div>
+                                    <div class="panel">
+                                        <p>You can have multiple nested tabs within a parent tab panel.</p>
+                                    </div>
+                                    <div class="panel">
+                                        <p>Each nested tab set operates independently from the parent.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel">
+                            <p>This is the second parent tab content.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="source-html">
+                <div class="ui tabs">
+                    <div class="header">
+                        <div class="tab active">Parent Tab 1</div>
+                        <div class="tab">Parent Tab 2</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This is the parent tab content.</p>
+                            <div class="ui tabs">
+                                <div class="header">
+                                    <div class="tab active">Nested Tab 1</div>
+                                    <div class="tab">Nested Tab 2</div>
+                                </div>
+                                <div class="content">
+                                    <div class="panel active">
+                                        <p>This is a nested tab inside the parent tab.</p>
+                                    </div>
+                                    <div class="panel">
+                                        <p>You can have multiple nested tabs within a parent tab panel.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel">
+                            <p>This is the second parent tab content.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="ui example">
+            <h3>Multi-Level Nesting</h3>
+            <p>Tabs can be nested multiple levels deep to create complex hierarchical structures.</p>
+            
+            <div class="ui column gap">
+                <div class="ui tabs">
+                    <div class="header">
+                        <div class="tab active">Level 1: Main Category</div>
+                        <div class="tab">Level 1: Another Category</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>Main category content.</p>
+                            <div class="ui tabs">
+                                <div class="header">
+                                    <div class="tab active">Level 2: Subcategory A</div>
+                                    <div class="tab">Level 2: Subcategory B</div>
+                                </div>
+                                <div class="content">
+                                    <div class="panel active">
+                                        <p>Subcategory A content.</p>
+                                        <div class="ui tabs">
+                                            <div class="header">
+                                                <div class="tab active">Level 3: Item 1</div>
+                                                <div class="tab">Level 3: Item 2</div>
+                                            </div>
+                                            <div class="content">
+                                                <div class="panel active">
+                                                    <p>Deeply nested tab content at level 3.</p>
+                                                </div>
+                                                <div class="panel">
+                                                    <p>You can nest tabs as deep as needed for your content structure.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="panel">
+                                        <p>Subcategory B content.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel">
+                            <p>Another main category content.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="source-html">
+                <div class="ui tabs">
+                    <div class="header">
+                        <div class="tab active">Level 1: Main Category</div>
+                        <div class="tab">Level 1: Another Category</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>Main category content.</p>
+                            <div class="ui tabs">
+                                <div class="header">
+                                    <div class="tab active">Level 2: Subcategory A</div>
+                                    <div class="tab">Level 2: Subcategory B</div>
+                                </div>
+                                <div class="content">
+                                    <div class="panel active">
+                                        <p>Subcategory A content.</p>
+                                        <div class="ui tabs">
+                                            <div class="header">
+                                                <div class="tab active">Level 3: Item 1</div>
+                                                <div class="tab">Level 3: Item 2</div>
+                                            </div>
+                                            <div class="content">
+                                                <div class="panel active">
+                                                    <p>Deeply nested tab content at level 3.</p>
+                                                </div>
+                                                <div class="panel">
+                                                    <p>You can nest tabs as deep as needed for your content structure.</p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="panel">
+                                        <p>Subcategory B content.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="panel">
+                            <p>Another main category content.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tabs Simple -->
+<section id="tabs-simple" class="section">
+    <div class="section-heading">
+        <h2>Simple</h2>
+        <p>Use the <code>.simple</code> class on the tabs container to create tabs without border and padding on the content area, providing a cleaner, more minimal appearance.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <h3>Simple Tabs</h3>
+            <p>Add the <code>.simple</code> class to the tabs container to remove the border and padding from the content area. This creates a cleaner, more minimal tab interface where the content blends seamlessly with the surrounding layout.</p>
+            
+            <div class="ui column gap">
+                <div class="ui tabs">
+                    <div class="header">
+                        <div class="tab active">Overview</div>
+                        <div class="tab">Details</div>
+                        <div class="tab">Settings</div>
+                    </div>
+                    <div class="content">
+                        <div class="ui card panel active">
+                            <p>Regular tabs have a border and padding around the content area, creating a distinct container for the tab panels.</p>
+                        </div>
+                        <div class="ui card panel">
+                            <p>This styling helps separate the tab content from the rest of the page layout.</p>
+                        </div>
+                        <div class="ui card panel">
+                            <p>The content area is clearly defined with visual boundaries.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="ui tabs simple">
+                    <div class="header">
+                        <div class="tab active">Overview</div>
+                        <div class="tab">Details</div>
+                        <div class="tab">Settings</div>
+                    </div>
+                    <div class="content">
+                        <div class="ui card panel active">
+                            <p>Simple tabs remove the border and padding from the content area, creating a seamless integration with the page layout.</p>
+                        </div>
+                        <div class="ui card panel">
+                            <p>The content flows naturally without visual boundaries, while the tab headers maintain their styling.</p>
+                        </div>
+                        <div class="ui card panel">
+                            <p>This is ideal when you want the tab content to blend with surrounding elements.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="source-html">
+                <div class="ui tabs">
+                    <div class="header">
+                        <div class="tab active">Overview</div>
+                        <div class="tab">Details</div>
+                    </div>
+                    <div class="content">
+                        <div class="ui card panel active">
+                            <p>Regular tabs have a border and padding around the content area.</p>
+                        </div>
+                        <div class="ui card panel">
+                            <p>This styling helps separate the tab content from the rest of the page.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs simple">
+                    <div class="header">
+                        <div class="tab active">Overview</div>
+                        <div class="tab">Details</div>
+                    </div>
+                    <div class="content">
+                        <div class="ui card panel active">
+                            <p>Simple tabs remove the border and padding from the content area.</p>
+                        </div>
+                        <div class="ui card panel">
+                            <p>The content flows naturally without visual boundaries.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tabs No Animation -->
+<section id="tabs-no-animation" class="section">
+    <div class="section-heading">
+        <h2>No Animation</h2>
+        <p>Use the <code>.no-animation</code> class on the tabs container to disable transition animations when switching between tabs.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <h3>No Animation Tabs</h3>
+            <p>Add the <code>.no-animation</code> class to the tabs container to disable all transition animations. Tab switching will be instant without any fade or slide effects.</p>
+            
+            <div class="ui column gap">
+                <div class="ui tabs no-animation">
+                    <div class="header">
+                        <div class="tab active">Tab 1</div>
+                        <div class="tab">Tab 2</div>
+                        <div class="tab">Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab switches instantly without animation. Click other tabs to see the immediate transition.</p>
+                        </div>
+                        <div class="panel">
+                            <p>No animation tabs are useful for performance-critical applications or when you prefer instant feedback.</p>
+                        </div>
+                        <div class="panel">
+                            <p>The content appears immediately without any fade or slide transitions.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ui tabs primary no-animation">
+                    <div class="header">
+                        <div class="tab active">Colored No Animation Tab 1</div>
+                        <div class="tab red">Colored No Animation Tab 2</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>No animation works with color variants as well.</p>
+                        </div>
+                        <div class="panel">
+                            <p>All transitions are disabled for instant tab switching.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="source-html">
+                <div class="ui tabs no-animation">
+                    [...]
+                </div>
+                
+                <div class="ui tabs primary no-animation">
+                    [...]
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tabs Alignment -->
+<section id="tabs-alignment" class="section">
+    <div class="section-heading">
+        <h2>Alignment</h2>
+        <p>Control the alignment of tab headers using alignment classes. Use <code>.right</code> to align tabs to the right, or <code>.bottom</code> to position tabs at the bottom of the container.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui example">
+            <h3>Right Alignment</h3>
+            <p>Add the <code>.right</code> class to the tabs container to align the tab headers to the right side. This is useful when you want tabs to start from the right edge.</p>
+            
+            <div class="ui tabs right">
+                <div class="header">
+                    <div class="tab active">Tab 1</div>
+                    <div class="tab">Tab 2</div>
+                    <div class="tab">Tab 3</div>
+                </div>
+                <div class="content">
+                    <div class="panel active">
+                        <p>This tab container has right-aligned headers. The tabs start from the right side of the container.</p>
+                    </div>
+                    <div class="panel">
+                        <p>Right alignment is useful for layouts where you want tabs to align with content on the right side.</p>
+                    </div>
+                    <div class="panel">
+                        <p>You can combine right alignment with color variants and other tab features.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="source-html">
+                <div class="ui tabs right">
+                    <div class="header">
+                        <div class="tab active">Tab 1</div>
+                        <div class="tab">Tab 2</div>
+                        <div class="tab">Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>Content for tab 1</p>
+                        </div>
+                        <div class="panel">
+                            <p>Content for tab 2</p>
+                        </div>
+                        <div class="panel">
+                            <p>Content for tab 3</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="ui example">
+            <h3>Bottom Alignment</h3>
+            <p>Add the <code>.bottom</code> class to the tabs container to position the tab headers at the bottom of the container, with content above the tabs.</p>
+            
+            <div class="ui column gap">
+                <div class="ui tabs bottom">
+                    <div class="header">
+                        <div class="tab active">Tab 1</div>
+                        <div class="tab">Tab 2</div>
+                        <div class="tab">Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab container has bottom-aligned headers. The tabs appear below the content area.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Bottom alignment is useful when you want the content to be the primary focus, with tabs as secondary navigation.</p>
+                        </div>
+                        <div class="panel">
+                            <p>The tab headers are positioned at the bottom of the container.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ui tabs bottom right">
+                    <div class="header">
+                        <div class="tab active">Tab 1</div>
+                        <div class="tab">Tab 2</div>
+                        <div class="tab">Tab 3</div>
+                    </div>
+                    <div class="content">
+                        <div class="panel active">
+                            <p>This tab container has bottom-aligned headers. The tabs appear below the content area.</p>
+                        </div>
+                        <div class="panel">
+                            <p>Bottom alignment is useful when you want the content to be the primary focus, with tabs as secondary navigation.</p>
+                        </div>
+                        <div class="panel">
+                            <p>The tab headers are positioned at the bottom of the container.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="source-html">
+                <div class="ui tabs bottom">
+                    [...]
+                </div>
+                <div class="ui tabs bottom right">
+                    [...]
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Tabs Reference -->
+<section id="tabs-reference" class="section">
+    <div class="section-heading">
+        <h2>Reference</h2>
+        <p>Complete reference for tabs parameters, methods, and events.</p>
+    </div>
+    
+    <div class="ui column gap">
+        <div class="ui tabs right">
+            <div class="header">
+                <div class="tab active">Classes</div>
+                <div class="tab">Parameters</div>
+                <div class="tab">Methods</div>
+                <div class="tab">Events</div>
+            </div>
+            <div class="content">
+                <div class="panel active">
+                    <h4>Tabs Classes</h4>
+                    <table class="ui table">
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>.ui.tabs</code></td>
+                                <td>Base tabs container with header and content sections</td>
+                            </tr>
+                            <tr>
+                                <td><code>.ui.tabs.inverted</code></td>
+                                <td>Inverted color scheme with dark background and light text</td>
+                            </tr>
+                            <tr>
+                                <td><code>.ui.tabs.simple</code></td>
+                                <td>Simple tabs without border and padding on content area</td>
+                            </tr>
+                            <tr>
+                                <td><code>.ui.tabs.no-animation</code></td>
+                                <td>Disable panel transition animations</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.primary</code></td>
+                                <td>Primary color variant</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.secondary</code></td>
+                                <td>Secondary color variant</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.red</code></td>
+                                <td>Red color variant</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.green</code></td>
+                                <td>Green color variant</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.blue</code></td>
+                                <td>Blue color variant</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.yellow</code></td>
+                                <td>Yellow color variant</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.orange</code></td>
+                                <td>Orange color variant</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.purple</code></td>
+                                <td>Purple color variant</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.pink</code></td>
+                                <td>Pink color variant</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.teal</code></td>
+                                <td>Teal color variant</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.cyan</code></td>
+                                <td>Cyan color variant</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.indigo</code></td>
+                                <td>Indigo color variant</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.gray</code></td>
+                                <td>Gray color variant</td>
+                            </tr>
+                            
+                            <tr>
+                                <td><code>.ui.tabs.dark</code></td>
+                                <td>Dark color variant</td>
+                            </tr>
+                            
+                        </tbody>
+                    </table>
+                    <h4 style="margin-top: 1.5rem;">Tabs Elements</h4>
+                    <table class="ui table">
+                        <thead>
+                            <tr>
+                                <th>Element</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>&lt;div class="header"&gt;</code></td>
+                                <td>Container for tab buttons</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;div class="tab"&gt;</code></td>
+                                <td>Individual tab button. Add <code>.active</code> class to mark as active. Can add color classes or <code>.inverted</code> for individual styling</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;div class="content"&gt;</code></td>
+                                <td>Container for tab panels</td>
+                            </tr>
+                            <tr>
+                                <td><code>&lt;div class="panel"&gt;</code></td>
+                                <td>Individual tab panel. Add <code>.active</code> class to show the panel. Can contain nested tabs</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="panel">
+                    <h4>Initialization Parameters</h4>
+                    <table class="ui table">
+                        <thead>
+                            <tr>
+                                <th>Parameter</th>
+                                <th>Type</th>
+                                <th>Default</th>
+                                <th>Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>initialIndex</code></td>
+                                <td>Number</td>
+                                <td><code>-1</code></td>
+                                <td>Index of the tab to be active initially (0-based). Use <code>-1</code> for no tab active. Can also be set by adding the <code>.active</code> class to a tab element.</td>
+                            </tr>
+                            <tr>
+                                <td><code>animated</code></td>
+                                <td>Boolean</td>
+                                <td><code>true</code></td>
+                                <td>Enable smooth panel transition animations. Can be disabled by adding the <code>.no-animation</code> class to the tabs container.</td>
+                            </tr>
+                            <tr>
+                                <td><code>onChange</code></td>
+                                <td>Function</td>
+                                <td><code>null</code></td>
+                                <td>Callback function called when a tab is changed. Receives the previous tab index and new tab index as parameters. The tabs instance is available as <code>this</code>: <code>function(previousIndex, newIndex)</code>.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="panel">
+                    <h4>Tabs Methods</h4>
+                    <table class="ui table">
+                        <thead>
+                            <tr>
+                                <th>Method</th>
+                                <th>Description</th>
+                                <th>Returns</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>getIndex()</code></td>
+                                <td>Gets the index of the currently active tab.</td>
+                                <td>Number (index of active tab, or <code>-1</code> if none)</td>
+                            </tr>
+                            <tr>
+                                <td><code>setIndex(index)</code></td>
+                                <td>Sets the active tab by index (0-based). If animations are enabled, the panel will smoothly transition.</td>
+                                <td>Tabs instance (chainable)</td>
+                            </tr>
+                            <tr>
+                                <td><code>getCount()</code></td>
+                                <td>Gets the total number of tabs in the container.</td>
+                                <td>Number (total tab count)</td>
+                            </tr>
+                            <tr>
+                                <td><code>getHeader(index)</code></td>
+                                <td>Gets the tab header element at the specified index.</td>
+                                <td>DOM Element or <code>null</code> if index is invalid</td>
+                            </tr>
+                            <tr>
+                                <td><code>getContent(index)</code></td>
+                                <td>Gets the tab content/panel element at the specified index.</td>
+                                <td>DOM Element or <code>null</code> if index is invalid</td>
+                            </tr>
+                            <tr>
+                                <td><code>getActiveTab()</code></td>
+                                <td>Gets the currently active tab header element.</td>
+                                <td>DOM Element or <code>null</code> if no tab is active</td>
+                            </tr>
+                            <tr>
+                                <td><code>getActiveContent()</code></td>
+                                <td>Gets the currently active panel element.</td>
+                                <td>DOM Element or <code>null</code> if no panel is active</td>
+                            </tr>
+                            <tr>
+                                <td><code>nextTab()</code></td>
+                                <td>Switches to the next tab. If at the last tab, does nothing.</td>
+                                <td>Tabs instance (chainable)</td>
+                            </tr>
+                            <tr>
+                                <td><code>previousTab()</code></td>
+                                <td>Switches to the previous tab. If at the first tab, does nothing.</td>
+                                <td>Tabs instance (chainable)</td>
+                            </tr>
+                            <tr>
+                                <td><code>hasNext()</code></td>
+                                <td>Checks if there is a next tab available.</td>
+                                <td>Boolean (<code>true</code> if next tab exists, <code>false</code> otherwise)</td>
+                            </tr>
+                            <tr>
+                                <td><code>hasPrevious()</code></td>
+                                <td>Checks if there is a previous tab available.</td>
+                                <td>Boolean (<code>true</code> if previous tab exists, <code>false</code> otherwise)</td>
+                            </tr>
+                            <tr>
+                                <td><code>isFirst()</code></td>
+                                <td>Checks if the current tab is the first tab.</td>
+                                <td>Boolean (<code>true</code> if first tab, <code>false</code> otherwise)</td>
+                            </tr>
+                            <tr>
+                                <td><code>isLast()</code></td>
+                                <td>Checks if the current tab is the last tab.</td>
+                                <td>Boolean (<code>true</code> if last tab, <code>false</code> otherwise)</td>
+                            </tr>
+                            <tr>
+                                <td><code>refresh(newOptions)</code></td>
+                                <td>Refreshes the tabs instance with new options, merging with existing settings.</td>
+                                <td>Tabs instance (chainable)</td>
+                            </tr>
+                            <tr>
+                                <td><code>destroy()</code></td>
+                                <td>Destroys the tabs instance and removes all event handlers and data.</td>
+                                <td>Tabs instance</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h4 style="margin-top: 1.5rem;">Usage Examples</h4>
+                    <pre><code class="language-javascript">// Get tabs instance
+var tabs = $('.ui.tabs').tabs();
+
+// Get active tab index
+var activeIndex = tabs.getIndex();
+console.log('Active tab:', activeIndex);
+
+// Set active tab by index
+tabs.setIndex(1);
+
+// Get total tab count
+var count = tabs.getCount();
+console.log('Total tabs:', count);
+
+// Get tab header element
+var header = tabs.getHeader(0);
+console.log('First tab header:', header);
+
+// Get tab content element
+var content = tabs.getContent(0);
+console.log('First tab content:', content);
+
+// Get active tab and content
+var activeTab = tabs.getActiveTab();
+var activeContent = tabs.getActiveContent();
+
+// Navigate tabs
+tabs.nextTab();        // Go to next tab
+tabs.previousTab();    // Go to previous tab
+
+// Check navigation availability
+if (tabs.hasNext()) {
+    console.log('Has next tab');
+}
+if (tabs.hasPrevious()) {
+    console.log('Has previous tab');
+}
+
+// Check position
+if (tabs.isFirst()) {
+    console.log('At first tab');
+}
+if (tabs.isLast()) {
+    console.log('At last tab');
+}
+
+// Refresh with new options
+tabs.refresh({
+    animated: false
+});
+
+// Destroy instance
+tabs.destroy();</code></pre>
+                </div>
+                <div class="panel">
+                    <h4>Tabs Events</h4>
+                    <table class="ui table">
+                        <thead>
+                            <tr>
+                                <th>Event</th>
+                                <th>Description</th>
+                                <th>Parameters</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><code>change</code></td>
+                                <td>Triggered when a tab is changed (switched from one to another).</td>
+                                <td>Event object, tabs instance, previousIndex (number), newIndex (number)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <h4 style="margin-top: 1.5rem;">Event Binding</h4>
+                    <p>You can bind to tabs events using jQuery:</p>
+                    <pre><code class="language-javascript">// Bind to change event
+$('.ui.tabs').on('change', function(e, previousIndex, newIndex) {
+    console.log('Tab changed from', previousIndex, 'to', newIndex);
+    console.log('Tabs instance:', this);
+});</code></pre>
+                    <h4 style="margin-top: 1.5rem;">Using Callbacks</h4>
+                    <p>You can also use callbacks during initialization:</p>
+                    <pre><code class="language-javascript">$('.ui.tabs').tabs({
+    initialIndex: 0,
+    animated: true,
+    onChange: function(previousIndex, newIndex) {
+        console.log('Tab changed from', previousIndex, 'to', newIndex);
+        console.log('Tabs instance:', this);
+    }
+});</code></pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+    </main>
+    
+    <footer style="padding: 3rem 0; text-align: center; border-top: 1px solid rgba(255, 255, 255, 0.1); margin-top: 4rem; background: #2a2d30; color: #ffffff;">
+    <p style="color: #eeeeee; margin: 0;">© 2025 LAPCode UI Framework. Built with ❤️</p>
+</footer>
+
+
+    <script>
+    $(document).ready(function() {
+        // Initialize sidebar
+        var sidebar = $('#sidebar-navigation');
+        sidebar.sidebar();
+        
+        // Get current page URL
+        var currentPage = window.location.pathname;
+        if (currentPage === '/index.html' || currentPage === '/' || currentPage === '') {
+            currentPage = '/';
+        }
+        
+        // Normalize current page for comparison
+        var normalizedCurrent = currentPage.replace(/\/$/, '') || '/';
+        
+        // Show sections for current page (always visible, not closable)
+        var activeSidebarPage = null;
+        $('.sidebar-page').each(function() {
+            var pageUrl = $(this).data('page');
+            if (pageUrl) {
+                var normalizedPage = pageUrl.replace(/\/$/, '') || '/';
+                
+                // Check if this is the current page
+                if (normalizedCurrent === normalizedPage || normalizedCurrent.startsWith(normalizedPage + '/')) {
+                    $(this).addClass('active');
+                    activeSidebarPage = $(this);
+                } else {
+                    $(this).removeClass('active');
+                }
+            }
+        });
+        
+        // Center the active sidebar page in the sidebar body scroll
+        if (activeSidebarPage && activeSidebarPage.length) {
+            // Wait a bit for layout to settle
+            setTimeout(function() {
+                var sidebarBody = sidebar.find('.body');
+                if (sidebarBody.length && sidebarBody.length > 0) {
+                    var sidebarBodyHeight = sidebarBody.height();
+                    var sidebarBodyScrollTop = sidebarBody.scrollTop();
+                    
+                    // Get the position of the active page relative to the sidebar-nav container
+                    var sidebarNav = sidebarBody.find('.sidebar-nav');
+                    var activePageOffset = activeSidebarPage.position().top;
+                    var activePageHeight = activeSidebarPage.outerHeight();
+                    
+                    // Calculate the scroll position to center the active page
+                    // We want the center of the active page to be at the center of the visible area
+                    var targetScrollTop = activePageOffset - (sidebarBodyHeight / 2) + (activePageHeight / 2);
+                    
+                    // Ensure we don't scroll beyond bounds
+                    var maxScroll = sidebarNav.outerHeight() - sidebarBodyHeight;
+                    targetScrollTop = Math.max(0, Math.min(targetScrollTop, maxScroll));
+                    
+                    //dont animate, just set it
+                    sidebarBody.scrollTop(targetScrollTop);
+                }
+            }, 150);
+        }
+        
+        // Toggle sidebar on mobile
+        $('#sidebar-toggle').on('click', function() {
+            sidebar.sidebar().toggle();
+        });
+        
+        // Close sidebar when clicking outside on mobile
+        $(document).on('click', function(e) {
+            if ($(window).width() <= 1024) {
+                if (!$(e.target).closest('.ui.sidebar, #sidebar-toggle').length) {
+                    sidebar.removeClass('active');
+                }
+            }
+        });
+        
+        // Handle page navigation (non-hash links)
+        $('.sidebar-item[data-page], .sidebar-page-header').on('click', function(e) {
+            var href = $(this).attr('href');
+            // If it's a full page link (not hash), let it navigate normally
+            if (href && !href.includes('#')) {
+                // Update active state
+                $('.sidebar-item').removeClass('active');
+                $(this).addClass('active');
+                
+                // Close sidebar on mobile
+                if ($(window).width() <= 1024) {
+                    sidebar.sidebar().close();
+                }
+                return; // Let browser handle navigation
+            }
+        });
+        
+        // Smooth scrolling for hash navigation links
+        $('a[href^="#"], a[href*="#"]').on('click', function(e) {
+            var href = $(this).attr('href');
+            // Only prevent default if it's a hash link on the same page
+            if (href && href.includes('#') && !href.startsWith('http')) {
+                e.preventDefault();
+                var targetId = href.replace(/^.*#/, '#');
+                var target = $(targetId);
+     
+                if (target.length) {
+                    $('html, body').animate({
+                        scrollTop: target.offset().top - 110
+                    }, 600);
+                    
+                    // Update active state
+                    $('.sidebar-item, .sidebar-section-item').removeClass('active');
+                    $(this).addClass('active');
+                    
+                    // Close sidebar on mobile after navigation
+                    if ($(window).width() <= 1024) {
+                        sidebar.sidebar().close();
+                    }
+                }
+            }
+        });
+        
+        // Set initial active item based on scroll position (for hash links)
+        function updateActiveNav() {
+            var scrollPos = $(window).scrollTop();
+            var windowHeight = $(window).height();
+            var scrollOffset = scrollPos + 150; // Offset for header/fixed elements
+            
+            var activeItem = null;
+            var activeItemTop = -Infinity;
+            var sections = [];
+            
+            // Collect all sections with their positions
+            $('.sidebar-section-item').each(function() {
+                var currLink = $(this);
+                var href = currLink.attr('href');
+                if (!href || !href.includes('#')) return;
+                
+                var targetId = href.replace(/^.*#/, '#');
+                var refElement = $(targetId);
+                
+                if (!refElement.length) return;
+                
+                // Get absolute position relative to document
+                var elementTop = refElement.offset().top;
+                var elementBottom = elementTop + refElement.outerHeight();
+
+                sections.push({
+                    link: currLink,
+                    top: elementTop,
+                    bottom: elementBottom,
+                    height: refElement.outerHeight()
+                });
+            });
+            
+            // Sort sections by top position
+            sections.sort(function(a, b) {
+                return a.top - b.top;
+            });
+            
+            // Find the section that is currently most relevant
+            // Priority: section that contains the scroll offset point
+            // If none, use the last section that has been scrolled past
+            for (var i = 0; i < sections.length; i++) {
+                var section = sections[i];
+                
+                // Check if scroll offset is within this section
+                if (scrollOffset >= section.top && scrollOffset < section.bottom) {
+                    activeItem = section.link;
+                    break;
+                }
+                
+                // Track the last section we've scrolled past
+                if (section.top <= scrollOffset) {
+                    activeItem = section.link;
+                }
+            }
+            
+            // If we're at the very top of the page, highlight the first section
+            if (scrollPos < 100) {
+                activeItem = sections.length > 0 ? sections[0].link : null;
+            }
+            
+            // If we're at the bottom of the page, highlight the last section
+            var documentHeight = $(document).height();
+            if (scrollPos + windowHeight >= documentHeight - 100) {
+                activeItem = sections.length > 0 ? sections[sections.length - 1].link : null;
+            }
+            
+            // Update active state
+            if (activeItem && activeItem.length) {
+                $('.sidebar-section-item').removeClass('active');
+                activeItem.addClass('active');
+            }
+        }
+        
+        $(window).on('scroll', updateActiveNav);
+        updateActiveNav();
+        
+        // Show/hide sidebar toggle based on screen size
+        function handleResize() {
+            if ($(window).width() <= 1024) {
+                $('#sidebar-toggle').show();
+                sidebar.removeClass('active');
+            } else {
+                $('#sidebar-toggle').hide();
+                sidebar.addClass('active');
+            }
+        }
+        
+        $(window).on('resize', handleResize);
+        handleResize();
+        
+        // Add copy buttons to code blocks
+        function addCopyButtons() {
+            $('pre code').each(function() {
+                var $pre = $(this).closest('pre');
+                if ($pre.find('.copy-button').length === 0) {
+                    var $copyButton = $('<button class="ui button outline primary copy-button desktop-only tablet-only" title="Copy code"><i class="fas fa-copy"></i><span>Copy</span></button>');
+                    $pre.append($copyButton);
+                }
+            });
+        }
+        
+        // Initialize copy buttons
+        addCopyButtons();
+        
+        // Handle copy button clicks
+        $(document).on('click', '.copy-button', function(e) {
+            e.preventDefault();
+            var $button = $(this);
+            var $pre = $button.closest('pre');
+            var $code = $pre.find('code');
+            var codeText = $code.text();
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(codeText).then(function() {
+                // Update button state
+                var $icon = $button.find('i');
+                var $span = $button.find('span');
+                
+                $button.addClass('copied');
+                $icon.removeClass('fa-copy').addClass('fa-check');
+                $span.text('Copied!');
+                
+                // Reset after 2 seconds
+                setTimeout(function() {
+                    $button.removeClass('copied');
+                    $icon.removeClass('fa-check').addClass('fa-copy');
+                    $span.text('Copy');
+                }, 2000);
+            }).catch(function(err) {
+                console.error('Failed to copy code:', err);
+                // Fallback for older browsers
+                var textArea = document.createElement('textarea');
+                textArea.value = codeText;
+                textArea.style.position = 'fixed';
+                textArea.style.opacity = '0';
+                document.body.appendChild(textArea);
+                textArea.select();
+                try {
+                    document.execCommand('copy');
+                    $button.addClass('copied');
+                    $button.find('i').removeClass('fa-copy').addClass('fa-check');
+                    $button.find('span').text('Copied!');
+                    setTimeout(function() {
+                        $button.removeClass('copied');
+                        $button.find('i').removeClass('fa-check').addClass('fa-copy');
+                        $button.find('span').text('Copy');
+                    }, 2000);
+                } catch (err) {
+                    console.error('Fallback copy failed:', err);
+                }
+                document.body.removeChild(textArea);
+            });
+        });
+        
+        // Initialize tabs
+        $('.ui.tabs.auto-init').each(function() {
+            $(this).tabs();
+        });
+        
+        // Initialize accordions
+        $('.ui.accordion.card.auto-init').each(function() {
+            $(this).accordion();
+        });
+
+        // Initialize dropdowns
+        $('.ui.input.dropdown.auto-init, .ui.dropdown.auto-init').each(function() {
+            $(this).dropdown();
+        });
+
+        //Initialize searchables
+        $('.ui.input.searchable.auto-init, .ui.searchable.auto-init').each(function() {
+            $(this).searchable();
+        });
+
+        //Initialize date pickers
+        $('.ui.input.datepicker.auto-init').each(function() {
+            $(this).datepicker();
+        });
+
+        //Initialize time pickers
+        $('.ui.input.timepicker.auto-init').each(function() {
+            $(this).timepicker();
+        });
+
+        //Initialize datetime pickers
+        $('.ui.input.datetimepicker.auto-init').each(function() {
+            $(this).datetimepicker();
+        });
+
+        //Initialize progress bars
+        $('.ui.progress.auto-init').each(function() {
+            $(this).progress();
+        });
+        
+        // Initialize indeterminate progress bars (they may not have auto-init)
+        $('.ui.progress.indeterminate').each(function() {
+            if (!$(this).data('progress-api')) {
+                $(this).progress();
+            }
+        });
+        
+        // Handle modal open/close buttons
+        $(document).on('click', '[data-modal-target]', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('modal-target');
+            var $modal = $('#' + targetId);
+            $modal.modal().open();
+        });
+        
+        $(document).on('click', '[data-modal-close]', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('modal-close');
+            var $modal = $('#' + targetId);
+            $modal.modal().close();
+        });
+        
+        // Initialize sidebars
+        $('.ui.sidebar').each(function() {
+            $(this).sidebar();
+        });
+        
+        // Handle sidebar open/close buttons
+        $(document).on('click', '[data-sidebar-target]', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('sidebar-target');
+            var $sidebar = $('#' + targetId);
+            $sidebar.sidebar().open();
+        });
+        
+        $(document).on('click', '[data-sidebar-close]', function(e) {
+            e.preventDefault();
+            var targetId = $(this).data('sidebar-close');
+            var $sidebar = $('#' + targetId);
+            $sidebar.sidebar().close();
+        });
+        
+        // Auto-example component: automatically converts content into tabs (Example/Code)
+        function initAutoExamples() {
+            $('.ui.example').each(function() {
+                var $example = $(this);
+                
+                // Skip if already processed
+                if ($example.data('auto-example-processed')) {
+                    return;
+                }
+                
+                // Mark as processed
+                $example.data('auto-example-processed', true);
+                
+                // Check if simple mode
+                var isSimple = $example.hasClass('simple');
+                
+                // Define available source languages
+                var languages = [
+                    { selector: '.source-html', name: 'HTML', language: 'html', formatter: formatHtml },
+                    { selector: '.source-js', name: 'JS', language: 'javascript', formatter: formatText },
+                    { selector: '.source-css', name: 'CSS', language: 'css', formatter: formatText },
+                    { selector: '.source-scss', name: 'SCSS', language: 'scss', formatter: formatText }
+                ];
+                
+                // Collect source code for each language
+                var sources = [];
+                for (var i = 0; i < languages.length; i++) {
+                    var lang = languages[i];
+                    var $source = $example.find(lang.selector).first();
+                    if ($source.length) {
+                        var sourceContent = lang.selector === '.source-html' ? $source.html() : $source.text().trim();
+                        if (sourceContent) {
+                            sources.push({
+                                name: lang.name,
+                                language: lang.language,
+                                content: lang.formatter(sourceContent),
+                                element: $source
+                            });
+                        }
+                    }
+                }
+                
+                // If no sources found, try to extract from example content as HTML
+                if (sources.length === 0) {
+                    var sourceHtml = '';
+                    $example.contents().each(function() {
+                        if (this.nodeType === 1) { // Element node
+                            sourceHtml += this.outerHTML;
+                        } else if (this.nodeType === 3) { // Text node
+                            var text = this.textContent.trim();
+                            if (text) {
+                                sourceHtml += text;
+                            }
+                        }
+                    });
+                    
+                    if (!sourceHtml) {
+                        sourceHtml = $example.html();
+                    }
+                    
+                    if (sourceHtml) {
+                        sources.push({
+                            name: 'HTML',
+                            language: 'html',
+                            content: formatHtml(sourceHtml),
+                            element: null
+                        });
+                    }
+                }
+                
+                // Remove source elements from DOM
+                $example.find('.source-html, .source-js, .source-css, .source-scss').remove();
+
+                // Create tab structure
+                var tabClass = 'ui tabs right';
+                if (isSimple) {
+                    tabClass += ' simple';
+                }
+                
+                var $tabs = $('<div class="' + tabClass + '"></div>');
+                var $header = $('<div class="header"></div>');
+                var $content = $('<div class="content"></div>');
+                
+                // Create example tab
+                var $exampleTab = $('<button class="tab active">Example</button>');
+                
+    
+                // Remove source elements (already done above, but ensure they're removed)
+                $example.find('.source-html, .source-js, .source-css, .source-scss').remove();
+                $header.append($exampleTab);
+                
+                // Create code tabs and panels for each source
+                var codePanels = [];
+                for (var j = 0; j < sources.length; j++) {
+                    var source = sources[j];
+                    var $codeTab = $('<button class="tab">' + source.name + '</button>');
+                    var $codePanel = $('<div class="panel"></div>');
+                    var $pre = $('<pre></pre>');
+                    var $code = $('<code class="language-' + source.language + '"></code>');
+                    $code.text(source.content);
+                    $pre.append($code);
+                    $codePanel.append($pre);
+                    
+                    $header.append($codeTab);
+                    codePanels.push($codePanel);
+                }
+                
+                // If no code sources, create a single "Code" tab
+                if (sources.length === 0) {
+                    var $codeTab = $('<button class="tab">Code</button>');
+                    var $codePanel = $('<div class="panel"></div>');
+                    var $pre = $('<pre></pre>');
+                    var $code = $('<code class="language-html"></code>');
+                    $code.text('No source code available');
+                    $pre.append($code);
+                    $codePanel.append($pre);
+                    
+                    $header.append($codeTab);
+                    codePanels.push($codePanel);
+                }
+                
+                // Append panels: example first, then code panels
+                $example.before($tabs);
+                $content.append($example);
+                $content.append("<div class=\"panel active\"></div>");
+                for (var k = 0; k < codePanels.length; k++) {
+                    $content.append(codePanels[k]);
+                }
+                
+                $tabs.append($header).append($content);
+                
+                // Initialize the tabs
+                $tabs.tabs({
+                    onChange: function(from, to) {
+                        // Scroll to code panel when switching to code tabs
+                        if (to > 0) {
+                            var $activePanel = codePanels[to - 1];
+                            if ($activePanel && $activePanel.length) {
+                                $('html, body').animate({
+                                    scrollTop: $activePanel.offset().top - $(window).height() / 2
+                                }, 600);
+                            }
+                        }
+                    }
+                });
+                
+                // Highlight code with Prism.js
+                setTimeout(function() {
+                    if (typeof Prism !== 'undefined') {
+                        for (var l = 0; l < codePanels.length; l++) {
+                            var codeElement = codePanels[l].find('code')[0];
+                            if (codeElement) {
+                                if (Prism.highlightElement) {
+                                    try {
+                                        Prism.highlightElement(codeElement);
+                                    } catch (e) {
+                                        if (Prism.highlightAll) {
+                                            Prism.highlightAll();
+                                        }
+                                    }
+                                } else if (Prism.highlightAll) {
+                                    Prism.highlightAll();
+                                }
+                            }
+                        }
+                    }
+                    
+                    // Re-initialize copy buttons for the new code blocks
+                    addCopyButtons();
+                }, 150);
+            });
+        }
+        
+        // Format HTML with proper indentation
+        function formatHtml(html) {
+            // Clean up empty attributes - remove ="" or ='' or whitespace-only values
+            html = html.replace(/\s+(\w+(?:-\w+)*)=""/g, ' $1');
+            html = html.replace(/\s+(\w+(?:-\w+)*)=''/g, ' $1');
+            html = html.replace(/\s+(\w+(?:-\w+)*)="\s+"/g, ' $1');
+            html = html.replace(/\s+(\w+(?:-\w+)*)='\s+'/g, ' $1');
+            
+            // Clean up the HTML first - remove extra whitespace between tags
+            html = html.replace(/>\s+</g, '><').trim();
+            
+            // Helper function to repeat string
+            function repeatString(str, count) {
+                var result = '';
+                for (var j = 0; j < count; j++) {
+                    result += str;
+                }
+                return result;
+            }
+            
+            // Check if a tag is self-closing
+            function isSelfClosingTag(tag) {
+                if (/\/>$/.test(tag)) return true;
+                var tagMatch = tag.match(/^<(\w+)/);
+                if (!tagMatch) return false;
+                var tagName = tagMatch[1].toLowerCase();
+                var selfClosingTags = ['area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'param', 'source', 'track', 'wbr'];
+                return selfClosingTags.indexOf(tagName) !== -1;
+            }
+            
+            // Split into tokens (tags and text)
+            var tokens = [];
+            var regex = /(<[^>]+>|[^<]+)/g;
+            var match;
+            
+            while ((match = regex.exec(html)) !== null) {
+                var token = match[1];
+                if (token.trim()) {
+                    tokens.push(token);
+                }
+            }
+            
+            // Helper to extract tag name from opening tag
+            function getTagName(tag) {
+                var match = tag.match(/^<(\w+)/);
+                return match ? match[1].toLowerCase() : null;
+            }
+            
+            var formatted = '';
+            var indent = 0;
+            var tab = '    '; // 4 spaces
+            
+            for (var i = 0; i < tokens.length; i++) {
+                var token = tokens[i];
+                var trimmed = token.trim();
+                if (!trimmed) continue;
+                
+                // Check if it's a tag
+                if (trimmed.startsWith('<')) {
+                    var isClosing = trimmed.startsWith('</');
+                    var isSelfClosing = isSelfClosingTag(trimmed);
+                    
+                    if (isClosing) {
+                        // Decrease indent for closing tags before printing
+                        indent = Math.max(0, indent - 1);
+                        formatted += repeatString(tab, indent) + trimmed + '\n';
+                    } else if (isSelfClosing) {
+                        // Self-closing tags on their own line
+                        formatted += repeatString(tab, indent) + trimmed + '\n';
+                    } else {
+                        // Opening tag - check if it should be on one line
+                        var tagName = getTagName(trimmed);
+                        var nextToken = i + 1 < tokens.length ? tokens[i + 1].trim() : '';
+                        var nextNextToken = i + 2 < tokens.length ? tokens[i + 2].trim() : '';
+                        
+                        // Check if element is empty: <div></div>
+                        var isEmpty = nextToken === '</' + tagName + '>';
+                        
+                        // Check if element only has text: <div>text</div>
+                        var hasOnlyText = nextToken && 
+                                          !nextToken.startsWith('<') && 
+                                          nextNextToken === '</' + tagName + '>';
+                        
+                        if (isEmpty || hasOnlyText) {
+                            // Put on one line
+                            if (isEmpty) {
+                                formatted += repeatString(tab, indent) + trimmed + nextToken + '\n';
+                                i++; // Skip the closing tag
+                            } else {
+                                formatted += repeatString(tab, indent) + trimmed + nextToken + nextNextToken + '\n';
+                                i += 2; // Skip text and closing tag
+                            }
+                        } else {
+                            // Normal opening tag - put on its own line
+                            formatted += repeatString(tab, indent) + trimmed + '\n';
+                            indent++;
+                        }
+                    }
+                } else {
+                    // It's text content - this should have been handled above for single-line elements
+                    // If we reach here, it's part of a multi-line element
+                    var text = trimmed;
+                    if (text) {
+                        formatted += repeatString(tab, indent) + text + '\n';
+                    }
+                }
+            }
+            return formatted.trim();
+        }
+        
+        // Format plain text (for JS, CSS, etc.)
+        function formatText(text) {
+            var lines = text.split('\n');
+            var spacesPerTab = 4;
+            var numberOfTabs = 0;
+            for(var i = 0; i < lines.length; i++) {
+                var line = lines[i];
+                var spaces = line.match(/^\s*/)[0].length;
+                var tabs = Math.floor(spaces / spacesPerTab);
+                line = line.replace(/^\s*/, '\t'.repeat(tabs));
+                lines[i] = line;
+                if(numberOfTabs == 0 || tabs < numberOfTabs)
+                    numberOfTabs = tabs;
+            }
+            
+            //remove the first numberOfTabs tabs from each line
+            for(var i = 0; i < lines.length; i++) {
+                var lineNumberOfTabs = lines[i].match(/^\t*/)[0].length;
+                if(numberOfTabs <= lineNumberOfTabs)
+                    lines[i] = lines[i].substring(numberOfTabs);
+            }
+            return lines.join('\n');
+        }
+        
+        // Initialize auto-examples
+        initAutoExamples();
+    });
+</script>
+
+</body>
+</html>
+
