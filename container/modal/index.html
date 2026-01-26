@@ -31,11 +31,11 @@
             
             <a href="/">Home</a>
             
-            <a href="/documentation">Documentation</a>
+            <a href="/getting-started">Documentation</a>
             
-            <a href="/components">Components</a>
+            <a href="/container/overview">Components</a>
             
-            <a href="/examples">Examples</a>
+            <a href="/test-styles">Examples</a>
             
         </nav>
     </div>
@@ -769,7 +769,7 @@
             
                 
                     <div class="sidebar-page" data-page="/container/modal">
-                        <a href=index.html" class="sidebar-page-header">
+                        <a href="/container/modal" class="sidebar-page-header">
                             <i class="fas fa-window-maximize"></i>
                             <span>Modal</span>
                         </a>
@@ -780,7 +780,7 @@
                                 
                                     
                                 
-                                <a href=index.html#modal-overview" class="sidebar-section-item">
+                                <a href="/container/modal#modal-overview" class="sidebar-section-item">
                                     <span>Overview</span>
                                 </a>
                                 
@@ -790,7 +790,7 @@
                                 
                                     
                                 
-                                <a href=index.html#modal-sizes" class="sidebar-section-item">
+                                <a href="/container/modal#modal-sizes" class="sidebar-section-item">
                                     <span>Sizes</span>
                                 </a>
                                 
@@ -800,7 +800,7 @@
                                 
                                     
                                 
-                                <a href=index.html#modal-coloring" class="sidebar-section-item">
+                                <a href="/container/modal#modal-coloring" class="sidebar-section-item">
                                     <span>Coloring</span>
                                 </a>
                                 
@@ -810,7 +810,7 @@
                                 
                                     
                                 
-                                <a href=index.html#modal-inverted" class="sidebar-section-item">
+                                <a href="/container/modal#modal-inverted" class="sidebar-section-item">
                                     <span>Inverted</span>
                                 </a>
                                 
@@ -820,7 +820,7 @@
                                 
                                     
                                 
-                                <a href=index.html#modal-backdrop" class="sidebar-section-item">
+                                <a href="/container/modal#modal-backdrop" class="sidebar-section-item">
                                     <span>Backdrop</span>
                                 </a>
                                 
@@ -830,7 +830,7 @@
                                 
                                     
                                 
-                                <a href=index.html#modal-actions" class="sidebar-section-item">
+                                <a href="/container/modal#modal-actions" class="sidebar-section-item">
                                     <span>Actions</span>
                                 </a>
                                 
@@ -840,7 +840,7 @@
                                 
                                     
                                 
-                                <a href=index.html#modal-reference" class="sidebar-section-item">
+                                <a href="/container/modal#modal-reference" class="sidebar-section-item">
                                     <span>Reference</span>
                                 </a>
                                 
@@ -2325,6 +2325,30 @@ $('.ui.modal.card').on('performaction', function(e, actionType, button) {
         
         // Get current page URL
         var currentPage = window.location.pathname;
+        var baseEl = document.querySelector('base');
+        var baseHref = baseEl ? baseEl.getAttribute('href') : null;
+        var inferredBasePath = '';
+        var pathParts = currentPage.split('/').filter(Boolean);
+        if (pathParts.length && pathParts[0] === 'lap-code-ui') {
+            inferredBasePath = '/lap-code-ui';
+        }
+        var basePath = (baseHref || inferredBasePath || '/').replace(/\/$/, '');
+        if (basePath === '/') basePath = '';
+        if (basePath && currentPage === basePath) currentPage = basePath + '/';
+        if (basePath && currentPage.startsWith(basePath + '/')) {
+            currentPage = currentPage.slice(basePath.length);
+        }
+        document.querySelectorAll('a[href^="/"]').forEach(function(a) {
+            var href = a.getAttribute('href');
+            if (!href) return;
+            if (href === '/') {
+                a.setAttribute('href', (basePath || '') + '/');
+                return;
+            }
+            if (basePath && !href.startsWith(basePath + '/')) {
+                a.setAttribute('href', basePath + href);
+            }
+        });
         if (currentPage === '/index.html' || currentPage === '/' || currentPage === '') {
             currentPage = '/';
         }

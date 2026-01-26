@@ -31,11 +31,11 @@
             
             <a href="/">Home</a>
             
-            <a href="/documentation">Documentation</a>
+            <a href="/getting-started">Documentation</a>
             
-            <a href="/components">Components</a>
+            <a href="/container/overview">Components</a>
             
-            <a href="/examples">Examples</a>
+            <a href="/test-styles">Examples</a>
             
         </nav>
     </div>
@@ -965,7 +965,7 @@
             
                 
                     <div class="sidebar-page" data-page="/container/tabs">
-                        <a href=index.html" class="sidebar-page-header">
+                        <a href="/container/tabs" class="sidebar-page-header">
                             <i class="fas fa-folder"></i>
                             <span>Tabs</span>
                         </a>
@@ -976,7 +976,7 @@
                                 
                                     
                                 
-                                <a href=index.html#tabs-overview" class="sidebar-section-item">
+                                <a href="/container/tabs#tabs-overview" class="sidebar-section-item">
                                     <span>Overview</span>
                                 </a>
                                 
@@ -986,7 +986,7 @@
                                 
                                     
                                 
-                                <a href=index.html#tabs-coloring" class="sidebar-section-item">
+                                <a href="/container/tabs#tabs-coloring" class="sidebar-section-item">
                                     <span>Coloring</span>
                                 </a>
                                 
@@ -996,7 +996,7 @@
                                 
                                     
                                 
-                                <a href=index.html#tabs-inverted" class="sidebar-section-item">
+                                <a href="/container/tabs#tabs-inverted" class="sidebar-section-item">
                                     <span>Inverted</span>
                                 </a>
                                 
@@ -1006,7 +1006,7 @@
                                 
                                     
                                 
-                                <a href=index.html#tabs-multi-colored" class="sidebar-section-item">
+                                <a href="/container/tabs#tabs-multi-colored" class="sidebar-section-item">
                                     <span>Multi-Colored Tabs</span>
                                 </a>
                                 
@@ -1016,7 +1016,7 @@
                                 
                                     
                                 
-                                <a href=index.html#tabs-nesting" class="sidebar-section-item">
+                                <a href="/container/tabs#tabs-nesting" class="sidebar-section-item">
                                     <span>Nesting</span>
                                 </a>
                                 
@@ -1026,7 +1026,7 @@
                                 
                                     
                                 
-                                <a href=index.html#tabs-simple" class="sidebar-section-item">
+                                <a href="/container/tabs#tabs-simple" class="sidebar-section-item">
                                     <span>Simple</span>
                                 </a>
                                 
@@ -1036,7 +1036,7 @@
                                 
                                     
                                 
-                                <a href=index.html#tabs-no-animation" class="sidebar-section-item">
+                                <a href="/container/tabs#tabs-no-animation" class="sidebar-section-item">
                                     <span>No Animation</span>
                                 </a>
                                 
@@ -1046,7 +1046,7 @@
                                 
                                     
                                 
-                                <a href=index.html#tabs-alignment" class="sidebar-section-item">
+                                <a href="/container/tabs#tabs-alignment" class="sidebar-section-item">
                                     <span>Alignment</span>
                                 </a>
                                 
@@ -1056,7 +1056,7 @@
                                 
                                     
                                 
-                                <a href=index.html#tabs-reference" class="sidebar-section-item">
+                                <a href="/container/tabs#tabs-reference" class="sidebar-section-item">
                                     <span>Reference</span>
                                 </a>
                                 
@@ -3062,6 +3062,30 @@ $('.ui.tabs').on('change', function(e, previousIndex, newIndex) {
         
         // Get current page URL
         var currentPage = window.location.pathname;
+        var baseEl = document.querySelector('base');
+        var baseHref = baseEl ? baseEl.getAttribute('href') : null;
+        var inferredBasePath = '';
+        var pathParts = currentPage.split('/').filter(Boolean);
+        if (pathParts.length && pathParts[0] === 'lap-code-ui') {
+            inferredBasePath = '/lap-code-ui';
+        }
+        var basePath = (baseHref || inferredBasePath || '/').replace(/\/$/, '');
+        if (basePath === '/') basePath = '';
+        if (basePath && currentPage === basePath) currentPage = basePath + '/';
+        if (basePath && currentPage.startsWith(basePath + '/')) {
+            currentPage = currentPage.slice(basePath.length);
+        }
+        document.querySelectorAll('a[href^="/"]').forEach(function(a) {
+            var href = a.getAttribute('href');
+            if (!href) return;
+            if (href === '/') {
+                a.setAttribute('href', (basePath || '') + '/');
+                return;
+            }
+            if (basePath && !href.startsWith(basePath + '/')) {
+                a.setAttribute('href', basePath + href);
+            }
+        });
         if (currentPage === '/index.html' || currentPage === '/' || currentPage === '') {
             currentPage = '/';
         }

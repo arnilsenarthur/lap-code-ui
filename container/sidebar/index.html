@@ -31,11 +31,11 @@
             
             <a href="/">Home</a>
             
-            <a href="/documentation">Documentation</a>
+            <a href="/getting-started">Documentation</a>
             
-            <a href="/components">Components</a>
+            <a href="/container/overview">Components</a>
             
-            <a href="/examples">Examples</a>
+            <a href="/test-styles">Examples</a>
             
         </nav>
     </div>
@@ -851,7 +851,7 @@
             
                 
                     <div class="sidebar-page" data-page="/container/sidebar">
-                        <a href=index.html" class="sidebar-page-header">
+                        <a href="/container/sidebar" class="sidebar-page-header">
                             <i class="fas fa-bars"></i>
                             <span>Sidebar</span>
                         </a>
@@ -862,7 +862,7 @@
                                 
                                     
                                 
-                                <a href=index.html#sidebar-overview" class="sidebar-section-item">
+                                <a href="/container/sidebar#sidebar-overview" class="sidebar-section-item">
                                     <span>Overview</span>
                                 </a>
                                 
@@ -872,7 +872,7 @@
                                 
                                     
                                 
-                                <a href=index.html#sidebar-positioning" class="sidebar-section-item">
+                                <a href="/container/sidebar#sidebar-positioning" class="sidebar-section-item">
                                     <span>Positioning</span>
                                 </a>
                                 
@@ -882,7 +882,7 @@
                                 
                                     
                                 
-                                <a href=index.html#sidebar-backdrop" class="sidebar-section-item">
+                                <a href="/container/sidebar#sidebar-backdrop" class="sidebar-section-item">
                                     <span>Backdrop</span>
                                 </a>
                                 
@@ -892,7 +892,7 @@
                                 
                                     
                                 
-                                <a href=index.html#sidebar-actions" class="sidebar-section-item">
+                                <a href="/container/sidebar#sidebar-actions" class="sidebar-section-item">
                                     <span>Actions</span>
                                 </a>
                                 
@@ -902,7 +902,7 @@
                                 
                                     
                                 
-                                <a href=index.html#sidebar-reference" class="sidebar-section-item">
+                                <a href="/container/sidebar#sidebar-reference" class="sidebar-section-item">
                                     <span>Reference</span>
                                 </a>
                                 
@@ -1995,6 +1995,30 @@ $('.ui.sidebar').on('close', function(e) {
         
         // Get current page URL
         var currentPage = window.location.pathname;
+        var baseEl = document.querySelector('base');
+        var baseHref = baseEl ? baseEl.getAttribute('href') : null;
+        var inferredBasePath = '';
+        var pathParts = currentPage.split('/').filter(Boolean);
+        if (pathParts.length && pathParts[0] === 'lap-code-ui') {
+            inferredBasePath = '/lap-code-ui';
+        }
+        var basePath = (baseHref || inferredBasePath || '/').replace(/\/$/, '');
+        if (basePath === '/') basePath = '';
+        if (basePath && currentPage === basePath) currentPage = basePath + '/';
+        if (basePath && currentPage.startsWith(basePath + '/')) {
+            currentPage = currentPage.slice(basePath.length);
+        }
+        document.querySelectorAll('a[href^="/"]').forEach(function(a) {
+            var href = a.getAttribute('href');
+            if (!href) return;
+            if (href === '/') {
+                a.setAttribute('href', (basePath || '') + '/');
+                return;
+            }
+            if (basePath && !href.startsWith(basePath + '/')) {
+                a.setAttribute('href', basePath + href);
+            }
+        });
         if (currentPage === '/index.html' || currentPage === '/' || currentPage === '') {
             currentPage = '/';
         }
